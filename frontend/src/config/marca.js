@@ -20,6 +20,9 @@ export const MARCA = {
   eslogan: 'Innovación para nutrir mejor',
   descriptor: 'SISTEMA INTEGRAL DE GESTIÓN NUTRICIONAL',
   nombreCompleto: 'NUTRIONIX — Sistema Integral de Gestión Nutricional',
+  // WhatsApp predeterminado para que los pacientes agenden cita (formato internacional: 52 + 10 dígitos)
+  whatsapp: '525538973066',
+  whatsappVisible: '55 3897 3066',
   logo,
   ilustracion,
 };

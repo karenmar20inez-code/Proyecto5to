@@ -11,6 +11,7 @@ import './MiEspacio.css';
 import { useTema } from '../../context/TemaContext';
 import { MARCA } from '../../config/marca';
 import MiPlanAlimentario from './MiPlanAlimentario';
+import AgendarWhatsApp from '../../components/WhatsApp/AgendarWhatsApp';
 
 const fechaHora = (f) => new Date(f).toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const ESTADO_CITA = { programada: ['Programada', 'info'], realizada: ['Realizada', 'ok'], cancelada: ['Cancelada', 'no'], no_asistio: ['No asistió', 'no'] };
@@ -52,6 +53,8 @@ function Inicio({ datos }) {
         <div className="kpi"><span>Mi plan</span><strong className="mi-espacio__kpi-texto">{dieta?.nombre || (portal.dieta ? 'Sin dieta asignada' : 'No compartido')}</strong></div>
         <div className="kpi"><span>Cumplimiento</span><strong>{resumen?.porcentaje != null ? `${resumen.porcentaje}%` : '—'}</strong>{resumen && <span className="indicador__pie">{resumen.registrados} de {resumen.posibles} comidas registradas</span>}</div>
       </div>
+
+      <AgendarWhatsApp paciente={paciente} folio={datos.expediente.folio} />
 
       <div className="rejilla-aurea">
         <section className="panel">
@@ -151,7 +154,8 @@ function MiDieta({ datos }) {
 }
 
 function MisCitas({ datos }) {
-  if (!datos.portal.citas) return <NoCompartido que="tus citas" />;
+  const agendar = <AgendarWhatsApp paciente={datos.paciente} folio={datos.expediente.folio} />;
+  if (!datos.portal.citas) return <div className="pila">{agendar}<NoCompartido que="tus citas" /></div>;
   const ahora = Date.now();
   const proximas = datos.citas.filter((c) => new Date(c.fechaHora) >= ahora).sort((a, b) => new Date(a.fechaHora) - new Date(b.fechaHora));
   const pasadas = datos.citas.filter((c) => new Date(c.fechaHora) < ahora);
@@ -169,9 +173,12 @@ function MisCitas({ datos }) {
     </ul>
   ) : <p className="vacio">{vacio}</p>);
   return (
-    <div className="rejilla-2">
-      <section className="panel"><h2>Próximas citas</h2><Lista citas={proximas} vacio="No tienes citas programadas." /></section>
-      <section className="panel"><h2>Citas anteriores</h2><Lista citas={pasadas} vacio="Aún no hay citas anteriores." /></section>
+    <div className="pila">
+      {agendar}
+      <div className="rejilla-2">
+        <section className="panel"><h2>Próximas citas</h2><Lista citas={proximas} vacio="No tienes citas programadas." /></section>
+        <section className="panel"><h2>Citas anteriores</h2><Lista citas={pasadas} vacio="Aún no hay citas anteriores." /></section>
+      </div>
     </div>
   );
 }

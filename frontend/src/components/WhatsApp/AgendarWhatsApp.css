@@ -1,0 +1,7 @@
+.agendar-whatsapp h2 { display: flex; align-items: center; gap: var(--e2); }
+.agendar-whatsapp h2 svg { width: 20px; height: 20px; color: var(--verde-natural); }
+.agendar-whatsapp__vista {
+  margin: 4px 0 0; padding: var(--e3);
+  border: 1px dashed var(--borde-fuerte); border-radius: var(--radio);
+  background: var(--superficie-2); color: var(--texto); font-size: var(--fs-sm);
+}
