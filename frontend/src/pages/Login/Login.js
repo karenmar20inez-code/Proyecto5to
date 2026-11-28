@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, EyeOff, LogIn, ShieldCheck, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, LogIn, MessageCircle, ShieldCheck, UserPlus } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { MARCA } from '../../config/marca';
 import LogoNutriva from '../../components/Marca/LogoNutriva';
@@ -78,6 +78,12 @@ function Login() {
             <UserPlus aria-hidden="true" /> Solicitar acceso
           </button>
         </p>
+        {/* Agendar cita sin iniciar sesión: abre el chat de WhatsApp de la clínica con un mensaje corto */}
+        <a className="boton boton--secundario login__boton login__whatsapp" target="_blank" rel="noopener noreferrer"
+          href={`https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar una cita en ${MARCA.nombre}.`)}`}>
+          <MessageCircle aria-hidden="true" /> Agendar cita por WhatsApp
+        </a>
+        <p className="login__whatsapp-ayuda">Te atendemos en el {MARCA.whatsappVisible}</p>
         </>
         )}
 
