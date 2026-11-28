@@ -23,6 +23,8 @@ const preferenciasSchema = new mongoose.Schema(
     gustos: lista('alimentos que le gustan'),
     rechazos: lista('alimentos que no quiere'),
     preparacion: [{ type: String, enum: { values: ['rapido', 'sin-coccion'], message: 'Preferencia de preparación no válida' } }],
+    // Cómo prefiere tomar sus consultas
+    modalidadConsulta: { type: String, enum: { values: ['presencial', 'videollamada'], message: 'Modalidad de consulta no válida' } },
     // Alergias o intolerancias que el paciente reporta desde su portal: el generador SIEMPRE las trata
     // como restricciones; el nutriólogo debe confirmarlas en los antecedentes del expediente.
     alergiasReportadas: { type: String, trim: true, maxlength: 500 },

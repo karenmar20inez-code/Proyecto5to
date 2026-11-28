@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { NavLink, Link, useParams, Navigate } from 'react-router-dom';
 import {
-  AlertTriangle, CalendarClock, CalendarCheck, UserRound, FileText, Stethoscope, Pill, RefreshCw,
+  AlertTriangle, CalendarClock, CalendarCheck, UserRound, FileText, Stethoscope, Pill, RefreshCw, ClipboardList,
 } from 'lucide-react';
 import Layout from '../../components/Layout/Layout';
 import Indicador, { Origen } from '../../components/Indicador/Indicador';
@@ -18,6 +18,8 @@ import PlanAlimentario from './pestanas/PlanAlimentario';
 import Objetivos from './pestanas/Objetivos';
 import Evolucion from './pestanas/Evolucion';
 import Documentos from './pestanas/Documentos';
+import EntrevistaInicial from './EntrevistaInicial';
+import { useAuth } from '../../context/AuthContext';
 import './FichaPaciente.css';
 
 export const PESTANAS = [
@@ -56,6 +58,8 @@ function FichaPaciente() {
   const [ficha, setFicha] = useState(null);
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(true);
+  const [entrevista, setEntrevista] = useState(false);
+  const { puede } = useAuth();
 
   const recargar = useCallback(async () => {
     setCargando(true);
@@ -91,6 +95,8 @@ function FichaPaciente() {
   const [textoSeg, tonoSeg] = ESTADO_SEGUIMIENTO[ficha?.encabezado.estadoSeguimiento] || ['—', ''];
   const alergias = ficha?.ficha.alergias || [];
   const altas = (ficha?.alertas || []).filter((a) => a.prioridad === 'alta');
+  // Expediente nuevo: aún no se ha preguntado por alergias (ni registradas ni negadas)
+  const sinEntrevista = ficha && !alergias.length && !ficha.ficha.alergiasNegadas;
 
   return (
     <Layout>
@@ -113,6 +119,13 @@ function FichaPaciente() {
                     <span className={`insignia insignia--${tonoSeg}`}>{textoSeg}</span>
                   </p>
                 </div>
+                {puede('clinico:escribir') && (
+                  <div className="ficha-encabezado__acciones no-imprimir">
+                    <button type="button" className="boton boton--secundario" onClick={() => setEntrevista(true)}>
+                      <ClipboardList aria-hidden="true" /> Entrevista inicial
+                    </button>
+                  </div>
+                )}
               </div>
 
               <dl className="ficha-encabezado__datos">
@@ -121,6 +134,12 @@ function FichaPaciente() {
                 <div><dt><UserRound aria-hidden="true" /> Responsable</dt><dd>{ficha.expediente.responsable?.nombre || '—'}</dd></div>
                 <div><dt><CalendarCheck aria-hidden="true" /> Ingreso</dt><dd>{fecha(ficha.expediente.fechaIngreso)}</dd></div>
               </dl>
+              {sinEntrevista && puede('clinico:escribir') && (
+                <div className="aviso aviso--alerta ficha-entrevista-aviso no-imprimir" role="note">
+                  <span>Aún no se ha preguntado al paciente por alergias, tipo de alimentación ni cómo quiere sus consultas.</span>
+                  <button type="button" className="boton boton--primario boton--chico" onClick={() => setEntrevista(true)}>Hacer la entrevista</button>
+                </div>
+              )}
 
               {(alergias.length > 0 || ficha.ficha.medicamentos.length > 0 || altas.length > 0) && (
                 <div className="ficha-encabezado__alertas" role="note" aria-label="Información clínica relevante">
@@ -139,6 +158,11 @@ function FichaPaciente() {
             </>
           )}
         </header>
+
+        {ficha && (
+          <EntrevistaInicial abierto={entrevista} onCerrar={() => setEntrevista(false)} pacienteId={id}
+            alergiasRegistradas={alergias} alergiasNegadas={ficha.ficha.alergiasNegadas} onGuardado={recargar} />
+        )}
 
         {/* ---------- INDICADORES PRINCIPALES ---------- */}
         <section className="rejilla-kpi ficha-kpis" aria-label="Indicadores principales">

@@ -3,6 +3,7 @@ import { Save } from 'lucide-react';
 import './PlanAlimentario.css';
 
 const PREPARACION = { rapido: 'Platillos rápidos de preparar', 'sin-coccion': 'Platillos sin cocinar' };
+export const MODALIDADES = { presencial: 'Presencial (en el consultorio)', videollamada: 'En línea (videollamada)' };
 const aTexto = (lista) => (Array.isArray(lista) ? lista.join(', ') : lista || '');
 
 /**
@@ -15,6 +16,7 @@ function FormPreferencias({ valores, catalogos, modo = 'profesional', guardando 
     numeroComidas: valores?.numeroComidas ? String(valores.numeroComidas) : '',
     restricciones: valores?.restricciones || [],
     preparacion: valores?.preparacion || [],
+    modalidadConsulta: valores?.modalidadConsulta || '',
     gustos: aTexto(valores?.gustos),
     rechazos: aTexto(valores?.rechazos),
     alergiasReportadas: valores?.alergiasReportadas || '',
@@ -36,6 +38,7 @@ function FormPreferencias({ valores, catalogos, modo = 'profesional', guardando 
     const datos = {
       tipoAlimentacion: f.tipoAlimentacion, numeroComidas: Number(f.numeroComidas),
       restricciones: f.restricciones, preparacion: f.preparacion,
+      ...(f.modalidadConsulta ? { modalidadConsulta: f.modalidadConsulta } : {}),
       gustos: f.gustos.split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean),
       rechazos: f.rechazos.split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean),
       alergiasReportadas: f.alergiasReportadas.trim(),
@@ -70,6 +73,13 @@ function FormPreferencias({ valores, catalogos, modo = 'profesional', guardando 
             f.numeroComidas === n, () => cambiar('numeroComidas', n)))}
         </div>
         {errores.numeroComidas && <small className="campo__error" id="pref-comidas-error">{errores.numeroComidas}</small>}
+      </fieldset>
+
+      <fieldset className="campo campo--completo grupo-opciones">
+        <legend>¿Cómo {paciente ? 'prefieres' : 'prefiere'} tomar {paciente ? 'tus' : 'sus'} consultas?</legend>
+        <div className="grupo-opciones__lista">
+          {Object.entries(catalogos.modalidades || MODALIDADES).map(([v, t]) => opcion('radio', 'modalidadConsulta', v, t, f.modalidadConsulta === v, () => cambiar('modalidadConsulta', v)))}
+        </div>
       </fieldset>
 
       <fieldset className="campo campo--completo grupo-opciones">

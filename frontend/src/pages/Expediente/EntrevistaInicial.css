@@ -1,0 +1,22 @@
+/* Entrevista inicial: preguntas numeradas dentro de la ventana */
+.entrevista__paso { display: flex; flex-direction: column; gap: var(--e3); padding-bottom: var(--e4); margin-bottom: var(--e4); border-bottom: 1px solid var(--borde); }
+.entrevista__paso:last-child { border-bottom: 0; margin-bottom: 0; }
+.entrevista__paso h3 { display: flex; align-items: center; gap: var(--e2); margin: 0; font-size: var(--fs-md); }
+.entrevista__numero {
+  display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0;
+  border-radius: 50%; background: var(--verde-natural); color: var(--blanco); font-size: var(--fs-sm); font-weight: 700;
+}
+.entrevista__alergias { display: flex; flex-direction: column; gap: var(--e3); align-items: flex-start; }
+.entrevista__fila {
+  position: relative; width: 100%;
+  display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr); gap: var(--e3);
+  padding: var(--e3); padding-right: 52px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie-2);
+}
+.entrevista__quitar { position: absolute; top: var(--e2); right: var(--e2); }
+@media (max-width: 640px) {
+  .entrevista__fila { grid-template-columns: 1fr; }
+}
+
+/* Botón y aviso de la entrevista en el encabezado del expediente */
+.ficha-encabezado__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); margin-left: auto; }
+.ficha-entrevista-aviso { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e3); }

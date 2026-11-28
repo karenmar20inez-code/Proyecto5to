@@ -37,4 +37,8 @@ export const MARCA = {
   ilustracion,
 };
 
+/** Enlace de WhatsApp al número de la clínica con un mensaje ya escrito */
+export const enlaceWhatsApp = (mensaje = `Hola, quiero agendar una cita en ${MARCA.nombre}.`) =>
+  `https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
 export default MARCA;

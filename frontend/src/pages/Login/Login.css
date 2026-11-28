@@ -86,3 +86,15 @@
 .login .login__consentimiento-etiqueta { display: flex; align-items: flex-start; gap: var(--e2); font-size: var(--fs-xs); font-weight: 400; color: var(--texto-2); cursor: pointer; }
 .login .login__consentimiento-etiqueta input { flex: 0 0 auto; width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--verde-natural); }
 .login__consentimiento .boton { align-self: flex-start; }
+
+/* ==========================================
+   SOLO CELULARES (≤ 600 px): pie de la tarjeta centrado y sin cortes.
+   No afecta computadoras ni laptops.
+========================================== */
+@media (max-width: 600px) {
+  /* La tarjeta crece con su contenido (la página se desplaza): los íconos ya no se cortan */
+  .login .login__tarjeta { max-height: none; overflow: visible; }
+  /* "Aviso de privacidad" arriba y "Contáctanos" + íconos abajo, todo centrado */
+  .login__legal { flex-direction: column; align-items: center; justify-content: center; gap: var(--e3); text-align: center; }
+  .login__contacto { justify-content: center; gap: var(--e3); }
+}

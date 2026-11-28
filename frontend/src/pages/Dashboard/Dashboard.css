@@ -208,3 +208,4 @@
 }
 .sidebar__legal-enlace:hover { color: var(--texto); text-decoration: underline; }
 .sidebar--colapsado .sidebar__legal { display: none; }
+.sidebar__redes { display: inline-flex; align-items: center; gap: var(--e3); white-space: nowrap; }

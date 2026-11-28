@@ -5,9 +5,10 @@ import {
   TrendingUp, FlaskConical, CalendarDays, FileText, Settings, Menu, PanelLeftClose, ChevronDown, UserRound, Salad,
 } from 'lucide-react';
 import { useAuth, nombreRolCompleto } from '../../context/AuthContext';
-import { MARCA } from '../../config/marca';
+import { MARCA, enlaceWhatsApp } from '../../config/marca';
 import LogoNutriva from '../Marca/LogoNutriva';
 import IconoInstagram from '../Marca/IconoInstagram';
+import IconoWhatsApp from '../Marca/IconoWhatsApp';
 import EnlaceAvisoPrivacidad from '../Privacidad/AvisoPrivacidad';
 
 /* Navegación principal. `permiso` oculta lo que el rol no puede usar.
@@ -151,9 +152,15 @@ function Sidebar({ colapsado = false, onNavegar, onMenu, menuExpandido = true, m
       )}
       <div className="sidebar__legal">
         <EnlaceAvisoPrivacidad className="sidebar__legal-enlace" />
-        <a className="sidebar__legal-enlace" href={MARCA.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${MARCA.instagramUsuario}`}>
-          <IconoInstagram size={14} aria-hidden="true" /> Instagram
-        </a>
+        {/* WhatsApp e Instagram siempre juntos en la misma fila */}
+        <span className="sidebar__redes">
+          <a className="sidebar__legal-enlace" href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${MARCA.whatsappVisible}`}>
+            <IconoWhatsApp size={14} aria-hidden="true" /> WhatsApp
+          </a>
+          <a className="sidebar__legal-enlace" href={MARCA.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${MARCA.instagramUsuario}`}>
+            <IconoInstagram size={14} aria-hidden="true" /> Instagram
+          </a>
+        </span>
       </div>
     </aside>
   );

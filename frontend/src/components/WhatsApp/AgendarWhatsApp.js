@@ -10,10 +10,10 @@ const limpiar = (t) => String(t || '').replace(/\p{Extended_Pictographic}|️|�
 const fechaLarga = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
 
 /** Mensaje corto y sin emojis para agendar una cita */
-export function mensajeCita({ nombre, folio, motivo = 'seguimiento', fecha, hora }) {
+export function mensajeCita({ nombre, folio, motivo = 'seguimiento', modalidad = 'presencial', fecha, hora }) {
   const partes = [`Hola, soy ${limpiar(nombre)}`];
   if (folio) partes[0] += `, expediente ${limpiar(folio)}`;
-  let pedido = `Quiero agendar una cita de ${MOTIVOS[motivo] || MOTIVOS.seguimiento}`;
+  let pedido = `Quiero agendar una cita ${modalidad === 'videollamada' ? 'por videollamada' : 'presencial'} de ${MOTIVOS[motivo] || MOTIVOS.seguimiento}`;
   if (fecha) pedido += ` el ${fechaLarga(fecha)}`;
   if (hora) pedido += ` a las ${hora}`;
   return `${partes[0]}. ${pedido}.`;
@@ -26,11 +26,12 @@ export function mensajeCita({ nombre, folio, motivo = 'seguimiento', fecha, hora
  */
 function AgendarWhatsApp({ paciente, folio }) {
   const [motivo, setMotivo] = useState('seguimiento');
+  const [modalidad, setModalidad] = useState('presencial');
   const [fecha, setFecha] = useState('');
   const [hora, setHora] = useState('');
   const hoy = new Date().toISOString().slice(0, 10);
-  const texto = useMemo(() => mensajeCita({ nombre: paciente.nombreCompleto, folio, motivo, fecha, hora }),
-    [paciente.nombreCompleto, folio, motivo, fecha, hora]);
+  const texto = useMemo(() => mensajeCita({ nombre: paciente.nombreCompleto, folio, motivo, modalidad, fecha, hora }),
+    [paciente.nombreCompleto, folio, motivo, modalidad, fecha, hora]);
 
   return (
     <section className="panel agendar-whatsapp" aria-labelledby="t-agendar-wa">
@@ -44,6 +45,13 @@ function AgendarWhatsApp({ paciente, folio }) {
                 <option value="revision">Revisión de mi plan</option>
                 <option value="primera">Valoración</option>
                 <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div className="campo">
+              <label htmlFor="wa-modalidad">¿Cómo quieres tu consulta?</label>
+              <select id="wa-modalidad" value={modalidad} onChange={(e) => setModalidad(e.target.value)}>
+                <option value="presencial">Presencial</option>
+                <option value="videollamada">En línea (videollamada)</option>
               </select>
             </div>
             <div className="campo">

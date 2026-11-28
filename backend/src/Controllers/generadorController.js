@@ -143,7 +143,7 @@ async function revisarPlanAprobado(req, pacienteId, ctx) {
 
 /* ================= PREFERENCIAS (personal clínico) ================= */
 
-const CAMPOS_PREFERENCIAS = ['tipoAlimentacion', 'numeroComidas', 'restricciones', 'gustos', 'rechazos', 'preparacion', 'alergiasReportadas', 'notas'];
+const CAMPOS_PREFERENCIAS = ['tipoAlimentacion', 'numeroComidas', 'restricciones', 'gustos', 'rechazos', 'preparacion', 'modalidadConsulta', 'alergiasReportadas', 'notas'];
 
 async function guardarPreferencias(req, pacienteId, origen, extra = {}) {
   const datos = tomarCampos(req.body, CAMPOS_PREFERENCIAS);
@@ -182,6 +182,7 @@ const actualizarPreferencias = controlador(async (req, res) => {
 const catalogosUI = () => ({
   tiposAlimentacion: g.TIPOS_ALIMENTACION, restricciones: g.RESTRICCIONES, alergenos: g.ALERGENOS,
   tiempos: g.TIEMPOS, distribucion: g.DISTRIBUCION, advertencia: ADVERTENCIA,
+  modalidades: { presencial: 'Presencial (en el consultorio)', videollamada: 'En línea (videollamada)' },
 });
 
 /* ================= PLANES GENERADOS (personal clínico) ================= */

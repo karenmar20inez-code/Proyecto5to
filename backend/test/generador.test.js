@@ -245,3 +245,10 @@ test('La copia del plan indica si cada platillo estaba validado por un profesion
   const plan2 = g.generarPlanValido({ platillos: validados, perfil: perfilDe(OMNIVORO), semilla: 31 }).plan;
   assert.ok(comidasDe(plan2).every((c) => c.validado === true));
 });
+
+test('Preferencias: la modalidad de consulta solo acepta presencial o videollamada', () => {
+  const base = { pacienteId: '6b07b6564967a2e166f9c26b' };
+  assert.equal(new PreferenciasAlimentarias({ ...base, modalidadConsulta: 'videollamada' }).validateSync(), undefined);
+  assert.equal(new PreferenciasAlimentarias({ ...base, modalidadConsulta: 'presencial' }).validateSync(), undefined);
+  assert.ok(new PreferenciasAlimentarias({ ...base, modalidadConsulta: 'telefono' }).validateSync().errors.modalidadConsulta);
+});

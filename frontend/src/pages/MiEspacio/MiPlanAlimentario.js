@@ -85,6 +85,7 @@ function MiPlanAlimentario() {
           <dl className="datos">
             <dt>Alimentación</dt><dd>{catalogos.tiposAlimentacion[preferencias?.tipoAlimentacion] || '—'}</dd>
             <dt>Comidas al día</dt><dd>{preferencias?.numeroComidas || '—'}</dd>
+            <dt>Mis consultas</dt><dd>{(catalogos.modalidades || {})[preferencias?.modalidadConsulta] || 'Sin indicar'}</dd>
             <dt>Restricciones</dt><dd>{preferencias?.restricciones?.length ? preferencias.restricciones.map((r) => catalogos.restricciones[r]).join(', ') : 'Ninguna'}</dd>
             <dt>Me gustan</dt><dd>{preferencias?.gustos?.join(', ') || '—'}</dd>
             <dt>No quiero</dt><dd>{preferencias?.rechazos?.join(', ') || '—'}</dd>
