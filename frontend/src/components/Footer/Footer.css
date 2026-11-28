@@ -1,0 +1,20 @@
+/* Pie de página global: discreto, centrado y con los tokens del tema (claro y oscuro) */
+.footer-global {
+  margin-top: auto;               /* al fondo de la ventana si el contenido es corto */
+  width: 100%;
+  padding: var(--e4) var(--e5) var(--e5);
+  text-align: center;
+}
+.footer-global p {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: var(--e4);
+  border-top: 1px solid var(--borde);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.02em;
+  color: var(--texto-3);
+  overflow-wrap: anywhere;        /* en celulares se ajusta al ancho sin cortarse */
+}
+@media (max-width: 640px) {
+  .footer-global { padding: var(--e3) var(--e4) var(--e4); }
+}

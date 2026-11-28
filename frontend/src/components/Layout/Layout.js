@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Topbar from '../Topbar/Topbar';
 import Sidebar from '../Sidebar/Sidebar';
+import Footer from '../Footer/Footer';
 import '../../pages/Dashboard/Dashboard.css';
 import '../../styles/modulos.css';
 
@@ -68,6 +69,7 @@ function Layout({ titulo, subtitulo, acciones, children }) {
           )}
           {children}
         </section>
+        <Footer />
       </main>
     </div>
   );
