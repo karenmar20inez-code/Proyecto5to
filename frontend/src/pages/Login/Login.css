@@ -21,7 +21,8 @@
   -webkit-backdrop-filter: blur(14px) saturate(115%);
 }
 /* Tableta y móvil: la tarjeta se centra y la imagen se recorta hacia la nutria */
-@media (max-width: 900px) {
+/* Celulares (vertical u horizontal) y tabletas angostas: tarjeta centrada */
+@media (max-width: 940px), (max-height: 500px) and (max-width: 1100px) {
   .login { justify-items: center; padding: var(--e4); background-position: 86% center; }
 }
 @media (max-width: 520px) { .login .login__tarjeta { padding: var(--e5); } }
