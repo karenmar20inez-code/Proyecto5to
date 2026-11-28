@@ -1,0 +1,26 @@
+/* Aviso de privacidad (dentro de la ventana modal) */
+.aviso-privacidad { display: flex; flex-direction: column; gap: var(--e2); font-size: var(--fs-sm); color: var(--texto-2); line-height: 1.55; }
+.aviso-privacidad h3 { margin: var(--e3) 0 0; font-size: var(--fs-base); color: var(--texto); }
+.aviso-privacidad ul { margin: 0; padding-left: var(--e5); display: flex; flex-direction: column; gap: 4px; }
+.aviso-privacidad strong { color: var(--texto); }
+
+/* Aviso de cookies: barra discreta abajo */
+.aviso-cookies {
+  position: fixed; left: 50%; bottom: var(--e4); z-index: 900;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 32px));
+  display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap;
+  padding: var(--e3) var(--e4);
+  border: 1px solid var(--borde-fuerte); border-radius: 16px;
+  background: var(--vidrio-modal); color: var(--texto-2);
+  box-shadow: var(--sombra-md);
+  backdrop-filter: var(--vidrio-blur); -webkit-backdrop-filter: var(--vidrio-blur);
+  font-size: var(--fs-sm);
+}
+.aviso-cookies p { flex: 1 1 280px; margin: 0; }
+.aviso-cookies__icono { width: 22px; height: 22px; flex-shrink: 0; color: var(--beige); }
+.aviso-cookies__acciones { display: flex; gap: var(--e2); flex-wrap: wrap; margin-left: auto; }
+@media (max-width: 520px) {
+  .aviso-cookies { bottom: var(--e2); padding: var(--e3); }
+  .aviso-cookies__acciones { width: 100%; justify-content: flex-end; }
+}

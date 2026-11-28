@@ -3,3 +3,5 @@
 .mi-espacio__texto { white-space: pre-wrap; color: var(--texto); font-size: var(--fs-base); }
 .mi-espacio__bloqueado { display: flex; align-items: center; gap: var(--e3); justify-content: center; text-align: left; }
 .mi-espacio__bloqueado svg { width: 20px; height: 20px; color: var(--beige); flex-shrink: 0; }
+.mi-espacio__instagram h2 { display: flex; align-items: center; gap: var(--e2); }
+.mi-espacio__instagram h2 svg { color: var(--beige); }

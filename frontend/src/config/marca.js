@@ -23,6 +23,16 @@ export const MARCA = {
   // WhatsApp predeterminado para que los pacientes agenden cita (formato internacional: 52 + 10 dígitos)
   whatsapp: '525538973066',
   whatsappVisible: '55 3897 3066',
+  // Instagram con recomendaciones
+  instagram: 'https://www.instagram.com/nutrionix2026/',
+  instagramUsuario: '@nutrionix2026',
+  // Aviso de privacidad: completa domicilio y correo del responsable (la ley los pide); si quedan vacíos no se muestran
+  privacidad: {
+    responsable: 'NUTRIONIX — Sistema Integral de Gestión Nutricional',
+    domicilio: '',
+    correo: '',
+    actualizado: '28 de noviembre de 2026',
+  },
   logo,
   ilustracion,
 };

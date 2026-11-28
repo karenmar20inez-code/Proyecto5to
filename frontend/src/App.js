@@ -32,6 +32,7 @@ import Administracion from './pages/Administracion/Administracion';
 import { NutriProvider } from './context/NutriContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { TemaProvider } from './context/TemaContext';
+import AvisoCookies from './components/Privacidad/AvisoCookies';
 
 import './App.css';
 
@@ -148,6 +149,7 @@ function App() {
       <AuthProvider>
         <Aplicacion />
       </AuthProvider>
+      <AvisoCookies />
     </TemaProvider>
   );
 }

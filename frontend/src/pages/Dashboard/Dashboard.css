@@ -199,3 +199,12 @@
   .cards-grid { grid-template-columns: minmax(0, 1fr); }
   .content { padding: var(--e4) var(--e4) var(--e6); }
 }
+/* Enlaces legales e Instagram al pie del menú lateral */
+.sidebar__legal { display: flex; flex-wrap: wrap; gap: 2px var(--e3); padding: var(--e2) var(--e2) 0; }
+.sidebar__legal-enlace {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0;
+  border: 0; background: none; cursor: pointer; text-decoration: none;
+  font: 500 0.6875rem var(--font); color: var(--texto-3);
+}
+.sidebar__legal-enlace:hover { color: var(--texto); text-decoration: underline; }
+.sidebar--colapsado .sidebar__legal { display: none; }

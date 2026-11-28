@@ -12,6 +12,7 @@ import { useTema } from '../../context/TemaContext';
 import { MARCA } from '../../config/marca';
 import MiPlanAlimentario from './MiPlanAlimentario';
 import AgendarWhatsApp from '../../components/WhatsApp/AgendarWhatsApp';
+import IconoInstagram from '../../components/Marca/IconoInstagram';
 
 const fechaHora = (f) => new Date(f).toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const ESTADO_CITA = { programada: ['Programada', 'info'], realizada: ['Realizada', 'ok'], cancelada: ['Cancelada', 'no'], no_asistio: ['No asistió', 'no'] };
@@ -70,6 +71,13 @@ function Inicio({ datos }) {
           </dl>
         </section>
         <div className="pila">
+          <section className="panel mi-espacio__instagram">
+            <h2><IconoInstagram size={20} aria-hidden="true" /> Recomendaciones</h2>
+            <p className="panel-descripcion">Consejos, recetas y recomendaciones de nutrición en nuestro Instagram.</p>
+            <a className="boton boton--secundario" href={MARCA.instagram} target="_blank" rel="noopener noreferrer">
+              <IconoInstagram aria-hidden="true" /> Ver {MARCA.instagramUsuario}
+            </a>
+          </section>
           <section className="panel">
             <h2>Mi nutriólogo(a)</h2>
             {responsable ? (

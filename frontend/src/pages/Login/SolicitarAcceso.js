@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Send, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { authApi } from '../../services/api';
+import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
 
 const TIPOS = [
   ['nutriologo', 'Nutriólogo(a)', 'Atiendo pacientes en el consultorio.'],
@@ -8,7 +9,7 @@ const TIPOS = [
   ['docente', 'Docente', 'Supervisión o enseñanza (sin datos identificables).'],
   ['paciente', 'Paciente', 'Quiero consultar mi dieta, citas y progreso.'],
 ];
-const VACIO = { nombre: '', correo: '', telefono: '', rolSolicitado: '', cedulaProfesional: '', mensaje: '', contrasena: '', confirmacion: '' };
+const VACIO = { nombre: '', correo: '', telefono: '', rolSolicitado: '', cedulaProfesional: '', mensaje: '', contrasena: '', confirmacion: '', aceptaPrivacidad: false };
 
 /**
  * Registro por cuenta propia: la persona elige su correo y contraseña y el tipo de acceso.
@@ -32,7 +33,7 @@ function SolicitarAcceso({ onVolver }) {
     if (f.contrasena !== f.confirmacion) { setErrores({ confirmacion: 'Las contraseñas no coinciden' }); return; }
     setEnviando(true);
     try {
-      const { confirmacion, ...datos } = f;
+      const { confirmacion, aceptaPrivacidad, ...datos } = f;
       if (datos.rolSolicitado !== 'nutriologo') delete datos.cedulaProfesional;
       const r = await authApi.solicitarAcceso(datos);
       setEnviada(r.mensaje);
@@ -109,8 +110,15 @@ function SolicitarAcceso({ onVolver }) {
         <label htmlFor="sol-msg">Mensaje para el consultorio</label>
         <input id="sol-msg" value={f.mensaje} maxLength={500} placeholder="Ej. Soy paciente de la Dra. García" onChange={(e) => cambiar('mensaje', e.target.value)} />
       </div>
+      <div className="campo login__consentimiento">
+        <label className="login__consentimiento-etiqueta">
+          <input type="checkbox" required checked={f.aceptaPrivacidad} onChange={(e) => cambiar('aceptaPrivacidad', e.target.checked)} />
+          <span>He leído el aviso de privacidad y doy mi consentimiento expreso para el tratamiento de mis datos personales, incluidos los de salud. *</span>
+        </label>
+        <EnlaceAvisoPrivacidad>Leer el aviso de privacidad</EnlaceAvisoPrivacidad>
+      </div>
       {error && <p className="aviso aviso--error" role="alert">{error}</p>}
-      <button className="boton boton--primario login__boton" type="submit" disabled={enviando}>
+      <button className="boton boton--primario login__boton" type="submit" disabled={enviando || !f.aceptaPrivacidad}>
         <Send aria-hidden="true" /> {enviando ? 'Enviando…' : 'Enviar solicitud'}
       </button>
       <button type="button" className="boton boton--fantasma login__boton" onClick={onVolver}>

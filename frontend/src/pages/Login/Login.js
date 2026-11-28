@@ -4,6 +4,9 @@ import { useAuth } from '../../context/AuthContext';
 import { MARCA } from '../../config/marca';
 import LogoNutriva from '../../components/Marca/LogoNutriva';
 import SelectorTema from '../../components/Tema/SelectorTema';
+import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
+import IconoInstagram from '../../components/Marca/IconoInstagram';
+import IconoWhatsApp from '../../components/Marca/IconoWhatsApp';
 import SolicitarAcceso from './SolicitarAcceso';
 import './Login.css';
 
@@ -83,13 +86,26 @@ function Login() {
           href={`https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar una cita en ${MARCA.nombre}.`)}`}>
           <MessageCircle aria-hidden="true" /> Agendar cita por WhatsApp
         </a>
-        <p className="login__whatsapp-ayuda">Te atendemos en el {MARCA.whatsappVisible}</p>
         </>
         )}
 
         <p className="login__pie">
           <ShieldCheck aria-hidden="true" /> Acceso restringido a personal autorizado. Las acciones quedan registradas en la bitácora de auditoría.
         </p>
+        <div className="login__legal">
+          <EnlaceAvisoPrivacidad />
+          <span className="login__contacto">
+            Contáctanos
+            <a className="login__red login__red--whatsapp" href={`https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar una cita en ${MARCA.nombre}.`)}`}
+              target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${MARCA.whatsappVisible}`} title={`WhatsApp ${MARCA.whatsappVisible}`}>
+              <IconoWhatsApp size={20} aria-hidden="true" />
+            </a>
+            <a className="login__red login__instagram" href={MARCA.instagram} target="_blank" rel="noopener noreferrer"
+              aria-label={`Instagram ${MARCA.instagramUsuario}`} title={`Instagram ${MARCA.instagramUsuario}`}>
+              <IconoInstagram size={18} aria-hidden="true" />
+            </a>
+          </span>
+        </div>
       </section>
     </main>
   );

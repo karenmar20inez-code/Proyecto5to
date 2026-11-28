@@ -72,4 +72,16 @@
 /* Agendar cita por WhatsApp desde el inicio de sesión */
 .login .login__whatsapp { margin-top: var(--e3); text-decoration: none; }
 .login__whatsapp svg { color: var(--verde-natural); }
-.login__whatsapp-ayuda { margin-top: 4px; text-align: center; font-size: var(--fs-xs); color: var(--texto-3); }
+/* Instagram, aviso de privacidad y consentimiento */
+/* Pie: aviso de privacidad y "Contáctanos" con el logo de Instagram */
+.login__legal { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e2); }
+.login__contacto { display: inline-flex; align-items: center; gap: var(--e2); font-size: var(--fs-sm); color: var(--texto-2); }
+/* Logos con sus colores de marca (WhatsApp e Instagram) para que se reconozcan */
+.login__red { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #FFFFFF; box-shadow: var(--sombra); transition: transform 0.15s ease; }
+.login__red:hover { transform: scale(1.06); }
+.login__red--whatsapp { background: #25D366; }
+.login__instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.login__consentimiento { gap: 4px; }
+.login .login__consentimiento-etiqueta { display: flex; align-items: flex-start; gap: var(--e2); font-size: var(--fs-xs); font-weight: 400; color: var(--texto-2); cursor: pointer; }
+.login .login__consentimiento-etiqueta input { flex: 0 0 auto; width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--verde-natural); }
+.login__consentimiento .boton { align-self: flex-start; }

@@ -7,6 +7,8 @@ import {
 import { useAuth, nombreRolCompleto } from '../../context/AuthContext';
 import { MARCA } from '../../config/marca';
 import LogoNutriva from '../Marca/LogoNutriva';
+import IconoInstagram from '../Marca/IconoInstagram';
+import EnlaceAvisoPrivacidad from '../Privacidad/AvisoPrivacidad';
 
 /* Navegación principal. `permiso` oculta lo que el rol no puede usar.
    `soloPaciente`: opciones del portal propio (solo cuentas con rol paciente). */
@@ -147,6 +149,12 @@ function Sidebar({ colapsado = false, onNavegar, onMenu, menuExpandido = true, m
           </span>
         </div>
       )}
+      <div className="sidebar__legal">
+        <EnlaceAvisoPrivacidad className="sidebar__legal-enlace" />
+        <a className="sidebar__legal-enlace" href={MARCA.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${MARCA.instagramUsuario}`}>
+          <IconoInstagram size={14} aria-hidden="true" /> Instagram
+        </a>
+      </div>
     </aside>
   );
 }
