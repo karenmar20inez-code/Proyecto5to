@@ -5,3 +5,9 @@
 .mi-espacio__bloqueado svg { width: 20px; height: 20px; color: var(--beige); flex-shrink: 0; }
 .mi-espacio__instagram h2 { display: flex; align-items: center; gap: var(--e2); }
 .mi-espacio__instagram h2 svg { color: var(--beige); }
+
+/* Mi progreso: radar de apego y líneas de peso e IMC */
+.mi-progreso__grafica { position: relative; width: 100%; height: 300px; }
+.mi-progreso__nota { margin-top: var(--e2); color: var(--texto-suave, var(--texto)); font-size: var(--fs-sm, 0.85rem); }
+.mi-progreso__resumen { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e3); }
+@media (max-width: 600px) { .mi-progreso__grafica { height: 260px; } }
