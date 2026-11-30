@@ -1,6 +1,6 @@
 # Roles, permisos y portal del paciente
 
-NUTRIONIX es multiusuario. Cada cuenta tiene **un rol**, y el rol trae un conjunto de **permisos**.
+BIENOVA es multiusuario. Cada cuenta tiene **un rol**, y el rol trae un conjunto de **permisos**.
 La autorización se valida siempre en el backend (middleware de Express); el frontend solo oculta
 lo que el rol no puede usar. La única fuente de verdad es
 `backend/src/Services/seguridad/permisos.js`: para agregar un rol o un permiso basta con editar esa tabla.
@@ -88,7 +88,7 @@ lo que el rol no puede usar. La única fuente de verdad es
   cambia solo. Es una preferencia de interfaz: no se guarda en la base de datos.
 - Los colores de ambos temas son tokens en `frontend/src/index.css` (`:root` y `:root[data-tema="oscuro"]`);
   las gráficas leen los tokens `--grafica-*` y `--clinica-*` al dibujarse.
-- La identidad de NUTRIONIX (nombre, eslogan «Innovación para nutrir mejor», descriptor, logotipo e ilustración) está en
+- La identidad de BIENOVA (nombre, eslogan «El futuro del bienestar comienza aquí», descriptor, logotipo e ilustración) está en
   `frontend/src/config/marca.js`.
 
 ## Generador de planes alimentarios

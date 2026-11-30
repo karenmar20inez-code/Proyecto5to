@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiRefreshCw } from 'react-icons/fi';
-import { Line, Bar, Doughnut, Scatter } from 'react-chartjs-2';
+import { Line, Bar, Doughnut, Scatter, Pie, Radar } from 'react-chartjs-2';
 
 import Card from '../../components/Card/card';
 import Layout from '../../components/Layout/Layout';
 import GraficaDashboard from '../../components/GraficaDashboard';
 import PanelGrafica from '../../components/Graficas/PanelGrafica';
-import { opciones, linea, barras, COLORES, SERIE_CATEGORICA } from '../../components/Graficas/graficas';
+import { opciones, opcionesRadar, opcionesPastel, linea, barras, COLORES, SERIE_CATEGORICA } from '../../components/Graficas/graficas';
 import { estadisticasApi } from '../../services/api';
 
 import './Dashboard.css';
@@ -133,12 +133,15 @@ function Dashboard() {
           )}
         </PanelGrafica>
 
-        <PanelGrafica titulo="Asistencia y adherencia" descripcion="Porcentajes mensuales calculados."
+        <PanelGrafica titulo="Asistencia y adherencia" descripcion="Gráfica de radar: cada eje es un mes; porcentajes mensuales calculados."
           cargando={espera} vacio={m && sinDatos([...m.asistencia, ...m.adherencia])}>
           {m && (
-            <Line options={opciones({ unidad: '%', extra: { y: { min: 0, max: 100 } } })} data={{
+            <Radar options={opcionesRadar({ unidad: '%', max: 100 })} data={{
               labels: MESES,
-              datasets: [linea('Asistencia', m.asistencia, COLORES.blanco), linea('Adherencia', m.adherencia, COLORES.verdeClaro)],
+              datasets: [
+                { ...linea('Asistencia', m.asistencia, COLORES.blanco), fill: true, backgroundColor: COLORES.blancoSuave, pointRadius: 3, tension: 0 },
+                { ...linea('Adherencia', m.adherencia, COLORES.verdeClaro), fill: true, backgroundColor: COLORES.verdeSuave, pointRadius: 3, tension: 0 },
+              ],
             }} />
           )}
         </PanelGrafica>
@@ -166,11 +169,17 @@ function Dashboard() {
           )}
         </PanelGrafica>
 
-        <PanelGrafica titulo="Distribución de objetivos nutricionales" cargando={espera} vacio={datos && !datos.objetivos.length}>
+        <PanelGrafica titulo="Distribución de objetivos nutricionales" descripcion="Gráfica de pastel: proporción de pacientes por objetivo."
+          cargando={espera} vacio={datos && !datos.objetivos.length}>
           {datos && (
-            <Bar options={{ ...opciones({ leyenda: false }), indexAxis: 'y' }} data={{
+            <Pie options={opcionesPastel()} data={{
               labels: datos.objetivos.map((o) => o.objetivo),
-              datasets: [barras('Pacientes', datos.objetivos.map((o) => o.total), datos.objetivos.map((_, i) => SERIE_CATEGORICA[i % SERIE_CATEGORICA.length]))],
+              datasets: [{
+                label: 'Pacientes',
+                data: datos.objetivos.map((o) => o.total),
+                backgroundColor: datos.objetivos.map((_, i) => SERIE_CATEGORICA[i % SERIE_CATEGORICA.length]),
+                borderColor: COLORES.fondo, borderWidth: 2, hoverOffset: 8,
+              }],
             }} />
           )}
         </PanelGrafica>

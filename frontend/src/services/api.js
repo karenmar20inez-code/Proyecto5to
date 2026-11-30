@@ -1,6 +1,6 @@
 import { MARCA } from '../config/marca';
 /* ==========================================
-   CLIENTE HTTP DE NUTRIONIX
+   CLIENTE HTTP DE BIENOVA
    - URL configurable con REACT_APP_API_URL (por omisión, backend local :5000)
    - Autenticación: token de sesión en sessionStorage (se borra al cerrar la pestaña)
    - Un 401 dispara el evento "sesion-expirada" para volver al inicio de sesión

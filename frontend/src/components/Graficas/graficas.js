@@ -7,6 +7,7 @@ import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
+  RadialLinearScale,
   PointElement,
   LineElement,
   BarElement,
@@ -16,7 +17,7 @@ import {
   Legend,
 } from 'chart.js';
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Filler, Tooltip, Legend);
+ChartJS.register(CategoryScale, LinearScale, RadialLinearScale, PointElement, LineElement, BarElement, ArcElement, Filler, Tooltip, Legend);
 ChartJS.defaults.font.family = "'Inter', system-ui, sans-serif";
 
 /** Valor actual de un token de color (con respaldo si aún no hay estilos cargados) */
@@ -86,6 +87,43 @@ export function opciones({ leyenda = true, unidad = '', ejesVisibles = true, api
         }
       : undefined,
     spanGaps: true,
+  };
+}
+
+/** Opciones para gráficas de radar (ejes radiales con los colores del tema) */
+export function opcionesRadar({ unidad = '', min = 0, max } = {}) {
+  return {
+    ...opciones({ unidad, ejesVisibles: false }),
+    scales: {
+      r: {
+        min, max,
+        ticks: { color: COLORES.texto, backdropColor: 'transparent', stepSize: max ? max / 4 : undefined, font: { size: 10 } },
+        grid: { color: COLORES.rejilla },
+        angleLines: { color: COLORES.rejilla },
+        pointLabels: { color: colorTema('--grafica-leyenda', '#4E3A20'), font: { size: 11 } },
+      },
+    },
+  };
+}
+
+/** Opciones para gráficas de pastel: la etiqueta muestra el total y el porcentaje */
+export function opcionesPastel() {
+  const base = opciones({ ejesVisibles: false });
+  return {
+    ...base,
+    interaction: { mode: 'nearest', intersect: true },
+    plugins: {
+      ...base.plugins,
+      tooltip: {
+        ...base.plugins.tooltip,
+        callbacks: {
+          label: (c) => {
+            const total = c.dataset.data.reduce((t, v) => t + (Number(v) || 0), 0);
+            return `${c.label}: ${c.formattedValue} (${total ? Math.round((c.raw / total) * 100) : 0} %)`;
+          },
+        },
+      },
+    },
   };
 }
 

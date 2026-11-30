@@ -1,7 +1,7 @@
 import Loader from './Loaders';
 import { MARCA } from '../../config/marca';
 
-/** Pantalla de carga de NUTRIONIX (al abrir la aplicación y al entrar). Anuncia el estado a lectores de pantalla. */
+/** Pantalla de carga de BIENOVA (al abrir la aplicación y al entrar). Anuncia el estado a lectores de pantalla. */
 function PantallaCarga({ mensaje = `Cargando ${MARCA.nombre}…` }) {
   return (
     <div className="loader-pantalla-completa" role="status" aria-live="polite">

@@ -1,7 +1,7 @@
 {
-  "short_name": "NUTRIONIX",
-  "name": "NUTRIONIX — Sistema Integral de Gestión Nutricional",
-  "description": "Innovación para nutrir mejor",
+  "short_name": "BIENOVA",
+  "name": "BIENOVA — Sistema Integral de Gestión Nutricional",
+  "description": "El futuro del bienestar comienza aquí",
   "icons": [{ "src": "LaNutria.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" }],
   "start_url": ".",
   "display": "standalone",
