@@ -5,7 +5,6 @@ import { Line, Bar, Doughnut, Scatter, Pie, Radar } from 'react-chartjs-2';
 
 import Card from '../../components/Card/card';
 import Layout from '../../components/Layout/Layout';
-import GraficaDashboard from '../../components/GraficaDashboard';
 import PanelGrafica from '../../components/Graficas/PanelGrafica';
 import { opciones, opcionesRadar, opcionesPastel, linea, barras, COLORES, SERIE_CATEGORICA } from '../../components/Graficas/graficas';
 import { estadisticasApi } from '../../services/api';
@@ -297,8 +296,6 @@ function Dashboard() {
         </section>
       </div>
 
-      {/* Tabla de usuarios del sistema (se conserva) */}
-      <GraficaDashboard mostrarGraficas={false} />
     </Layout>
   );
 }
