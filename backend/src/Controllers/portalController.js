@@ -15,12 +15,16 @@ const Medicion = require('../Models/Medicion');
 const PlanNutricional = require('../Models/PlanNutricional');
 const Adherencia = require('../Models/Adherencia');
 const Dieta = require('../Models/Dieta');
+const Consulta = require('../Models/Consulta');
 const { sembrarBase } = require('./dietaController');
 const { registrarAuditoria } = require('../Services/auditoria');
 const { ErrorHttp, controlador } = require('../Services/http');
 
 const ANTROPOMETRIA = ['pesoKg', 'estaturaCm', 'cinturaCm', 'caderaCm', 'grasaPorcentaje', 'masaMuscularKg'];
 const CLINICOS = ['presionSistolica', 'presionDiastolica', 'glucosaMgDl', 'colesterolTotalMgDl', 'hdlMgDl', 'ldlMgDl', 'trigliceridosMgDl', 'hba1cPct'];
+
+/** Tiempos de comida con platillo de una dieta, sin repetir y en orden de aparición */
+const tiemposDe = (dieta) => [...new Set((dieta.dias || []).flatMap((d) => (d.comidas || []).filter((c) => c.platillo).map((c) => c.tiempo)))];
 
 const imcDe = (peso, estatura) => (peso && estatura ? Math.round((peso / ((estatura / 100) ** 2)) * 10) / 10 : null);
 
@@ -35,12 +39,17 @@ const miEspacio = controlador(async (req, res) => {
     Expediente.findOne({ pacienteId }).lean(),
   ]);
   if (!paciente || !expediente) throw new ErrorHttp(404, 'No encontramos tu expediente. Comunícate con tu consultorio.');
-  // Solo lo autorizado expresamente por su nutriólogo (lo no definido cuenta como no autorizado)
-  const portal = Object.fromEntries(Expediente.CLAVES_PORTAL.map((k) => [k, expediente.portal?.[k] === true]));
+  // Su progreso siempre es visible; el resto, solo lo autorizado expresamente por su nutriólogo
+  // (lo no definido cuenta como no autorizado)
+  const portal = Object.fromEntries(Expediente.CLAVES_PORTAL.map((k) => [
+    k, Expediente.SIEMPRE_VISIBLES_PORTAL.includes(k) || expediente.portal?.[k] === true,
+  ]));
 
   const ahora = new Date();
-  if (portal.dieta && paciente.dietaId) await sembrarBase(); // el catálogo inicial existe aunque nadie haya abierto Dietas
-  const [responsable, consultorio, citas, mediciones, plan, dieta] = await Promise.all([
+  // La dieta se lee si se comparte o para el apego por tiempo de comida (Mi progreso)
+  const leerDieta = Boolean(paciente.dietaId && (portal.dieta || portal.cumplimiento));
+  if (leerDieta) await sembrarBase(); // el catálogo inicial existe aunque nadie haya abierto Dietas
+  const [responsable, consultorio, citas, mediciones, plan, dieta, consultas, solicitudes] = await Promise.all([
     expediente.responsableId ? Usuario.findById(expediente.responsableId).select('nombre cedulaProfesional especialidad correo telefono').lean() : null,
     paciente.consultorioId ? Consultorio.findById(paciente.consultorioId).select('nombre direccion telefono').lean() : null,
     portal.citas ? Cita.find({ pacienteId }).select('fechaHora duracionMin motivo estado').sort({ fechaHora: -1 }).limit(50).lean() : [],
@@ -48,7 +57,12 @@ const miEspacio = controlador(async (req, res) => {
       ? Medicion.find({ pacienteId, vigente: true, anulada: { $ne: true } }).sort({ fecha: 1 }).lean()
       : [],
     portal.recomendaciones ? PlanNutricional.findOne({ pacienteId, estado: 'vigente' }).select('nombre vigencia recomendaciones').sort({ updatedAt: -1 }).lean() : null,
-    portal.dieta && paciente.dietaId ? Dieta.findOne({ clave: paciente.dietaId }).lean() : null,
+    leerDieta ? Dieta.findOne({ clave: paciente.dietaId }).lean() : null,
+    // Solo si ya tuvo alguna consulta (para orientar al paciente en «Mi progreso»); no se envía su contenido
+    Consulta.countDocuments({ pacienteId }),
+    // Sus propias solicitudes de cita pendientes: siempre las ve, aunque las citas no estén compartidas
+    Cita.find({ pacienteId, estado: 'solicitada', fechaHora: { $gte: new Date(Date.now() - 864e5) } })
+      .select('fechaHora motivo modalidad estado').sort({ fechaHora: 1 }).lean(),
   ]);
 
   // Mediciones: solo los campos autorizados (nunca notas, responsable ni versiones)
@@ -84,10 +98,51 @@ const miEspacio = controlador(async (req, res) => {
     citas: citas.map((c) => ({ ...c, _id: String(c._id) })),
     proximaCita: citas.filter((c) => c.estado === 'programada' && new Date(c.fechaHora) >= ahora).sort((a, b) => new Date(a.fechaHora) - new Date(b.fechaHora))[0] || null,
     progreso,
+    // Sin consultas ni mediciones aún no hay progreso que mostrar
+    tieneConsultas: consultas > 0 || mediciones.length > 0,
+    solicitudesCita: solicitudes.map((c) => ({ ...c, _id: String(c._id) })),
     plan: plan && { nombre: plan.nombre, vigencia: plan.vigencia, recomendaciones: portal.recomendaciones ? plan.recomendaciones : undefined },
-    dieta: dieta && { ...dieta, id: dieta.clave, _id: undefined, creadoPor: undefined, actualizadoPor: undefined },
+    // El menú completo solo si el nutriólogo comparte la dieta
+    dieta: portal.dieta && dieta ? { ...dieta, id: dieta.clave, _id: undefined, creadoPor: undefined, actualizadoPor: undefined } : null,
+    // Para el radar de apego basta con los nombres de los tiempos de comida (sin platillos)
+    tiemposDieta: portal.cumplimiento && dieta ? tiemposDe(dieta) : [],
     cumplimiento,
   });
 });
 
-module.exports = { miEspacio };
+const MOTIVOS_SOLICITUD = { seguimiento: 'Seguimiento', revision: 'Revisión de mi plan', primera: 'Valoración', otro: 'Consulta' };
+const MAX_SOLICITUDES_PENDIENTES = 3;
+const DIAS_MAX_SOLICITUD = 180;
+
+// POST /api/portal/citas  { fechaHora (ISO), motivo, modalidad }
+// El paciente solicita una cita; queda «solicitada» hasta que el personal la confirme o la rechace.
+const solicitarCita = controlador(async (req, res) => {
+  const pacienteId = req.usuario.pacienteId;
+  if (req.usuario.rol !== 'paciente' || !pacienteId) {
+    throw new ErrorHttp(404, 'Tu cuenta no está ligada a un paciente. El portal es solo para cuentas de paciente.');
+  }
+  const { fechaHora, motivo = 'seguimiento', modalidad = 'presencial' } = req.body || {};
+  const fecha = new Date(fechaHora);
+  const ahora = Date.now();
+  if (!fechaHora || Number.isNaN(fecha.getTime())) throw new ErrorHttp(400, 'Indica la fecha y la hora que prefieres');
+  if (fecha.getTime() <= ahora) throw new ErrorHttp(400, 'Elige una fecha y hora futuras');
+  if (fecha.getTime() > ahora + DIAS_MAX_SOLICITUD * 864e5) throw new ErrorHttp(400, `Elige una fecha dentro de los próximos ${DIAS_MAX_SOLICITUD} días`);
+  if (!MOTIVOS_SOLICITUD[motivo]) throw new ErrorHttp(400, 'Motivo no válido');
+  if (!Cita.MODALIDADES_CITA.includes(modalidad)) throw new ErrorHttp(400, 'Modalidad no válida');
+  if (!(await Paciente.exists({ _id: pacienteId }))) throw new ErrorHttp(404, 'No encontramos tu expediente. Comunícate con tu consultorio.');
+
+  const pendientes = await Cita.countDocuments({ pacienteId, estado: 'solicitada', fechaHora: { $gte: new Date(ahora) } });
+  if (pendientes >= MAX_SOLICITUDES_PENDIENTES) {
+    throw new ErrorHttp(409, `Ya tienes ${pendientes} solicitudes pendientes. Espera a que el consultorio las confirme.`);
+  }
+
+  const responsable = 'Paciente (portal)';
+  const cita = await Cita.create({
+    pacienteId, fechaHora: fecha, motivo: MOTIVOS_SOLICITUD[motivo], modalidad, estado: 'solicitada', origen: 'portal',
+    responsable, historialEstados: [{ estado: 'solicitada', responsable, motivo: 'Solicitud desde el portal del paciente' }],
+  });
+  registrarAuditoria(req, { accion: 'crear', entidad: 'Cita', entidadId: cita._id, pacienteId, campos: ['fechaHora', 'motivo', 'modalidad'] });
+  res.status(201).json({ _id: String(cita._id), fechaHora: cita.fechaHora, motivo: cita.motivo, modalidad: cita.modalidad, estado: cita.estado });
+});
+
+module.exports = { miEspacio, solicitarCita };

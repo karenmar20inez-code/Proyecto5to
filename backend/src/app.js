@@ -55,6 +55,7 @@ app.use('/api/consultorios', consultoriosRouter);
 app.use('/api/solicitudes', solicitudesRouter);
 // Portal del paciente: solo su propia información (el paciente se toma de la sesión)
 app.get('/api/portal', exigirPermiso('portal:propio'), portal.miEspacio);
+app.post('/api/portal/citas', exigirPermiso('portal:propio'), portal.solicitarCita);
 app.get('/api/portal/plan-alimentario', exigirPermiso('portal:propio'), generador.portalPlan);
 app.put('/api/portal/preferencias', exigirPermiso('portal:propio'), generador.portalPreferencias);
 app.use('/api/pacientes', pacienteRoutes);

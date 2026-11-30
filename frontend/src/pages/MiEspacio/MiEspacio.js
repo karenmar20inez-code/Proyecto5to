@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CalendarDays, Utensils, TrendingUp, UserRound, RefreshCw, Lock, Salad } from 'lucide-react';
+import { CalendarDays, Utensils, TrendingUp, UserRound, RefreshCw, Lock, Salad, MessageCircle } from 'lucide-react';
 import Layout from '../../components/Layout/Layout';
 import { Line, Radar } from 'react-chartjs-2';
 import { SerieTemporal } from '../../components/Graficas/GraficasClinicas';
@@ -13,11 +13,14 @@ import './MiEspacio.css';
 import { useTema } from '../../context/TemaContext';
 import { MARCA } from '../../config/marca';
 import MiPlanAlimentario from './MiPlanAlimentario';
-import AgendarWhatsApp from '../../components/WhatsApp/AgendarWhatsApp';
+import AgendarWhatsApp, { mensajeCita } from '../../components/WhatsApp/AgendarWhatsApp';
+import SolicitarCitaApp, { SolicitudesPendientes } from '../../components/Citas/SolicitarCitaApp';
+import Modal from '../../components/ui/Modal';
+import { enlaceWhatsApp } from '../../config/marca';
 import IconoInstagram from '../../components/Marca/IconoInstagram';
 
 const fechaHora = (f) => new Date(f).toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-const ESTADO_CITA = { programada: ['Programada', 'info'], realizada: ['Realizada', 'ok'], cancelada: ['Cancelada', 'no'], no_asistio: ['No asistió', 'no'] };
+const ESTADO_CITA = { programada: ['Programada', 'info'], realizada: ['Realizada', 'ok'], cancelada: ['Cancelada', 'no'], no_asistio: ['No asistió', 'no'], solicitada: ['Por confirmar', 'aviso'] };
 const SECCIONES = [
   ['', 'Inicio', UserRound],
   ['dieta', 'Mi dieta', Utensils],
@@ -163,8 +166,14 @@ function MiDieta({ datos }) {
   );
 }
 
-function MisCitas({ datos }) {
-  const agendar = <AgendarWhatsApp paciente={datos.paciente} folio={datos.expediente.folio} />;
+function MisCitas({ datos, recargar }) {
+  // Dos formas de agendar: dentro de la app (solicitud) o por WhatsApp
+  const agendar = (
+    <div className="rejilla-2">
+      <SolicitarCitaApp solicitudes={datos.solicitudesCita} onEnviada={recargar} />
+      <AgendarWhatsApp paciente={datos.paciente} folio={datos.expediente.folio} />
+    </div>
+  );
   if (!datos.portal.citas) return <div className="pila">{agendar}<NoCompartido que="tus citas" /></div>;
   const ahora = Date.now();
   const proximas = datos.citas.filter((c) => new Date(c.fechaHora) >= ahora).sort((a, b) => new Date(a.fechaHora) - new Date(b.fechaHora));
@@ -201,9 +210,7 @@ const fechaLocal = (dias = 0) => {
 };
 
 /** % de cumplimiento por tiempo de comida (cumplió 1, parcial 0.5, no 0); null si no hay registros */
-function apegoPorTiempo(dieta, cumplimiento, desde = null) {
-  const tiempos = [];
-  dieta.dias.forEach((d) => comidasEvaluables(d).forEach((c) => { if (!tiempos.includes(c.tiempo)) tiempos.push(c.tiempo); }));
+function apegoPorTiempo(tiempos, cumplimiento, desde = null) {
   return tiempos.map((tiempo) => {
     const registros = cumplimiento.filter((r) => r.tiempo === tiempo && VALOR_CUMPLIMIENTO[r.estado] != null && (!desde || r.fecha >= desde));
     const puntos = registros.reduce((t, r) => t + VALOR_CUMPLIMIENTO[r.estado], 0);
@@ -212,9 +219,9 @@ function apegoPorTiempo(dieta, cumplimiento, desde = null) {
 }
 
 /** Radar: qué tanto se apega el paciente a su dieta en cada tiempo de comida, contra la meta del 100 % */
-function RadarApego({ dieta, cumplimiento }) {
-  const total = apegoPorTiempo(dieta, cumplimiento);
-  const semana = apegoPorTiempo(dieta, cumplimiento, fechaLocal(6));
+function RadarApego({ tiempos, cumplimiento }) {
+  const total = apegoPorTiempo(tiempos, cumplimiento);
+  const semana = apegoPorTiempo(tiempos, cumplimiento, fechaLocal(6));
   const conRegistros = total.filter((t) => t.porcentaje != null);
   const sinRegistro = total.filter((t) => t.porcentaje == null).map((t) => t.tiempo);
   const haySemana = semana.some((t) => t.porcentaje != null);
@@ -225,7 +232,7 @@ function RadarApego({ dieta, cumplimiento }) {
       <h2>¿Me estoy apegando a mi dieta?</h2>
       <p className="mi-progreso__nota">Cada eje es un tiempo de comida. La línea punteada es la meta (100 %); mientras más se acerque tu área a ella, más te estás apegando a tu plan.</p>
       {!total.length ? <p className="vacio">Tu dieta aún no tiene comidas asignadas.</p>
-        : !conRegistros.length ? <p className="vacio">Aún no hay comidas registradas. Marca en «Mi dieta» si cumpliste cada comida para ver tu avance.</p>
+        : !conRegistros.length ? <p className="vacio">Aún no hay comidas registradas. Tu avance aparecerá aquí cuando se registre si cumpliste cada comida.</p>
           : (
             <>
               <div className="mi-progreso__grafica" role="img"
@@ -290,9 +297,44 @@ function LineasPesoImc({ progreso }) {
   );
 }
 
-function MiProgreso({ datos }) {
+/** Mi progreso sin ninguna consulta: invita a agendar la primera, en la app o por WhatsApp */
+function SinConsultas({ datos, recargar }) {
+  const [solicitar, setSolicitar] = useState(false);
+  const pendientes = datos.solicitudesCita || [];
+  const mensaje = mensajeCita({ nombre: datos.paciente.nombreCompleto, folio: datos.expediente.folio, motivo: 'primera' });
+  return (
+    <section className="panel mi-progreso__sin-consultas">
+      <TrendingUp className="mi-progreso__icono" aria-hidden="true" />
+      <h2>Tu progreso empieza con tu primera consulta</h2>
+      <p>Cuando tengas tu primera consulta, tu nutriólogo registrará tus medidas y aquí verás cómo avanzas: tu peso, tu IMC y qué tanto te apegas a tu dieta.</p>
+      {pendientes.length > 0 && (
+        <div className="mi-progreso__pendientes">
+          <p className="mi-progreso__nota">Ya solicitaste tu cita; el consultorio te la confirmará pronto:</p>
+          <SolicitudesPendientes solicitudes={pendientes} />
+        </div>
+      )}
+      <div className="encabezado-acciones mi-progreso__acciones">
+        <button type="button" className="boton boton--primario" onClick={() => setSolicitar(true)}>
+          <CalendarDays aria-hidden="true" /> Solicitar cita en la app
+        </button>
+        <a className="boton boton--secundario" href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener noreferrer">
+          <MessageCircle aria-hidden="true" /> Agendar por WhatsApp
+        </a>
+      </div>
+      <Modal abierto={solicitar} titulo="Solicitar cita" onCerrar={() => setSolicitar(false)} cerrarAlFondo={false}>
+        <SolicitarCitaApp enPanel={false} motivoInicial="primera" onEnviada={recargar} />
+      </Modal>
+    </section>
+  );
+}
+
+function MiProgreso({ datos, recargar }) {
   const { portal, progreso, dieta, cumplimiento } = datos;
-  const verApego = Boolean(portal.cumplimiento && dieta);
+  if (datos.tieneConsultas === false) return <SinConsultas datos={datos} recargar={recargar} />;
+  // Tiempos de comida de su dieta (el servidor los envía aunque el menú no esté compartido)
+  const tiempos = datos.tiemposDieta?.length ? datos.tiemposDieta
+    : [...new Set((dieta?.dias || []).flatMap((d) => comidasEvaluables(d).map((c) => c.tiempo)))];
+  const verApego = Boolean(portal.cumplimiento && tiempos.length);
   const verMediciones = portal.progreso || portal.indicadoresClinicos;
   if (!verApego && !verMediciones) return <NoCompartido que="tu progreso" />;
   const conPesoImc = portal.progreso && progreso.some((m) => m.pesoKg != null);
@@ -301,7 +343,7 @@ function MiProgreso({ datos }) {
   return (
     <div className="mi-espacio__progreso">
       <div className="rejilla-2">
-        {verApego && <RadarApego dieta={dieta} cumplimiento={cumplimiento || []} />}
+        {verApego && <RadarApego tiempos={tiempos} cumplimiento={cumplimiento || []} />}
         {conPesoImc && <LineasPesoImc progreso={progreso} />}
       </div>
       {verMediciones && !conPesoImc && !disponibles.length && <section className="panel vacio">Aún no hay mediciones registradas.</section>}
@@ -349,7 +391,7 @@ function MiEspacio() {
         </p>
       )}
       {!datos && !error && <div className="esqueleto" style={{ height: 320 }} />}
-      {datos && <Contenido datos={datos} />}
+      {datos && <Contenido datos={datos} recargar={cargar} />}
     </Layout>
   );
 }

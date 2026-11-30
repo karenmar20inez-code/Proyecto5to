@@ -131,6 +131,7 @@ const ESTADO_CITA = {
   realizada: { texto: 'Realizada', tono: 'ok' },
   cancelada: { texto: 'Cancelada', tono: 'medio' },
   no_asistio: { texto: 'No asistió', tono: 'no' },
+  solicitada: { texto: 'Solicitada por el paciente', tono: 'aviso' },
 };
 
 export function PanelCitas({ pacienteId, citas = [], onCambio }) {
@@ -175,7 +176,13 @@ export function PanelCitas({ pacienteId, citas = [], onCambio }) {
               <br /><small>{c.motivo || 'Consulta'}</small>
             </span>
             <span className="lista-alertas__banderas">
-              <span className={`insignia insignia--${ESTADO_CITA[c.estado].tono}`}>{ESTADO_CITA[c.estado].texto}</span>
+              <span className={`insignia insignia--${ESTADO_CITA[c.estado]?.tono || ''}`}>{ESTADO_CITA[c.estado]?.texto || c.estado}</span>
+              {c.estado === 'solicitada' && (
+                <>
+                  <button className="boton boton--secundario boton--chico" title="Confirmar en la fecha solicitada" aria-label="Confirmar solicitud" onClick={() => estado(c, 'programada')}><FiCheck /></button>
+                  <button className="boton boton--peligro boton--chico" title="Rechazar" aria-label="Rechazar solicitud" onClick={() => estado(c, 'cancelada')}><FiX /></button>
+                </>
+              )}
               {c.estado === 'programada' && (
                 <>
                   <button className="boton boton--secundario boton--chico" title="Marcar realizada" aria-label="Marcar realizada" onClick={() => estado(c, 'realizada')}><FiCheck /></button>

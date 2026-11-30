@@ -42,8 +42,9 @@ const crear = controlador(async (req, res) => {
   await exigirAgenda(req, pacienteId, true);
   if (!(await Paciente.exists({ _id: pacienteId }))) throw new ErrorHttp(404, 'Paciente no encontrado');
 
-  const datos = tomarCampos(req.body, ['fechaHora', 'duracionMin', 'motivo', 'notas', 'estado']);
+  const datos = tomarCampos(req.body, ['fechaHora', 'duracionMin', 'motivo', 'notas', 'estado', 'modalidad']);
   const estado = datos.estado || 'programada';
+  if (estado === 'solicitada') throw new ErrorHttp(400, 'Solo el paciente solicita citas desde su portal');
   const cita = await Cita.create({
     ...datos,
     estado,
@@ -64,15 +65,20 @@ const actualizar = controlador(async (req, res) => {
   if (!cita) throw new ErrorHttp(404, 'Cita no encontrada');
   await exigirAgenda(req, cita.pacienteId, true);
 
-  const datos = tomarCampos(req.body, ['fechaHora', 'duracionMin', 'motivo', 'notas']);
-  if (Object.keys(datos).length && cita.estado !== 'programada') {
-    throw new ErrorHttp(409, 'Solo se pueden reprogramar citas en estado "programada"');
+  const datos = tomarCampos(req.body, ['fechaHora', 'duracionMin', 'motivo', 'notas', 'modalidad']);
+  // Una solicitud del portal también se puede ajustar (fecha y hora) al confirmarla
+  if (Object.keys(datos).length && !['programada', 'solicitada'].includes(cita.estado)) {
+    throw new ErrorHttp(409, 'Solo se pueden reprogramar citas programadas o solicitadas');
   }
   cita.set(datos);
 
   const { estado, motivoCambio } = req.body || {};
   if (estado && estado !== cita.estado) {
     if (!ESTADOS_CITA.includes(estado)) throw new ErrorHttp(400, 'Estado de cita no válido');
+    if (estado === 'solicitada') throw new ErrorHttp(400, 'Solo el paciente solicita citas desde su portal');
+    if (cita.estado === 'solicitada' && !['programada', 'cancelada'].includes(estado)) {
+      throw new ErrorHttp(409, 'Una solicitud de cita solo se confirma (programada) o se rechaza (cancelada)');
+    }
     cita.estado = estado;
     cita.historialEstados.push({ estado, responsable: req.responsable, motivo: motivoCambio });
   }

@@ -45,4 +45,7 @@ expedienteSchema.statics.siguienteFolio = async function siguienteFolio() {
 
 module.exports = mongoose.model('Expediente', expedienteSchema, 'expedientes');
 module.exports.CLAVES_PORTAL = ['dieta', 'recomendaciones', 'citas', 'progreso', 'cumplimiento', 'indicadoresClinicos'];
+/* Derecho del paciente a ver su propio progreso (mediciones antropométricas y apego a la dieta):
+   siempre visible en su portal, sin depender de que el nutriólogo lo comparta. */
+module.exports.SIEMPRE_VISIBLES_PORTAL = ['progreso', 'cumplimiento'];
 module.exports.ESTADOS_EXPEDIENTE = ESTADOS_EXPEDIENTE;

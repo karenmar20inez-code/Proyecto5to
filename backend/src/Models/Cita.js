@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
-const ESTADOS_CITA = ['programada', 'realizada', 'cancelada', 'no_asistio'];
+/* 'solicitada': la pidió el paciente desde su portal; el personal la confirma (→ programada) o la rechaza (→ cancelada) */
+const ESTADOS_CITA = ['programada', 'realizada', 'cancelada', 'no_asistio', 'solicitada'];
+const MODALIDADES_CITA = ['presencial', 'videollamada'];
 
 const cambioEstadoSchema = new mongoose.Schema(
   {
@@ -26,6 +28,8 @@ const citaSchema = new mongoose.Schema(
       default: 'programada',
       index: true,
     },
+    modalidad: { type: String, enum: { values: MODALIDADES_CITA, message: 'Modalidad no válida' } },
+    origen: { type: String, enum: ['personal', 'portal'], default: 'personal' }, // quién la registró
     historialEstados: [cambioEstadoSchema],
     responsable: { type: String, required: true, trim: true },
   },
@@ -34,3 +38,4 @@ const citaSchema = new mongoose.Schema(
 
 module.exports = mongoose.model('Cita', citaSchema, 'citas');
 module.exports.ESTADOS_CITA = ESTADOS_CITA;
+module.exports.MODALIDADES_CITA = MODALIDADES_CITA;

@@ -98,6 +98,7 @@ export const usuariosApi = {
 /* Portal del paciente: solo su propia información (el backend toma al paciente de la sesión) */
 export const portalApi = {
   miEspacio: () => get('/portal'),
+  solicitarCita: (datos) => post('/portal/citas', datos),
 };
 
 /* Consultorios u organizaciones (ámbito del personal) */
