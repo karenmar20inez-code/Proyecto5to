@@ -23,6 +23,9 @@ const { ErrorHttp, controlador } = require('../Services/http');
 const ANTROPOMETRIA = ['pesoKg', 'estaturaCm', 'cinturaCm', 'caderaCm', 'grasaPorcentaje', 'masaMuscularKg'];
 const CLINICOS = ['presionSistolica', 'presionDiastolica', 'glucosaMgDl', 'colesterolTotalMgDl', 'hdlMgDl', 'ldlMgDl', 'trigliceridosMgDl', 'hba1cPct'];
 
+/** Nombre del nutriólogo del paciente: el responsable del expediente o, si aún no tiene cuenta, el asignado al registrarse */
+const nombreNutriologo = (paciente, responsable) => responsable?.nombre || paciente?.nutriologoAsignado?.nombre || null;
+
 /** Tiempos de comida con platillo de una dieta, sin repetir y en orden de aparición */
 const tiemposDe = (dieta) => [...new Set((dieta.dias || []).flatMap((d) => (d.comidas || []).filter((c) => c.platillo).map((c) => c.tiempo)))];
 
@@ -93,6 +96,8 @@ const miEspacio = controlador(async (req, res) => {
     responsable: responsable && {
       nombre: responsable.nombre, cedulaProfesional: responsable.cedulaProfesional, especialidad: responsable.especialidad,
     },
+    // Su nutriólogo asignado (solo consulta: el paciente no puede cambiarlo)
+    nutriologoAsignado: nombreNutriologo(paciente, responsable),
     consultorio,
     portal,
     citas: citas.map((c) => ({ ...c, _id: String(c._id) })),
@@ -108,6 +113,20 @@ const miEspacio = controlador(async (req, res) => {
     tiemposDieta: portal.cumplimiento && dieta ? tiemposDe(dieta) : [],
     cumplimiento,
   });
+});
+
+// GET /api/portal/nutriologo  → { nombre } de su nutriólogo asignado (para «Mi perfil»)
+const miNutriologo = controlador(async (req, res) => {
+  const pacienteId = req.usuario.pacienteId;
+  if (req.usuario.rol !== 'paciente' || !pacienteId) {
+    throw new ErrorHttp(404, 'Tu cuenta no está ligada a un paciente. El portal es solo para cuentas de paciente.');
+  }
+  const [paciente, expediente] = await Promise.all([
+    Paciente.findById(pacienteId).select('nutriologoAsignado').lean(),
+    Expediente.findOne({ pacienteId }).select('responsableId').lean(),
+  ]);
+  const responsable = expediente?.responsableId ? await Usuario.findById(expediente.responsableId).select('nombre').lean() : null;
+  res.json({ nombre: nombreNutriologo(paciente, responsable) });
 });
 
 const MOTIVOS_SOLICITUD = { seguimiento: 'Seguimiento', revision: 'Revisión de mi plan', primera: 'Valoración', otro: 'Consulta' };
@@ -145,4 +164,4 @@ const solicitarCita = controlador(async (req, res) => {
   res.status(201).json({ _id: String(cita._id), fechaHora: cita.fechaHora, motivo: cita.motivo, modalidad: cita.modalidad, estado: cita.estado });
 });
 
-module.exports = { miEspacio, solicitarCita };
+module.exports = { miEspacio, solicitarCita, miNutriologo };

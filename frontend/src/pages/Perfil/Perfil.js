@@ -1,9 +1,26 @@
-import React, { useState } from 'react';
-import { KeyRound } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { KeyRound, Stethoscope } from 'lucide-react';
 import Layout from '../../components/Layout/Layout';
 import { useAuth, nombreRolCompleto } from '../../context/AuthContext';
-import { authApi } from '../../services/api';
+import { authApi, portalApi } from '../../services/api';
 import { MARCA } from '../../config/marca';
+
+/** Paciente: su nutriólogo asignado (solo consulta; no lo puede cambiar) */
+function MiNutriologo() {
+  const [nombre, setNombre] = useState(undefined);
+  useEffect(() => { portalApi.nutriologo().then((r) => setNombre(r.nombre)).catch(() => setNombre(null)); }, []);
+  return (
+    <section className="panel">
+      <h2><Stethoscope size={16} aria-hidden="true" /> Mi nutriólogo asignado</h2>
+      {nombre === undefined ? <div className="esqueleto" style={{ height: 24 }} /> : (
+        <dl className="datos" style={{ marginTop: 'var(--e3)' }}>
+          <dt>Nombre</dt><dd>{nombre || 'Aún no tienes un nutriólogo asignado'}</dd>
+        </dl>
+      )}
+      <p className="panel-descripcion">Si necesitas cambiar de nutriólogo, comunícate con tu consultorio.</p>
+    </section>
+  );
+}
 
 function Perfil() {
   const { usuario, salir } = useAuth();
@@ -45,6 +62,7 @@ function Perfil() {
             <div className="formulario-acciones"><button className="boton boton--primario" type="submit">Actualizar contraseña</button></div>
           </form>
         </section>
+        {usuario?.rol === 'paciente' && <MiNutriologo />}
       </div>
     </Layout>
   );

@@ -83,12 +83,12 @@ function Inicio({ datos }) {
             </a>
           </section>
           <section className="panel">
-            <h2>Mi nutriólogo(a)</h2>
-            {responsable ? (
+            <h2>Mi nutriólogo asignado</h2>
+            {responsable || datos.nutriologoAsignado ? (
               <dl className="datos">
-                <dt>Nombre</dt><dd>{responsable.nombre}</dd>
-                {responsable.cedulaProfesional && <><dt>Cédula</dt><dd>{responsable.cedulaProfesional}</dd></>}
-                {responsable.especialidad && <><dt>Especialidad</dt><dd>{responsable.especialidad}</dd></>}
+                <dt>Nombre</dt><dd>{responsable?.nombre || datos.nutriologoAsignado}</dd>
+                {responsable?.cedulaProfesional && <><dt>Cédula</dt><dd>{responsable.cedulaProfesional}</dd></>}
+                {responsable?.especialidad && <><dt>Especialidad</dt><dd>{responsable.especialidad}</dd></>}
                 {consultorio && <><dt>Consultorio</dt><dd>{consultorio.nombre}{consultorio.telefono ? ` · ${consultorio.telefono}` : ''}</dd></>}
               </dl>
             ) : <p className="vacio">Aún no tienes un nutriólogo asignado.</p>}

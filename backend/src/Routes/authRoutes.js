@@ -3,6 +3,7 @@ const auth = require('../Controllers/authController');
 const usuarios = require('../Controllers/usuarioController');
 const consultorios = require('../Controllers/consultorioController');
 const solicitudes = require('../Controllers/solicitudController');
+const registro = require('../Controllers/registroController');
 const { autenticar, exigirPermiso } = require('../Services/seguridad/middleware');
 
 /* /api/auth */
@@ -13,6 +14,8 @@ authRouter.get('/yo', autenticar, auth.yo);
 authRouter.post('/cambiar-contrasena', autenticar, auth.cambiarContrasena);
 // Registro por cuenta propia: crea una solicitud pendiente (no da acceso hasta que se apruebe)
 authRouter.post('/solicitar-acceso', solicitudes.solicitar);
+// Registro autónomo de pacientes: crea la cuenta (rol paciente) activa de inmediato y asigna nutriólogo
+authRouter.post('/registro', registro.registrarPaciente);
 
 /* /api/usuarios (requiere sesión). Además del permiso, el controlador aplica la jerarquía de roles:
    solo se crean, ven y gestionan cuentas de nivel inferior, nunca la propia. */

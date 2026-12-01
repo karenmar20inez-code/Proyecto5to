@@ -74,6 +74,7 @@ export const authApi = {
   cambiarContrasena: (actual, nueva) => post('/auth/cambiar-contrasena', { actual, nueva }),
   /* Registro por cuenta propia: queda pendiente hasta que un superusuario o administrador lo apruebe */
   solicitarAcceso: (datos) => post('/auth/solicitar-acceso', datos),
+  registrarPaciente: (datos) => post('/auth/registro', datos),
 };
 
 /* Revisión de solicitudes de acceso (quien puede crear cuentas) */
@@ -99,6 +100,7 @@ export const usuariosApi = {
 export const portalApi = {
   miEspacio: () => get('/portal'),
   solicitarCita: (datos) => post('/portal/citas', datos),
+  nutriologo: () => get('/portal/nutriologo'),
 };
 
 /* Consultorios u organizaciones (ámbito del personal) */

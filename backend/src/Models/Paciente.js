@@ -93,13 +93,24 @@ const pacienteSchema = new mongoose.Schema(
     dietaId: { type: String, trim: true, default: '' },
     /* Consultorio al que pertenece (ámbito del personal administrativo ligado a un consultorio) */
     consultorioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Consultorio', index: true },
+    /* Cómo se dio de alta: por el personal o por el propio paciente en «Crear cuenta» */
+    origenRegistro: { type: String, enum: ['personal', 'portal'], default: 'personal' },
+    /* Nutriólogo asignado automáticamente al registrarse (sorteado en el servidor entre los autorizados).
+       `usuarioId` se llena cuando existe la cuenta de nutriólogo con ese nombre (entonces es el responsable
+       del expediente). El paciente no puede cambiarlo. */
+    nutriologoAsignado: {
+      nombre: { type: String, trim: true, maxlength: 120 },
+      usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' },
+      fecha: Date,
+    },
   },
   { timestamps: true, versionKey: false }
 );
 
 pacienteSchema.pre('validate', function completarEdad() {
   if (this.fechaNacimiento) this.edad = edadEnFecha(this.fechaNacimiento);
-  if (this.edad === undefined || this.edad === null) {
+  // Quien se registra solo da nombre, correo y teléfono: la fecha de nacimiento se captura en su primera consulta
+  if ((this.edad === undefined || this.edad === null) && this.origenRegistro !== 'portal') {
     this.invalidate('fechaNacimiento', 'Indica la fecha de nacimiento (o la edad en registros anteriores)');
   }
 });

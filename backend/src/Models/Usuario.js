@@ -56,6 +56,14 @@ usuarioSchema.pre('validate', function coherencia() {
   if (this.rol !== 'paciente') this.pacienteId = undefined;
 });
 
+/* Si se crea o reactiva la cuenta de un nutriólogo autorizado para el registro automático de pacientes,
+   se vuelve responsable de los expedientes que lo tenían asignado y aún no tenían responsable. */
+usuarioSchema.post('save', async function vincularPacientesAsignados(doc) {
+  if (doc.rol !== 'nutriologo' || !doc.activo || doc.eliminado) return;
+  const { vincularPendientes } = require('../Services/pacientes/asignacionNutriologo'); // eslint-disable-line global-require
+  await vincularPendientes(doc);
+});
+
 module.exports = mongoose.model('Usuario', usuarioSchema, 'usuarios');
 module.exports.ROLES = ROLES;
 module.exports.NIVELES_ADMINISTRATIVO = NIVELES_ADMINISTRATIVO;

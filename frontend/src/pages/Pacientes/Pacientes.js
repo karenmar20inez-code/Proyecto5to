@@ -216,13 +216,28 @@ function Pacientes() {
   const error = (campo) =>
     erroresCampo[campo] ? <small style={{ color: 'var(--peligro)' }}>{erroresCampo[campo]}</small> : null;
 
+  /* Nutriólogo del paciente: el responsable del expediente o, si aún no tiene cuenta, el asignado al registrarse */
+  const nutriologoDe = (p) => {
+    const responsable = profesionales.find((x) => String(x._id) === String(p.expediente?.responsableId));
+    if (responsable) return responsable.nombre;
+    if (p.nutriologoAsignado?.nombre) {
+      return (
+        <>
+          {p.nutriologoAsignado.nombre}
+          {!p.expediente?.responsableId && <div><small className="insignia insignia--aviso">Sin cuenta vinculada</small></div>}
+        </>
+      );
+    }
+    return '—';
+  };
+
   let cuerpoTabla;
   if (cargandoPacientes) {
-    cuerpoTabla = <tr><td colSpan="6" className="vacio">Cargando pacientes…</td></tr>;
+    cuerpoTabla = <tr><td colSpan="7" className="vacio">Cargando pacientes…</td></tr>;
   } else if (errorPacientes && pacientes.length === 0) {
     cuerpoTabla = (
       <tr>
-        <td colSpan="6" className="vacio">
+        <td colSpan="7" className="vacio">
           {errorPacientes}{' '}
           <button className="boton boton--secundario boton--chico" onClick={recargarPacientes}>
             <FiRefreshCw /> Reintentar
@@ -233,7 +248,7 @@ function Pacientes() {
   } else if (filtrados.length === 0) {
     cuerpoTabla = (
       <tr>
-        <td colSpan="6" className="vacio">
+        <td colSpan="7" className="vacio">
           {pacientes.length ? 'No hay pacientes que coincidan.' : 'Aún no hay pacientes registrados.'}
         </td>
       </tr>
@@ -268,6 +283,10 @@ function Pacientes() {
               {clinico && (dieta ? dieta.nombre : 'Sin dieta')}
               {resumen?.porcentaje != null && ` · ${resumen.porcentaje}% cumplimiento`}
             </small>
+          </td>
+          <td>
+            {nutriologoDe(p)}
+            {p.origenRegistro === 'portal' && <div><small style={{ color: 'var(--color-texto-suave)' }}>Se registró en línea</small></div>}
           </td>
           <td>
             <span className={`insignia insignia--${p.estado === 'activo' ? 'ok' : 'no'}`}>
@@ -355,6 +374,7 @@ function Pacientes() {
                   <th>Edad</th>
                   <th>IMC</th>
                   <th>Objetivo</th>
+                  <th>Nutriólogo asignado</th>
                   <th>Estado</th>
                   <th></th>
                 </tr>

@@ -45,7 +45,37 @@ lo que el rol no puede usar. La única fuente de verdad es
 - **Límite de inicio de sesión:** 5 intentos fallidos bloquean la cuenta 15 min. Además hay un máximo de 20 intentos
   por IP cada 15 min (variable `LOGIN_MAX_POR_IP`).
 
-## Solicitudes de acceso (registro por cuenta propia)
+## Registro autónomo de pacientes («Crear cuenta»)
+
+- En la pantalla de inicio de sesión, **«¿Eres paciente y no tienes cuenta? Crear cuenta»**. Es exclusivo para pacientes:
+  nombre completo, correo, teléfono, contraseña (y su confirmación), mensaje opcional para el consultorio y
+  aceptación del aviso de privacidad.
+- La cuenta se crea **activa de inmediato**, sin aprobación: el servidor crea el paciente, su expediente, su cuenta
+  con rol **paciente** (cualquier rol enviado se ignora) y el registro del consentimiento (aviso de privacidad y datos
+  sensibles). El mensaje queda en el motivo de consulta del expediente.
+- **Nutriólogo asignado:** el servidor sortea uno de **Axel Ponce, Julio Cadena o Luis Mata**
+  (`Services/pacientes/asignacionNutriologo.js`) y lo guarda en `Paciente.nutriologoAsignado`; no cambia al volver a
+  entrar y el paciente no puede modificarlo. Si existe una cuenta activa de nutriólogo con ese nombre, es el responsable
+  del expediente (acceso clínico); si aún no existe, el expediente se vincula solo al crear o reactivar esa cuenta.
+- El paciente ve **«Mi nutriólogo asignado»** en Mi espacio y en Mi perfil; el personal lo ve en la columna
+  **Nutriólogo asignado** de Pacientes.
+- Validaciones en el navegador y en el servidor: correo válido y no registrado (409), teléfono, contraseña de 10+
+  caracteres con letras y números (hash scrypt), contraseñas iguales y consentimiento obligatorio. Máximo 5 registros
+  por hora por conexión (`REGISTROS_MAX_POR_IP`). La fecha de nacimiento se captura en la primera consulta.
+- Las cuentas del personal (nutriólogos, administrativos, docentes) se siguen creando desde Administración.
+
+## Nombre del superusuario principal
+
+- `npm run renombrar-superusuario --prefix backend` muestra (sin guardar) el cambio de «María López» a
+  «Lisette Correa»; con `-- --aplicar` lo guarda. Con `-- --nuevo-correo <correo> --aplicar` también cambia su correo
+  de inicio de sesión (se valida el formato y que no lo use otra cuenta; se cierran sus sesiones abiertas). Solo
+  modifica nombre y correo del mismo registro: conserva contraseña, identificador y permisos. Es idempotente y queda
+  en la bitácora. El correo se escribe al ejecutar el comando, no se guarda en el código. Respalda antes con `npm run respaldo`.
+
+## Solicitudes de acceso (registro por cuenta propia, anterior)
+
+- La pantalla pública ya no usa este flujo (ahora es «Crear cuenta» para pacientes). Se conserva la revisión de las
+  solicitudes que ya existían en **Configuración → Administración → Solicitudes**.
 
 - En la pantalla de inicio de sesión, **"¿No tienes cuenta? Solicitar acceso"**: la persona escribe su nombre, correo,
   teléfono, **su propia contraseña** y el tipo de acceso (nutriólogo, administrativo, docente o paciente).

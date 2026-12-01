@@ -7,7 +7,7 @@ import SelectorTema from '../../components/Tema/SelectorTema';
 import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
 import IconoInstagram from '../../components/Marca/IconoInstagram';
 import IconoWhatsApp from '../../components/Marca/IconoWhatsApp';
-import SolicitarAcceso from './SolicitarAcceso';
+import RegistroPaciente from './RegistroPaciente';
 import './Login.css';
 
 function Login() {
@@ -17,7 +17,7 @@ function Login() {
   const [verContrasena, setVerContrasena] = useState(false);
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
-  const [solicitando, setSolicitando] = useState(false); // formulario "Solicitar acceso"
+  const [solicitando, setSolicitando] = useState(false); // formulario «Crear cuenta» (pacientes)
 
   const enviar = async (e) => {
     e.preventDefault();
@@ -49,7 +49,7 @@ function Login() {
 
         {aviso && !solicitando && <p className="aviso" role="status">{aviso}</p>}
 
-        {solicitando ? <SolicitarAcceso onVolver={() => setSolicitando(false)} /> : (
+        {solicitando ? <RegistroPaciente onVolver={() => setSolicitando(false)} onEntrar={iniciar} /> : (
         <>
         <form className="login__formulario" onSubmit={enviar} noValidate>
           <div className="campo">
@@ -76,9 +76,9 @@ function Login() {
           </button>
         </form>
         <p className="login__registro">
-          ¿No tienes cuenta?{' '}
+          ¿Eres paciente y no tienes cuenta?{' '}
           <button type="button" className="boton boton--fantasma boton--chico" onClick={() => { setError(''); setSolicitando(true); }}>
-            <UserPlus aria-hidden="true" /> Solicitar acceso
+            <UserPlus aria-hidden="true" /> Crear cuenta
           </button>
         </p>
         {/* Agendar cita sin iniciar sesión: abre el chat de WhatsApp de la clínica con un mensaje corto */}
