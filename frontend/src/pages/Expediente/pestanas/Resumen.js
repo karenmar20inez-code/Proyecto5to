@@ -202,7 +202,7 @@ const OPCIONES_PORTAL = [
   ['indicadoresClinicos', 'Indicadores clínicos: presión, glucosa, lípidos y HbA1c'],
 ];
 /* El paciente siempre ve su propio progreso; no depende de esta autorización (ver portalController) */
-const SIEMPRE_VISIBLES = ['progreso', 'cumplimiento'];
+const SIEMPRE_VISIBLES = ['dieta', 'progreso', 'cumplimiento'];
 const PORTAL_POR_OMISION = { dieta: false, recomendaciones: false, citas: false, progreso: false, cumplimiento: false, indicadoresClinicos: false };
 
 function PanelPortal({ expediente, onCambio }) {
@@ -231,7 +231,7 @@ function PanelPortal({ expediente, onCambio }) {
   return (
     <section className="panel" aria-labelledby="t-portal">
       <h2 id="t-portal"><MonitorSmartphone size={16} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> Portal del paciente</h2>
-      <p className="panel-descripcion">Lo que este paciente ve al iniciar sesión con su cuenta. Su progreso y su cumplimiento siempre están visibles; lo demás está oculto hasta que lo autorices. Nunca se muestran notas, diagnósticos, antecedentes ni laboratorios.</p>
+      <p className="panel-descripcion">Lo que este paciente ve al iniciar sesión con su cuenta. Su dieta, su progreso y su cumplimiento siempre están visibles; lo demás está oculto hasta que lo autorices. Nunca se muestran notas, diagnósticos, antecedentes ni laboratorios.</p>
       <div className="permisos-lista" style={{ marginTop: 0 }}>
         {OPCIONES_PORTAL.map(([clave, texto]) => {
           const siempre = SIEMPRE_VISIBLES.includes(clave);

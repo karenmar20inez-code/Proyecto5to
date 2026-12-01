@@ -99,6 +99,8 @@ lo que el rol no puede usar. La única fuente de verdad es
   portal). Si tiene historial, la NOM-004 obliga a conservarlo: se ofrece **Darlo de baja** en su lugar.
 - El filtro **Activos / Dados de baja / Todos** oculta por omisión a los pacientes dados de baja.
 - El paciente se toma **siempre de la sesión**: no hay forma de pedir datos de otro paciente.
+- **Mi dieta siempre está visible:** el paciente ve la dieta que tiene asignada (y puede consultar su menú) sin que el
+  nutriólogo la comparta. Si aún no tiene dieta asignada, se le indica.
 - **Mi progreso siempre está visible:** el paciente tiene derecho a ver su progreso (peso, IMC, cintura, % de grasa,
   masa muscular y el radar de apego a su dieta por tiempo de comida) sin que el nutriólogo lo comparta. Para el radar
   solo se envían los nombres de los tiempos de comida, no el menú.
@@ -108,7 +110,7 @@ lo que el rol no puede usar. La única fuente de verdad es
   personal con `agenda:escribir` la **confirma** (puede ajustar fecha y hora) o la **rechaza** en la Agenda o en el
   expediente. El personal no puede crear citas «solicitadas» ni regresar una cita a ese estado.
 - **Lo demás está oculto por omisión.** El nutriólogo decide qué compartir en el expediente del paciente, en
-  **Resumen clínico → Portal del paciente**: dieta, recomendaciones, citas e indicadores clínicos.
+  **Resumen clínico → Portal del paciente**: recomendaciones, citas e indicadores clínicos.
 - Nunca se muestran notas clínicas, diagnósticos, antecedentes, laboratorios ni comentarios internos.
 
 ## Comandos
