@@ -9,7 +9,8 @@ import './Privacidad.css';
  */
 export function TextoAvisoPrivacidad() {
   const { responsable, domicilio, correo, actualizado } = MARCA.privacidad;
-  const contacto = [`WhatsApp ${MARCA.whatsappVisible}`, correo && `correo ${correo}`].filter(Boolean).join(' o ');
+  // Medio de contacto del responsable (configúralo en config/marca.js → privacidad.correo)
+  const contacto = correo ? `correo ${correo}` : 'medio de tu consultorio o de tu nutriólogo';
   return (
     <div className="aviso-privacidad">
       <p className="campo__ayuda">Última actualización: {actualizado}.</p>
@@ -47,7 +48,7 @@ export function TextoAvisoPrivacidad() {
       <p>Puedes solicitar el Acceso, Rectificación, Cancelación u Oposición de tus datos, o revocar tu consentimiento, escribiendo por {contacto}. Indica tu nombre, un medio para responderte y lo que solicitas; te pediremos acreditar tu identidad. Responderemos en un máximo de 20 días hábiles. Si consideras que tu derecho no fue atendido, puedes acudir ante la autoridad de protección de datos personales.</p>
 
       <h3>8. Cookies y almacenamiento en tu navegador</h3>
-      <p>{MARCA.nombre} no usa cookies de rastreo ni de publicidad. Solo guarda en tu navegador lo indispensable para funcionar: tu sesión (se borra al cerrar la pestaña) y preferencias de la interfaz, como el modo claro u oscuro. La tipografía se descarga de Google Fonts. Los enlaces a WhatsApp e Instagram te llevan a esos servicios, que tienen sus propias políticas de privacidad.</p>
+      <p>{MARCA.nombre} no usa cookies de rastreo ni de publicidad. Solo guarda en tu navegador lo indispensable para funcionar: tu sesión (se borra al cerrar la pestaña) y preferencias de la interfaz, como el modo claro u oscuro. La tipografía se descarga de Google Fonts.</p>
 
       <h3>9. Cambios a este aviso</h3>
       <p>Cualquier cambio se publicará en este mismo aviso dentro de la aplicación, con su fecha de actualización.</p>

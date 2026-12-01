@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CalendarDays, Utensils, TrendingUp, UserRound, RefreshCw, Lock, Salad, MessageCircle } from 'lucide-react';
+import { CalendarDays, Utensils, TrendingUp, UserRound, RefreshCw, Lock, Salad } from 'lucide-react';
 import Layout from '../../components/Layout/Layout';
 import { SerieTemporal } from '../../components/Graficas/GraficasClinicas';
 import { RadarApego, LineasPesoImc } from '../../components/Graficas/ProgresoPaciente';
@@ -12,11 +12,8 @@ import './MiEspacio.css';
 import { useTema } from '../../context/TemaContext';
 import { MARCA } from '../../config/marca';
 import MiPlanAlimentario from './MiPlanAlimentario';
-import AgendarWhatsApp, { mensajeCita } from '../../components/WhatsApp/AgendarWhatsApp';
 import SolicitarCitaApp, { SolicitudesPendientes } from '../../components/Citas/SolicitarCitaApp';
 import Modal from '../../components/ui/Modal';
-import { enlaceWhatsApp } from '../../config/marca';
-import IconoInstagram from '../../components/Marca/IconoInstagram';
 
 const fechaHora = (f) => new Date(f).toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const ESTADO_CITA = { programada: ['Programada', 'info'], realizada: ['Realizada', 'ok'], cancelada: ['Cancelada', 'no'], no_asistio: ['No asistió', 'no'], solicitada: ['Por confirmar', 'aviso'] };
@@ -41,7 +38,7 @@ const NoCompartido = ({ que }) => (
   </section>
 );
 
-function Inicio({ datos }) {
+function Inicio({ datos, recargar }) {
   const { paciente, responsable, consultorio, proximaCita, progreso, dieta, portal, plan, cumplimiento } = datos;
   const ultimo = [...progreso].reverse().find((m) => m.pesoKg);
   const primero = progreso.find((m) => m.pesoKg);
@@ -59,7 +56,7 @@ function Inicio({ datos }) {
         <div className="kpi"><span>Cumplimiento</span><strong>{resumen?.porcentaje != null ? `${resumen.porcentaje}%` : '—'}</strong>{resumen && <span className="indicador__pie">{resumen.registrados} de {resumen.posibles} comidas registradas</span>}</div>
       </div>
 
-      <AgendarWhatsApp paciente={paciente} folio={datos.expediente.folio} />
+      <SolicitarCitaApp solicitudes={datos.solicitudesCita} onEnviada={recargar} />
 
       <div className="rejilla-aurea">
         <section className="panel">
@@ -75,13 +72,6 @@ function Inicio({ datos }) {
           </dl>
         </section>
         <div className="pila">
-          <section className="panel mi-espacio__instagram">
-            <h2><IconoInstagram size={20} aria-hidden="true" /> Recomendaciones</h2>
-            <p className="panel-descripcion">Consejos, recetas y recomendaciones de nutrición en nuestro Instagram.</p>
-            <a className="boton boton--secundario" href={MARCA.instagram} target="_blank" rel="noopener noreferrer">
-              <IconoInstagram aria-hidden="true" /> Ver {MARCA.instagramUsuario}
-            </a>
-          </section>
           <section className="panel">
             <h2>Mi nutriólogo asignado</h2>
             {responsable || datos.nutriologoAsignado ? (
@@ -189,13 +179,8 @@ function MiDieta({ datos }) {
 }
 
 function MisCitas({ datos, recargar }) {
-  // Dos formas de agendar: dentro de la app (solicitud) o por WhatsApp
-  const agendar = (
-    <div className="rejilla-2">
-      <SolicitarCitaApp solicitudes={datos.solicitudesCita} onEnviada={recargar} />
-      <AgendarWhatsApp paciente={datos.paciente} folio={datos.expediente.folio} />
-    </div>
-  );
+  // Las citas se solicitan dentro de la app
+  const agendar = <SolicitarCitaApp solicitudes={datos.solicitudesCita} onEnviada={recargar} />;
   if (!datos.portal.citas) return <div className="pila">{agendar}<NoCompartido que="tus citas" /></div>;
   const ahora = Date.now();
   const proximas = datos.citas.filter((c) => new Date(c.fechaHora) >= ahora).sort((a, b) => new Date(a.fechaHora) - new Date(b.fechaHora));
@@ -224,11 +209,10 @@ function MisCitas({ datos, recargar }) {
   );
 }
 
-/** Mi progreso sin ninguna consulta: invita a agendar la primera, en la app o por WhatsApp */
+/** Mi progreso sin ninguna consulta: invita a solicitar la primera cita en la app */
 function SinConsultas({ datos, recargar }) {
   const [solicitar, setSolicitar] = useState(false);
   const pendientes = datos.solicitudesCita || [];
-  const mensaje = mensajeCita({ nombre: datos.paciente.nombreCompleto, folio: datos.expediente.folio, motivo: 'primera' });
   return (
     <section className="panel mi-progreso__sin-consultas">
       <TrendingUp className="mi-progreso__icono" aria-hidden="true" />
@@ -242,11 +226,8 @@ function SinConsultas({ datos, recargar }) {
       )}
       <div className="encabezado-acciones mi-progreso__acciones">
         <button type="button" className="boton boton--primario" onClick={() => setSolicitar(true)}>
-          <CalendarDays aria-hidden="true" /> Solicitar cita en la app
+          <CalendarDays aria-hidden="true" /> Solicitar cita
         </button>
-        <a className="boton boton--secundario" href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener noreferrer">
-          <MessageCircle aria-hidden="true" /> Agendar por WhatsApp
-        </a>
       </div>
       <Modal abierto={solicitar} titulo="Solicitar cita" onCerrar={() => setSolicitar(false)} cerrarAlFondo={false}>
         <SolicitarCitaApp enPanel={false} motivoInicial="primera" onEnviada={recargar} />

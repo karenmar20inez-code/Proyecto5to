@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { Eye, EyeOff, LogIn, MessageCircle, ShieldCheck, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, LogIn, ShieldCheck, UserPlus } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { MARCA } from '../../config/marca';
 import LogoNutriva from '../../components/Marca/LogoNutriva';
 import SelectorTema from '../../components/Tema/SelectorTema';
 import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
-import IconoInstagram from '../../components/Marca/IconoInstagram';
-import IconoWhatsApp from '../../components/Marca/IconoWhatsApp';
 import RegistroPaciente from './RegistroPaciente';
 import './Login.css';
 
@@ -81,11 +79,6 @@ function Login() {
             <UserPlus aria-hidden="true" /> Crear cuenta
           </button>
         </p>
-        {/* Agendar cita sin iniciar sesión: abre el chat de WhatsApp de la clínica con un mensaje corto */}
-        <a className="boton boton--secundario login__boton login__whatsapp" target="_blank" rel="noopener noreferrer"
-          href={`https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar una cita en ${MARCA.nombre}.`)}`}>
-          <MessageCircle aria-hidden="true" /> Agendar cita por WhatsApp
-        </a>
         </>
         )}
 
@@ -94,17 +87,6 @@ function Login() {
         </p>
         <div className="login__legal">
           <EnlaceAvisoPrivacidad />
-          <span className="login__contacto">
-            Contáctanos
-            <a className="login__red login__red--whatsapp" href={`https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar una cita en ${MARCA.nombre}.`)}`}
-              target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${MARCA.whatsappVisible}`} title={`WhatsApp ${MARCA.whatsappVisible}`}>
-              <IconoWhatsApp size={20} aria-hidden="true" />
-            </a>
-            <a className="login__red login__instagram" href={MARCA.instagram} target="_blank" rel="noopener noreferrer"
-              aria-label={`Instagram ${MARCA.instagramUsuario}`} title={`Instagram ${MARCA.instagramUsuario}`}>
-              <IconoInstagram size={18} aria-hidden="true" />
-            </a>
-          </span>
         </div>
       </section>
     </main>

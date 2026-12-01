@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CalendarPlus, Clock } from 'lucide-react';
 import { portalApi } from '../../services/api';
+import '../WhatsApp/AgendarWhatsApp.css'; // estilos del panel de agendar (encabezado con icono)
 
 const MOTIVOS = [['seguimiento', 'Seguimiento'], ['revision', 'Revisión de mi plan'], ['primera', 'Valoración'], ['otro', 'Otro']];
 const fechaHoraLarga = (f) => new Date(f).toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
@@ -25,7 +26,7 @@ export function SolicitudesPendientes({ solicitudes = [] }) {
 }
 
 /**
- * Portal del paciente: solicitar una cita dentro de BIENOVA (alternativa a WhatsApp).
+ * Portal del paciente: solicitar una cita dentro de BIENOVA.
  * La cita queda «solicitada» hasta que el consultorio la confirma o la rechaza en la Agenda.
  */
 function SolicitarCitaApp({ motivoInicial = 'seguimiento', solicitudes = [], onEnviada, enPanel = true }) {
