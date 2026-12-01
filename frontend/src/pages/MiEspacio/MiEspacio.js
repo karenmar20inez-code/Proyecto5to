@@ -2,11 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CalendarDays, Utensils, TrendingUp, UserRound, RefreshCw, Lock, Salad, MessageCircle } from 'lucide-react';
 import Layout from '../../components/Layout/Layout';
-import { Line, Radar } from 'react-chartjs-2';
 import { SerieTemporal } from '../../components/Graficas/GraficasClinicas';
-import { opciones, opcionesRadar, linea, COLORES } from '../../components/Graficas/graficas';
+import { RadarApego, LineasPesoImc } from '../../components/Graficas/ProgresoPaciente';
 import { portalApi } from '../../services/api';
-import { formatoFecha, resumenCumplimiento, VALOR_CUMPLIMIENTO } from '../../context/NutriContext';
+import { formatoFecha, resumenCumplimiento } from '../../context/NutriContext';
 import { comidasEvaluables } from '../../data/dietas';
 import '../Dietas/Dietas.css';
 import './MiEspacio.css';
@@ -202,101 +201,6 @@ function MisCitas({ datos, recargar }) {
   );
 }
 
-/* Fecha AAAA-MM-DD local de hace `dias` días (los registros de cumplimiento usan fecha local) */
-const fechaLocal = (dias = 0) => {
-  const f = new Date();
-  f.setDate(f.getDate() - dias);
-  return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
-};
-
-/** % de cumplimiento por tiempo de comida (cumplió 1, parcial 0.5, no 0); null si no hay registros */
-function apegoPorTiempo(tiempos, cumplimiento, desde = null) {
-  return tiempos.map((tiempo) => {
-    const registros = cumplimiento.filter((r) => r.tiempo === tiempo && VALOR_CUMPLIMIENTO[r.estado] != null && (!desde || r.fecha >= desde));
-    const puntos = registros.reduce((t, r) => t + VALOR_CUMPLIMIENTO[r.estado], 0);
-    return { tiempo, registros: registros.length, porcentaje: registros.length ? Math.round((puntos / registros.length) * 100) : null };
-  });
-}
-
-/** Radar: qué tanto se apega el paciente a su dieta en cada tiempo de comida, contra la meta del 100 % */
-function RadarApego({ tiempos, cumplimiento }) {
-  const total = apegoPorTiempo(tiempos, cumplimiento);
-  const semana = apegoPorTiempo(tiempos, cumplimiento, fechaLocal(6));
-  const conRegistros = total.filter((t) => t.porcentaje != null);
-  const sinRegistro = total.filter((t) => t.porcentaje == null).map((t) => t.tiempo);
-  const haySemana = semana.some((t) => t.porcentaje != null);
-  const promedio = conRegistros.length ? Math.round(conRegistros.reduce((s, t) => s + t.porcentaje, 0) / conRegistros.length) : null;
-
-  return (
-    <section className="panel">
-      <h2>¿Me estoy apegando a mi dieta?</h2>
-      <p className="mi-progreso__nota">Cada eje es un tiempo de comida. La línea punteada es la meta (100 %); mientras más se acerque tu área a ella, más te estás apegando a tu plan.</p>
-      {!total.length ? <p className="vacio">Tu dieta aún no tiene comidas asignadas.</p>
-        : !conRegistros.length ? <p className="vacio">Aún no hay comidas registradas. Tu avance aparecerá aquí cuando se registre si cumpliste cada comida.</p>
-          : (
-            <>
-              <div className="mi-progreso__grafica" role="img"
-                aria-label={`Apego por tiempo de comida: ${conRegistros.map((t) => `${t.tiempo} ${t.porcentaje} %`).join(', ')}`}>
-                <Radar options={opcionesRadar({ unidad: '%', max: 100 })} data={{
-                  labels: total.map((t) => t.tiempo),
-                  datasets: [
-                    { ...linea('Meta', total.map(() => 100), COLORES.arena), borderDash: [6, 5], pointRadius: 0, fill: false, tension: 0 },
-                    { ...linea('Todo el periodo', total.map((t) => t.porcentaje), COLORES.blanco), fill: true, backgroundColor: COLORES.blancoSuave, pointRadius: 3, tension: 0 },
-                    ...(haySemana
-                      ? [{ ...linea('Últimos 7 días', semana.map((t) => t.porcentaje), COLORES.verdeClaro), fill: true, backgroundColor: COLORES.verdeSuave, pointRadius: 3, tension: 0 }]
-                      : []),
-                  ],
-                }} />
-              </div>
-              <div className="mi-progreso__resumen">
-                <span className="insignia">Promedio de apego: {promedio} %</span>
-                {total.map((t) => (
-                  <span key={t.tiempo} className="insignia">{t.tiempo}: {t.porcentaje == null ? 'sin registro' : `${t.porcentaje} % (${t.registros})`}</span>
-                ))}
-              </div>
-              {sinRegistro.length > 0 && <p className="mi-progreso__nota">Sin registros todavía: {sinRegistro.join(', ')}.</p>}
-            </>
-          )}
-    </section>
-  );
-}
-
-/** Líneas de peso (eje izquierdo) e IMC (eje derecho) en cada medición */
-function LineasPesoImc({ progreso }) {
-  const puntos = progreso.filter((m) => m.pesoKg != null || m.imc != null);
-  const fechaEje = (f) => new Date(f).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' });
-  const base = opciones({ unidad: '' });
-  const eje = (titulo, posicion, extra = {}) => ({
-    position: posicion, ticks: { color: COLORES.texto }, grid: { color: COLORES.rejilla, ...extra },
-    title: { display: true, text: titulo, color: COLORES.texto },
-  });
-  return (
-    <section className="panel">
-      <h2>Peso e IMC</h2>
-      <p className="mi-progreso__nota">Tu evolución en cada consulta: peso en el eje izquierdo e índice de masa corporal en el derecho.</p>
-      <div className="mi-progreso__grafica" role="img"
-        aria-label={`Peso e IMC: ${puntos.map((m) => `${fechaEje(m.fecha)} ${m.pesoKg ?? '—'} kg, IMC ${m.imc ?? '—'}`).join('; ')}`}>
-        <Line
-          options={{
-            ...base,
-            plugins: {
-              ...base.plugins,
-              tooltip: { ...base.plugins.tooltip, callbacks: { label: (c) => `${c.dataset.label}: ${c.formattedValue} ${c.dataset.yAxisID === 'y' ? 'kg' : 'kg/m²'}` } },
-            },
-            scales: { x: eje('', 'bottom'), y: eje('Peso (kg)', 'left'), y2: eje('IMC (kg/m²)', 'right', { drawOnChartArea: false }) },
-          }}
-          data={{
-            labels: puntos.map((m) => fechaEje(m.fecha)),
-            datasets: [
-              { ...linea('Peso', puntos.map((m) => m.pesoKg ?? null), COLORES.blanco), yAxisID: 'y' },
-              { ...linea('IMC', puntos.map((m) => m.imc ?? null), COLORES.arena), yAxisID: 'y2' },
-            ],
-          }} />
-      </div>
-    </section>
-  );
-}
-
 /** Mi progreso sin ninguna consulta: invita a agendar la primera, en la app o por WhatsApp */
 function SinConsultas({ datos, recargar }) {
   const [solicitar, setSolicitar] = useState(false);
@@ -344,7 +248,7 @@ function MiProgreso({ datos, recargar }) {
     <div className="mi-espacio__progreso">
       <div className="rejilla-2">
         {verApego && <RadarApego tiempos={tiempos} cumplimiento={cumplimiento || []} />}
-        {conPesoImc && <LineasPesoImc progreso={progreso} />}
+        {conPesoImc && <LineasPesoImc puntos={progreso} />}
       </div>
       {verMediciones && !conPesoImc && !disponibles.length && <section className="panel vacio">Aún no hay mediciones registradas.</section>}
       {disponibles.length > 0 && (

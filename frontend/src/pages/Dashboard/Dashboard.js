@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiRefreshCw } from 'react-icons/fi';
-import { Line, Bar, Doughnut, Scatter, Pie, Radar } from 'react-chartjs-2';
+import { Line, Bar, Doughnut, Scatter, Pie } from 'react-chartjs-2';
 
 import Card from '../../components/Card/card';
 import Layout from '../../components/Layout/Layout';
 import PanelGrafica from '../../components/Graficas/PanelGrafica';
-import { opciones, opcionesRadar, opcionesPastel, linea, barras, COLORES, SERIE_CATEGORICA } from '../../components/Graficas/graficas';
+import { opciones, opcionesPastel, linea, barras, COLORES, SERIE_CATEGORICA } from '../../components/Graficas/graficas';
 import { estadisticasApi } from '../../services/api';
 
 import './Dashboard.css';
@@ -127,19 +127,6 @@ function Dashboard() {
                 barras('Programadas', m.citas.programada, COLORES.blanco),
                 barras('Canceladas', m.citas.cancelada, COLORES.arena),
                 barras('No asistió', m.citas.no_asistio, COLORES.coral),
-              ],
-            }} />
-          )}
-        </PanelGrafica>
-
-        <PanelGrafica titulo="Asistencia y adherencia" descripcion="Gráfica de radar: cada eje es un mes; porcentajes mensuales calculados."
-          cargando={espera} vacio={m && sinDatos([...m.asistencia, ...m.adherencia])}>
-          {m && (
-            <Radar options={opcionesRadar({ unidad: '%', max: 100 })} data={{
-              labels: MESES,
-              datasets: [
-                { ...linea('Asistencia', m.asistencia, COLORES.blanco), fill: true, backgroundColor: COLORES.blancoSuave, pointRadius: 3, tension: 0 },
-                { ...linea('Adherencia', m.adherencia, COLORES.verdeClaro), fill: true, backgroundColor: COLORES.verdeSuave, pointRadius: 3, tension: 0 },
               ],
             }} />
           )}

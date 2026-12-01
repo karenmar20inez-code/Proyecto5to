@@ -6,11 +6,7 @@
 .mi-espacio__instagram h2 { display: flex; align-items: center; gap: var(--e2); }
 .mi-espacio__instagram h2 svg { color: var(--beige); }
 
-/* Mi progreso: radar de apego y líneas de peso e IMC */
-.mi-progreso__grafica { position: relative; width: 100%; height: 300px; }
-.mi-progreso__nota { margin-top: var(--e2); color: var(--texto-suave, var(--texto)); font-size: var(--fs-sm, 0.85rem); }
-.mi-progreso__resumen { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e3); }
-@media (max-width: 600px) { .mi-progreso__grafica { height: 260px; } }
+/* Las gráficas de Mi progreso (radar y líneas) tienen sus estilos en components/Graficas/ProgresoPaciente.css */
 
 /* Mi progreso sin consultas: invitación a agendar la primera */
 .mi-progreso__sin-consultas { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--e2); padding: var(--e5, 32px) var(--e4, 24px); }

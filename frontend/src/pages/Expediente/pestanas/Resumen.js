@@ -3,9 +3,12 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, XCircle, Filter, MonitorSmartphone } from 'lucide-react';
 import { useFicha } from '../FichaPaciente';
 import Modal from '../../../components/ui/Modal';
-import { alertasApi, expedienteApi, usuariosApi } from '../../../services/api';
-import { formatoFecha } from '../../../context/NutriContext';
+import { alertasApi, expedienteApi, usuariosApi, estadisticasApi } from '../../../services/api';
+import { formatoFecha, useNutri } from '../../../context/NutriContext';
 import { useAuth } from '../../../context/AuthContext';
+import { useTema } from '../../../context/TemaContext';
+import { comidasEvaluables } from '../../../data/dietas';
+import { RadarApego, LineasPesoImc } from '../../../components/Graficas/ProgresoPaciente';
 
 const fecha = (f) => (f ? formatoFecha(String(f).slice(0, 10)) : '—');
 const PRIORIDAD = { alta: ['Alta', 'peligro'], media: ['Media', 'aviso'], baja: ['Baja', ''] };
@@ -246,17 +249,61 @@ function PanelPortal({ expediente, onCambio }) {
   );
 }
 
+/* ---------- Progreso del paciente: las mismas gráficas que ve en su portal ---------- */
+function PanelProgreso() {
+  useTema(); // redibuja con los colores del modo claro u oscuro
+  const { pacienteId } = useFicha();
+  const { buscarDieta } = useNutri();
+  const [datos, setDatos] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let vigente = true;
+    estadisticasApi.dashboardPaciente(pacienteId)
+      .then((d) => { if (vigente) { setDatos(d); setError(''); } })
+      .catch((e) => { if (vigente) setError(e.message); });
+    return () => { vigente = false; };
+  }, [pacienteId]);
+
+  if (error) return <p className="aviso aviso--error" role="alert">No se pudo cargar el progreso: {error}</p>;
+  if (!datos) return <div className="esqueleto" style={{ height: 320 }} />;
+
+  // Apego: registros de la dieta asignada (o de todas si no tiene una asignada)
+  const dietaId = datos.paciente?.dietaId;
+  const registros = (datos.adherencia || []).filter((r) => !dietaId || r.dietaId === dietaId);
+  const dieta = buscarDieta(dietaId);
+  const tiempos = dieta
+    ? [...new Set(dieta.dias.flatMap((d) => comidasEvaluables(d).map((c) => c.tiempo)))]
+    : [...new Set(registros.map((r) => r.tiempo))];
+  const puntos = (datos.mediciones || [])
+    .filter((m) => m.pesoKg != null)
+    .map((m) => ({ fecha: m.fecha, pesoKg: m.pesoKg, imc: m.evaluacion?.resultadosFinales?.imc?.valor ?? null }));
+
+  return (
+    <div className="rejilla-2">
+      <RadarApego tiempos={tiempos} cumplimiento={registros} titulo="Apego a la dieta por tiempo de comida"
+        nota="Cada eje es un tiempo de comida. La línea punteada es la meta (100 %); el área muestra qué tanto se apega el paciente (cumplió 1 · parcial 0.5 · no 0)."
+        sinRegistros="Aún no hay comidas registradas para este paciente. Regístralas en Cumplimiento." />
+      <LineasPesoImc puntos={puntos} titulo="Peso e IMC"
+        nota="Evolución en cada medición: peso en el eje izquierdo e IMC en el derecho. Es la misma gráfica que ve el paciente en su portal." />
+    </div>
+  );
+}
+
 function Resumen() {
   const { ficha, recargar } = useFicha();
   return (
-    <div className="rejilla-aurea">
-      <div className="pila">
-        <PanelAlertas alertas={ficha.alertas} onCambio={recargar} />
-        <LineaTiempo />
-      </div>
-      <div className="pila">
-        <FichaVigente ficha={ficha} />
-        <PanelPortal expediente={ficha.expediente} />
+    <div className="pila">
+      <PanelProgreso />
+      <div className="rejilla-aurea">
+        <div className="pila">
+          <PanelAlertas alertas={ficha.alertas} onCambio={recargar} />
+          <LineaTiempo />
+        </div>
+        <div className="pila">
+          <FichaVigente ficha={ficha} />
+          <PanelPortal expediente={ficha.expediente} />
+        </div>
       </div>
     </div>
   );
