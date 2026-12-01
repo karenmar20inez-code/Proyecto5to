@@ -281,6 +281,7 @@ function Pacientes() {
             <div>{p.objetivo}</div>
             <small style={{ color: 'var(--color-texto-suave)' }}>
               {clinico && (dieta ? dieta.nombre : 'Sin dieta')}
+              {clinico && dieta && p.dietaAsignacion?.origen === 'automatica' && ' (automática)'}
               {resumen?.porcentaje != null && ` · ${resumen.porcentaje}% cumplimiento`}
             </small>
           </td>

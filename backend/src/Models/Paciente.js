@@ -93,6 +93,13 @@ const pacienteSchema = new mongoose.Schema(
     dietaId: { type: String, trim: true, default: '' },
     /* Consultorio al que pertenece (ámbito del personal administrativo ligado a un consultorio) */
     consultorioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Consultorio', index: true },
+    /* Cómo se asignó la dieta actual: 'automatica' (según sus preferencias; se reevalúa si cambian) o
+       'profesional' (la eligió el personal; la asignación automática nunca la reemplaza) */
+    dietaAsignacion: {
+      origen: { type: String, enum: ['automatica', 'profesional'] },
+      fecha: Date,
+      motivo: { type: String, trim: true, maxlength: 300 },
+    },
     /* Cómo se dio de alta: por el personal o por el propio paciente en «Crear cuenta» */
     origenRegistro: { type: String, enum: ['personal', 'portal'], default: 'personal' },
     /* Nutriólogo asignado automáticamente al registrarse (sorteado en el servidor entre los autorizados).

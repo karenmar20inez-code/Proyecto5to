@@ -51,9 +51,11 @@ test('claveDesdeNombre: genera claves estables sin acentos ni espacios', () => {
 });
 
 test('Catálogo inicial: la dieta "semana-2" migrada del frontend es válida y completa', () => {
-  assert.equal(DIETAS_BASE.length, 1);
-  const base = DIETAS_BASE[0];
-  assert.equal(base.clave, 'semana-2');
+  // Además de «semana-2» está el catálogo variado (8 dietas asignables según preferencias)
+  assert.equal(DIETAS_BASE.length, 9);
+  DIETAS_BASE.forEach((d) => assert.equal(new Dieta(d).validateSync(), undefined, d.clave));
+  const base = DIETAS_BASE.find((d) => d.clave === 'semana-2');
+  assert.ok(base, 'se conserva semana-2');
   assert.equal(new Dieta(base).validateSync(), undefined);
   assert.equal(base.dias.length, 7);
   assert.equal(base.dias.reduce((t, d) => t + d.comidas.length, 0), 27);

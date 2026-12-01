@@ -8,6 +8,10 @@ import { useAuth } from '../../context/AuthContext';
 import EditorDieta from './EditorDieta';
 import './Dietas.css';
 
+/* Perfil de las dietas del catálogo variado (asignación automática según preferencias) */
+const TIPOS_DIETA = { omnivora: 'Omnívora', vegetariana: 'Vegetariana', vegana: 'Vegana', pescetariana: 'Pescetariana' };
+const ENFOQUES_DIETA = { 'sin-gluten': 'Sin gluten', 'sin-lacteos': 'Sin lácteos', 'bajo-sodio': 'Baja en sodio', 'sin-azucar': 'Sin azúcar añadida' };
+
 function Dietas() {
   const {
     pacientes, actualizarPaciente,
@@ -121,6 +125,15 @@ function Dietas() {
                 {' – '}
                 {formatoFecha(dieta.fin, { weekday: 'long', day: 'numeric', month: 'long' })}
               </p>
+              {dieta.perfil?.tipoAlimentacion && (
+                <div className="encabezado-acciones" style={{ marginTop: 6, flexWrap: 'wrap', justifyContent: 'flex-start' }}>
+                  <span className="insignia">{TIPOS_DIETA[dieta.perfil.tipoAlimentacion]}</span>
+                  {(dieta.perfil.enfoques || []).map((e) => <span key={e} className="insignia">{ENFOQUES_DIETA[e] || e}</span>)}
+                  {dieta.perfil.asignable && (dieta.dias.every((d) => d.comidas.filter((c) => c.platillo).every((c) => c.platilloClave))
+                    ? <span className="insignia insignia--ok" title="Se asigna sola a los pacientes cuyas preferencias y alergias coinciden">Asignación automática</span>
+                    : <span className="insignia insignia--aviso" title="Algún platillo se editó y ya no se puede verificar contra las alergias del paciente">Asignación automática pausada (platillos editados)</span>)}
+                </div>
+              )}
             </div>
           </div>
 

@@ -655,5 +655,5885 @@
         "pendiente": "Sin alimentos registrados en el plan."
       }
     ]
+  },
+  {
+    "clave": "equilibrada-omnivora",
+    "nombre": "Dieta equilibrada (omnívora)",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Menú variado con todos los grupos de alimentos. Ajusta las porciones según te indique tu nutriólogo.",
+    "perfil": {
+      "tipoAlimentacion": "omnivora",
+      "enfoques": [],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Tofu a la mexicana con tortillas",
+            "platilloClave": "tofu-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Queso panela con pepino",
+            "platilloClave": "panela-con-pepino",
+            "ingredientes": [
+              {
+                "alimento": "Queso panela",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Rollitos de lechuga con atún",
+            "platilloClave": "rollitos-lechuga-atun",
+            "ingredientes": [
+              {
+                "alimento": "Atún en agua",
+                "cantidad": "1 lata (120 g)"
+              },
+              {
+                "alimento": "Hojas de lechuga",
+                "cantidad": "4 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y limón",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅙ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pan integral con crema de cacahuate y plátano",
+            "platilloClave": "pan-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Pan integral (sin lácteos)",
+                "cantidad": "2 rebanadas"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Camarones al ajillo con arroz y ensalada",
+            "platilloClave": "camarones-ajillo-arroz",
+            "ingredientes": [
+              {
+                "alimento": "Camarón limpio",
+                "cantidad": "120 g"
+              },
+              {
+                "alimento": "Ajo y chile guajillo",
+                "cantidad": "al gusto"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada verde",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1½ cucharaditas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Licuado de leche con plátano",
+            "platilloClave": "licuado-leche-platano",
+            "ingredientes": [
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Frijoles de la olla con arroz y calabacitas",
+            "platilloClave": "frijoles-olla-arroz-calabacitas",
+            "ingredientes": [
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Calabacitas guisadas",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de champiñones con queso",
+            "platilloClave": "tacos-champinones-queso",
+            "ingredientes": [
+              {
+                "alimento": "Champiñones salteados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "30 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Yogur natural con fresas y granola",
+            "platilloClave": "yogur-con-fruta-y-granola",
+            "ingredientes": [
+              {
+                "alimento": "Yogur natural sin azúcar",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Granola sin nueces",
+                "cantidad": "¼ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Albóndigas de res en salsa de chipotle con arroz",
+            "platilloClave": "albondigas-chipotle",
+            "ingredientes": [
+              {
+                "alimento": "Carne molida de res magra",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Huevo y pan molido (para unir)",
+                "cantidad": "1 cucharada"
+              },
+              {
+                "alimento": "Salsa de jitomate con chipotle",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de pescado a la plancha con col y aguacate",
+            "platilloClave": "tacos-pescado-plancha",
+            "ingredientes": [
+              {
+                "alimento": "Filete de pescado blanco",
+                "cantidad": "90 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Col morada y pico de gallo",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Quesadillas de flor de calabaza en tortilla de maíz",
+            "platilloClave": "quesadillas-flor-calabaza",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Flor de calabaza guisada",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pasta integral con pollo y brócoli",
+            "platilloClave": "pasta-integral-pollo-brocoli",
+            "ingredientes": [
+              {
+                "alimento": "Pasta integral cocida",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pechuga de pollo en cubos",
+                "cantidad": "70 g"
+              },
+              {
+                "alimento": "Brócoli",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aceite de oliva y ajo",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Amaranto con fruta y bebida de arroz",
+            "platilloClave": "amaranto-con-fruta",
+            "ingredientes": [
+              {
+                "alimento": "Amaranto tostado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Bebida de arroz sin azúcar",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Fresas y plátano",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Licuado de leche con plátano",
+            "platilloClave": "licuado-leche-platano",
+            "ingredientes": [
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tacos de nopales asados con frijol y salsa",
+            "platilloClave": "tacos-nopal-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Nopales asados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Salsa de molcajete",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Sopa de verduras con pollo deshebrado",
+            "platilloClave": "sopa-verduras-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Pollo deshebrado",
+                "cantidad": "60 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles verdes horneados con pollo",
+            "platilloClave": "chilaquiles-horneados-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa verde",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pechuga de pollo deshebrada",
+                "cantidad": "60 g"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "20 g"
+              },
+              {
+                "alimento": "Crema ligera",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Hamburguesa de lenteja en pan integral",
+            "platilloClave": "hamburguesa-lenteja",
+            "ingredientes": [
+              {
+                "alimento": "Torta de lenteja y linaza",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Pan integral para hamburguesa (sin lácteos)",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Lechuga, jitomate y cebolla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅙ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Caldo de pollo con verduras y arroz",
+            "platilloClave": "caldo-pollo-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Pollo sin piel",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Zanahoria, calabacita y chayote",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "vegetariana",
+    "nombre": "Dieta vegetariana",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin carnes, pollo, pescado ni mariscos. Incluye huevo y lácteos; combina leguminosas con cereales.",
+    "perfil": {
+      "tipoAlimentacion": "vegetariana",
+      "enfoques": [],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos a la mexicana con tortillas",
+            "platilloClave": "huevos-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tacos de nopales asados con frijol y salsa",
+            "platilloClave": "tacos-nopal-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Nopales asados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Salsa de molcajete",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Palomitas naturales de maíz",
+            "platilloClave": "palomitas-naturales",
+            "ingredientes": [
+              {
+                "alimento": "Palomitas naturales de maíz, sin grasa añadida",
+                "cantidad": "3 tazas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos dorados al horno de papa con frijol y salsa",
+            "platilloClave": "tacos-papa-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Papa cocida machacada",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Lechuga y salsa roja",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Enfrijoladas con queso fresco y cebolla",
+            "platilloClave": "enfrijoladas-queso-fresco",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Frijoles licuados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "30 g"
+              },
+              {
+                "alimento": "Cebolla",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Calabacitas rellenas de quinoa y frijol",
+            "platilloClave": "calabacitas-rellenas-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Calabacita",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijol negro cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Salsa de jitomate",
+                "cantidad": "¼ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Licuado de leche con plátano",
+            "platilloClave": "licuado-leche-platano",
+            "ingredientes": [
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Omelette de espinacas y champiñones con pan integral",
+            "platilloClave": "omelette-espinacas",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Champiñones",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pan integral",
+                "cantidad": "1 rebanada"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Chiles poblanos rellenos de queso al horno con arroz",
+            "platilloClave": "chiles-rellenos-horno",
+            "ingredientes": [
+              {
+                "alimento": "Chile poblano asado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso panela",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Caldillo de jitomate",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "⅓ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de champiñones con queso",
+            "platilloClave": "tacos-champinones-queso",
+            "ingredientes": [
+              {
+                "alimento": "Champiñones salteados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "30 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Galletas de arroz con aguacate",
+            "platilloClave": "galletas-arroz-aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Galletas de arroz inflado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Lentejas guisadas con verduras y tortillas",
+            "platilloClave": "lentejas-con-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Zanahoria, jitomate y cebolla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Palomitas naturales de maíz",
+            "platilloClave": "palomitas-naturales",
+            "ingredientes": [
+              {
+                "alimento": "Palomitas naturales de maíz, sin grasa añadida",
+                "cantidad": "3 tazas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Chili de frijol con verduras y arroz",
+            "platilloClave": "chili-frijol-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Frijol bayo cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Pimiento, elote y jitomate",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles rojos horneados con frijol y aguacate",
+            "platilloClave": "chilaquiles-rojos-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate y cebolla",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Quesadillas de flor de calabaza en tortilla de maíz",
+            "platilloClave": "quesadillas-flor-calabaza",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Flor de calabaza guisada",
+                "cantidad": "½ taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Calabacitas a la mexicana con elote y queso fresco",
+            "platilloClave": "calabacitas-elote-queso",
+            "ingredientes": [
+              {
+                "alimento": "Calabacitas, jitomate y cebolla",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Elote desgranado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Queso panela con pepino",
+            "platilloClave": "panela-con-pepino",
+            "ingredientes": [
+              {
+                "alimento": "Queso panela",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles rojos horneados con frijol y aguacate",
+            "platilloClave": "chilaquiles-rojos-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate y cebolla",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Licuado de leche con plátano",
+            "platilloClave": "licuado-leche-platano",
+            "ingredientes": [
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada fría de lentejas con jitomate y aguacate",
+            "platilloClave": "ensalada-lentejas",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Jitomate, cebolla y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              },
+              {
+                "alimento": "Tostada horneada",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Calabacitas rellenas de quinoa y frijol",
+            "platilloClave": "calabacitas-rellenas-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Calabacita",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijol negro cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Salsa de jitomate",
+                "cantidad": "¼ taza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "vegana",
+    "nombre": "Dieta vegana",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin ningún alimento de origen animal. Consulta a tu nutriólogo sobre la vitamina B12.",
+    "perfil": {
+      "tipoAlimentacion": "vegana",
+      "enfoques": [],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Lentejas guisadas con verduras y tortillas",
+            "platilloClave": "lentejas-con-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Zanahoria, jitomate y cebolla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos dorados al horno de papa con frijol y salsa",
+            "platilloClave": "tacos-papa-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Papa cocida machacada",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Lechuga y salsa roja",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Amaranto con fruta y bebida de arroz",
+            "platilloClave": "amaranto-con-fruta",
+            "ingredientes": [
+              {
+                "alimento": "Amaranto tostado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Bebida de arroz sin azúcar",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Fresas y plátano",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Calabacitas rellenas de quinoa y frijol",
+            "platilloClave": "calabacitas-rellenas-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Calabacita",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijol negro cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Salsa de jitomate",
+                "cantidad": "¼ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Galletas de arroz con aguacate",
+            "platilloClave": "galletas-arroz-aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Galletas de arroz inflado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas de frijol con nopales",
+            "platilloClave": "tostada-frijol-nopales",
+            "ingredientes": [
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Frijoles cocidos machacados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada de nopales",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles rojos horneados con frijol y aguacate",
+            "platilloClave": "chilaquiles-rojos-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate y cebolla",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Tostadas horneadas de frijol y aguacate",
+            "platilloClave": "tostadas-aguacate-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Frijoles cocidos machacados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              },
+              {
+                "alimento": "Jitomate",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Frijoles de la olla con arroz y calabacitas",
+            "platilloClave": "frijoles-olla-arroz-calabacitas",
+            "ingredientes": [
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Calabacitas guisadas",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Tacos dorados al horno de papa con frijol y salsa",
+            "platilloClave": "tacos-papa-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Papa cocida machacada",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Lechuga y salsa roja",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de nopales asados con frijol y salsa",
+            "platilloClave": "tacos-nopal-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Nopales asados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Salsa de molcajete",
+                "cantidad": "al gusto"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles rojos horneados con frijol y aguacate",
+            "platilloClave": "chilaquiles-rojos-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate y cebolla",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Palomitas naturales de maíz",
+            "platilloClave": "palomitas-naturales",
+            "ingredientes": [
+              {
+                "alimento": "Palomitas naturales de maíz, sin grasa añadida",
+                "cantidad": "3 tazas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Hamburguesa de lenteja en pan integral",
+            "platilloClave": "hamburguesa-lenteja",
+            "ingredientes": [
+              {
+                "alimento": "Torta de lenteja y linaza",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Pan integral para hamburguesa (sin lácteos)",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Lechuga, jitomate y cebolla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅙ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tofu a la mexicana con tortillas",
+            "platilloClave": "tofu-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "pescetariana",
+    "nombre": "Dieta pescetariana",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin carnes rojas ni aves; incluye pescado, huevo, lácteos y leguminosas.",
+    "perfil": {
+      "tipoAlimentacion": "pescetariana",
+      "enfoques": [],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Amaranto con fruta y bebida de arroz",
+            "platilloClave": "amaranto-con-fruta",
+            "ingredientes": [
+              {
+                "alimento": "Amaranto tostado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Bebida de arroz sin azúcar",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Fresas y plátano",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Queso panela con pepino",
+            "platilloClave": "panela-con-pepino",
+            "ingredientes": [
+              {
+                "alimento": "Queso panela",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Calabacitas a la mexicana con elote y queso fresco",
+            "platilloClave": "calabacitas-elote-queso",
+            "ingredientes": [
+              {
+                "alimento": "Calabacitas, jitomate y cebolla",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Elote desgranado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Rollitos de lechuga con atún",
+            "platilloClave": "rollitos-lechuga-atun",
+            "ingredientes": [
+              {
+                "alimento": "Atún en agua",
+                "cantidad": "1 lata (120 g)"
+              },
+              {
+                "alimento": "Hojas de lechuga",
+                "cantidad": "4 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y limón",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅙ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Mandarina con pepitas de calabaza",
+            "platilloClave": "mandarina-y-pepitas",
+            "ingredientes": [
+              {
+                "alimento": "Mandarina",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Pepitas de calabaza",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Amaranto con fruta y bebida de arroz",
+            "platilloClave": "amaranto-con-fruta",
+            "ingredientes": [
+              {
+                "alimento": "Amaranto tostado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Bebida de arroz sin azúcar",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Fresas y plátano",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Chiles poblanos rellenos de queso al horno con arroz",
+            "platilloClave": "chiles-rellenos-horno",
+            "ingredientes": [
+              {
+                "alimento": "Chile poblano asado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso panela",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Caldillo de jitomate",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "⅓ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Frijoles de la olla con arroz y calabacitas",
+            "platilloClave": "frijoles-olla-arroz-calabacitas",
+            "ingredientes": [
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Calabacitas guisadas",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Yogur natural con fresas y granola",
+            "platilloClave": "yogur-con-fruta-y-granola",
+            "ingredientes": [
+              {
+                "alimento": "Yogur natural sin azúcar",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Granola sin nueces",
+                "cantidad": "¼ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Chili de frijol con verduras y arroz",
+            "platilloClave": "chili-frijol-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Frijol bayo cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Pimiento, elote y jitomate",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Galletas de arroz con aguacate",
+            "platilloClave": "galletas-arroz-aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Galletas de arroz inflado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de pescado a la plancha con col y aguacate",
+            "platilloClave": "tacos-pescado-plancha",
+            "ingredientes": [
+              {
+                "alimento": "Filete de pescado blanco",
+                "cantidad": "90 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Col morada y pico de gallo",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Omelette de espinacas y champiñones con pan integral",
+            "platilloClave": "omelette-espinacas",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Champiñones",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pan integral",
+                "cantidad": "1 rebanada"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada de atún con galletas integrales",
+            "platilloClave": "ensalada-atun",
+            "ingredientes": [
+              {
+                "alimento": "Atún en agua",
+                "cantidad": "1 lata (120 g)"
+              },
+              {
+                "alimento": "Lechuga, jitomate, pepino y zanahoria",
+                "cantidad": "2 tazas"
+              },
+              {
+                "alimento": "Mayonesa ligera",
+                "cantidad": "1 cucharadita"
+              },
+              {
+                "alimento": "Galletas integrales",
+                "cantidad": "4 piezas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Quesadillas de flor de calabaza en tortilla de maíz",
+            "platilloClave": "quesadillas-flor-calabaza",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Flor de calabaza guisada",
+                "cantidad": "½ taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Lentejas guisadas con verduras y tortillas",
+            "platilloClave": "lentejas-con-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Zanahoria, jitomate y cebolla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Mandarina con pepitas de calabaza",
+            "platilloClave": "mandarina-y-pepitas",
+            "ingredientes": [
+              {
+                "alimento": "Mandarina",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Pepitas de calabaza",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Avena cocida con plátano y canela",
+            "platilloClave": "avena-con-platano",
+            "ingredientes": [
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Canela",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Camarones al ajillo con arroz y ensalada",
+            "platilloClave": "camarones-ajillo-arroz",
+            "ingredientes": [
+              {
+                "alimento": "Camarón limpio",
+                "cantidad": "120 g"
+              },
+              {
+                "alimento": "Ajo y chile guajillo",
+                "cantidad": "al gusto"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada verde",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1½ cucharaditas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Calabacitas rellenas de quinoa y frijol",
+            "platilloClave": "calabacitas-rellenas-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Calabacita",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijol negro cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Salsa de jitomate",
+                "cantidad": "¼ taza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "sin-gluten",
+    "nombre": "Dieta sin gluten",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin trigo, cebada ni centeno. Revisa las etiquetas: elige productos certificados «sin gluten».",
+    "perfil": {
+      "tipoAlimentacion": "omnivora",
+      "enfoques": [
+        "sin-gluten"
+      ],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos a la mexicana con tortillas",
+            "platilloClave": "huevos-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Licuado de leche con plátano",
+            "platilloClave": "licuado-leche-platano",
+            "ingredientes": [
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Filete de pescado a la veracruzana con arroz",
+            "platilloClave": "pescado-veracruzana",
+            "ingredientes": [
+              {
+                "alimento": "Filete de pescado blanco",
+                "cantidad": "120 g"
+              },
+              {
+                "alimento": "Salsa de jitomate con aceitunas y alcaparras",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Arroz blanco cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tofu a la mexicana con tortillas",
+            "platilloClave": "tofu-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos revueltos con nopales y salsa",
+            "platilloClave": "huevos-con-nopales",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Nopales cocidos",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Chili de frijol con verduras y arroz",
+            "platilloClave": "chili-frijol-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Frijol bayo cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Pimiento, elote y jitomate",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de pollo asado con ensalada",
+            "platilloClave": "tacos-pollo-asado-ensalada",
+            "ingredientes": [
+              {
+                "alimento": "Pechuga de pollo asada",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Ensalada de lechuga y pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa verde",
+                "cantidad": "al gusto"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pechuga rellena de espinaca y queso con arroz",
+            "platilloClave": "pechuga-rellena-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Pechuga de pollo",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Espinacas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Queso panela",
+                "cantidad": "30 g"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Galletas de arroz con aguacate",
+            "platilloClave": "galletas-arroz-aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Galletas de arroz inflado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Pescado empapelado con verduras",
+            "platilloClave": "pescado-empapelado-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Filete de pescado blanco",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Calabacita, pimiento y cebolla",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Quesadillas de flor de calabaza en tortilla de maíz",
+            "platilloClave": "quesadillas-flor-calabaza",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Flor de calabaza guisada",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Calabacitas a la mexicana con elote y queso fresco",
+            "platilloClave": "calabacitas-elote-queso",
+            "ingredientes": [
+              {
+                "alimento": "Calabacitas, jitomate y cebolla",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Elote desgranado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Tofu a la mexicana con tortillas",
+            "platilloClave": "tofu-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Mandarina con pepitas de calabaza",
+            "platilloClave": "mandarina-y-pepitas",
+            "ingredientes": [
+              {
+                "alimento": "Mandarina",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Pepitas de calabaza",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tostadas de ceviche de pescado",
+            "platilloClave": "tostadas-ceviche-pescado",
+            "ingredientes": [
+              {
+                "alimento": "Pescado blanco curado en limón",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla, pepino y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Caldo de pollo con verduras y arroz",
+            "platilloClave": "caldo-pollo-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Pollo sin piel",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Zanahoria, calabacita y chayote",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Caldo de pollo con verduras y arroz",
+            "platilloClave": "caldo-pollo-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Pollo sin piel",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Zanahoria, calabacita y chayote",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles verdes horneados con pollo",
+            "platilloClave": "chilaquiles-horneados-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa verde",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pechuga de pollo deshebrada",
+                "cantidad": "60 g"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "20 g"
+              },
+              {
+                "alimento": "Crema ligera",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Chili de frijol con verduras y arroz",
+            "platilloClave": "chili-frijol-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Frijol bayo cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Pimiento, elote y jitomate",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Rollitos de lechuga con atún",
+            "platilloClave": "rollitos-lechuga-atun",
+            "ingredientes": [
+              {
+                "alimento": "Atún en agua",
+                "cantidad": "1 lata (120 g)"
+              },
+              {
+                "alimento": "Hojas de lechuga",
+                "cantidad": "4 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y limón",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅙ pieza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "sin-lacteos",
+    "nombre": "Dieta sin lácteos",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin leche, queso, yogur, crema ni mantequilla. Puedes usar bebidas vegetales sin azúcar.",
+    "perfil": {
+      "tipoAlimentacion": "omnivora",
+      "enfoques": [
+        "sin-lacteos"
+      ],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles rojos horneados con frijol y aguacate",
+            "platilloClave": "chilaquiles-rojos-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate y cebolla",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tacos de cochinita pibil con cebolla morada",
+            "platilloClave": "cochinita-pibil",
+            "ingredientes": [
+              {
+                "alimento": "Carne de cerdo en achiote (cochinita)",
+                "cantidad": "90 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Cebolla morada encurtida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada de pepino",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tacos de pescado a la plancha con col y aguacate",
+            "platilloClave": "tacos-pescado-plancha",
+            "ingredientes": [
+              {
+                "alimento": "Filete de pescado blanco",
+                "cantidad": "90 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Col morada y pico de gallo",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pozole verde de pollo",
+            "platilloClave": "pozole-verde-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Pollo deshebrado",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Maíz pozolero cocido",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Caldo verde (tomate, pepita y chile)",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Lechuga, rábano y cebolla",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Galletas de arroz con aguacate",
+            "platilloClave": "galletas-arroz-aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Galletas de arroz inflado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Arroz con verduras salteadas y garbanzo",
+            "platilloClave": "arroz-verduras-garbanzo",
+            "ingredientes": [
+              {
+                "alimento": "Arroz integral cocido",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Brócoli, zanahoria y ejotes",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Palomitas naturales de maíz",
+            "platilloClave": "palomitas-naturales",
+            "ingredientes": [
+              {
+                "alimento": "Palomitas naturales de maíz, sin grasa añadida",
+                "cantidad": "3 tazas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Caldo de pollo con verduras y arroz",
+            "platilloClave": "caldo-pollo-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Pollo sin piel",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Zanahoria, calabacita y chayote",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Filete de pescado a la veracruzana con arroz",
+            "platilloClave": "pescado-veracruzana",
+            "ingredientes": [
+              {
+                "alimento": "Filete de pescado blanco",
+                "cantidad": "120 g"
+              },
+              {
+                "alimento": "Salsa de jitomate con aceitunas y alcaparras",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Arroz blanco cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas de ceviche de pescado",
+            "platilloClave": "tostadas-ceviche-pescado",
+            "ingredientes": [
+              {
+                "alimento": "Pescado blanco curado en limón",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla, pepino y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tostadas horneadas de tinga de pollo",
+            "platilloClave": "tinga-pollo-tostadas",
+            "ingredientes": [
+              {
+                "alimento": "Pollo deshebrado en tinga",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Lechuga y jitomate",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅙ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Frijoles de la olla con arroz y calabacitas",
+            "platilloClave": "frijoles-olla-arroz-calabacitas",
+            "ingredientes": [
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Calabacitas guisadas",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos a la mexicana con tortillas",
+            "platilloClave": "huevos-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Mandarina con pepitas de calabaza",
+            "platilloClave": "mandarina-y-pepitas",
+            "ingredientes": [
+              {
+                "alimento": "Mandarina",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Pepitas de calabaza",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada fría de lentejas con jitomate y aguacate",
+            "platilloClave": "ensalada-lentejas",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Jitomate, cebolla y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              },
+              {
+                "alimento": "Tostada horneada",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Galletas de arroz con aguacate",
+            "platilloClave": "galletas-arroz-aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Galletas de arroz inflado",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Omelette de espinacas y champiñones con pan integral",
+            "platilloClave": "omelette-espinacas",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Champiñones",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pan integral",
+                "cantidad": "1 rebanada"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pasta integral con pollo y brócoli",
+            "platilloClave": "pasta-integral-pollo-brocoli",
+            "ingredientes": [
+              {
+                "alimento": "Pasta integral cocida",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pechuga de pollo en cubos",
+                "cantidad": "70 g"
+              },
+              {
+                "alimento": "Brócoli",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aceite de oliva y ajo",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Mandarina con pepitas de calabaza",
+            "platilloClave": "mandarina-y-pepitas",
+            "ingredientes": [
+              {
+                "alimento": "Mandarina",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Pepitas de calabaza",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Caldo de pollo con verduras y arroz",
+            "platilloClave": "caldo-pollo-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Pollo sin piel",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Zanahoria, calabacita y chayote",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Arroz cocido",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "baja-en-sodio",
+    "nombre": "Dieta baja en sodio",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin platillos altos en sodio. Cocina sin sal añadida y usa hierbas, limón y especias para dar sabor.",
+    "perfil": {
+      "tipoAlimentacion": "omnivora",
+      "enfoques": [
+        "bajo-sodio"
+      ],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas de ceviche de pescado",
+            "platilloClave": "tostadas-ceviche-pescado",
+            "ingredientes": [
+              {
+                "alimento": "Pescado blanco curado en limón",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla, pepino y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Molletes integrales con frijol, panela y pico de gallo",
+            "platilloClave": "molletes-integrales",
+            "ingredientes": [
+              {
+                "alimento": "Bolillo integral",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Frijoles cocidos machacados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso panela",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Pico de gallo",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pasta integral con pollo y brócoli",
+            "platilloClave": "pasta-integral-pollo-brocoli",
+            "ingredientes": [
+              {
+                "alimento": "Pasta integral cocida",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pechuga de pollo en cubos",
+                "cantidad": "70 g"
+              },
+              {
+                "alimento": "Brócoli",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aceite de oliva y ajo",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Tacos dorados al horno de papa con frijol y salsa",
+            "platilloClave": "tacos-papa-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Papa cocida machacada",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Lechuga y salsa roja",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tortitas de avena y verduras al horno",
+            "platilloClave": "tortitas-avena-verduras",
+            "ingredientes": [
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "⅓ taza"
+              },
+              {
+                "alimento": "Zanahoria y calabacita rallada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Huevo",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Licuado de papaya con avena y bebida de soya",
+            "platilloClave": "licuado-papaya-avena-soya",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Bebida de soya sin azúcar",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Garbanzos tostados con pepino",
+            "platilloClave": "pepino-con-garbanzo-tostado",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos tostados al horno",
+                "cantidad": "¼ taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Salmón al horno con papa y espárragos",
+            "platilloClave": "salmon-horno-papa",
+            "ingredientes": [
+              {
+                "alimento": "Salmón",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Papa cocida",
+                "cantidad": "1 pieza mediana"
+              },
+              {
+                "alimento": "Espárragos",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Calabacitas a la mexicana con elote y queso fresco",
+            "platilloClave": "calabacitas-elote-queso",
+            "ingredientes": [
+              {
+                "alimento": "Calabacitas, jitomate y cebolla",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Elote desgranado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Manzana con crema de cacahuate",
+            "platilloClave": "manzana-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Omelette de espinacas y champiñones con pan integral",
+            "platilloClave": "omelette-espinacas",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Champiñones",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pan integral",
+                "cantidad": "1 rebanada"
+              },
+              {
+                "alimento": "Aceite de oliva",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Avena cocida con plátano y canela",
+            "platilloClave": "avena-con-platano",
+            "ingredientes": [
+              {
+                "alimento": "Avena en hojuelas",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Canela",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Bastones de jícama y pepino con limón",
+            "platilloClave": "jicama-pepino-limon",
+            "ingredientes": [
+              {
+                "alimento": "Jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pasta integral con pollo y brócoli",
+            "platilloClave": "pasta-integral-pollo-brocoli",
+            "ingredientes": [
+              {
+                "alimento": "Pasta integral cocida",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pechuga de pollo en cubos",
+                "cantidad": "70 g"
+              },
+              {
+                "alimento": "Brócoli",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aceite de oliva y ajo",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas de frijol con nopales",
+            "platilloClave": "tostada-frijol-nopales",
+            "ingredientes": [
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Frijoles cocidos machacados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada de nopales",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevos a la mexicana con tortillas",
+            "platilloClave": "huevos-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Bistec de res asado con nopales y frijoles",
+            "platilloClave": "bistec-res-nopales-frijoles",
+            "ingredientes": [
+              {
+                "alimento": "Bistec de res magro",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Nopales asados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas de ceviche de pescado",
+            "platilloClave": "tostadas-ceviche-pescado",
+            "ingredientes": [
+              {
+                "alimento": "Pescado blanco curado en limón",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla, pepino y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "clave": "sin-azucar-anadida",
+    "nombre": "Dieta sin azúcar añadida",
+    "inicio": "2026-11-30",
+    "fin": "2026-12-06",
+    "nota": "Sin azúcar añadida ni miel. Prefiere fruta entera en lugar de jugos y distribuye tus comidas a lo largo del día.",
+    "perfil": {
+      "tipoAlimentacion": "omnivora",
+      "enfoques": [
+        "sin-azucar"
+      ],
+      "asignable": true
+    },
+    "dias": [
+      {
+        "dia": "Lunes",
+        "fecha": "2026-11-30",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Sándwich integral de pechuga de pavo y panela",
+            "platilloClave": "sandwich-pavo-panela",
+            "ingredientes": [
+              {
+                "alimento": "Pan integral",
+                "cantidad": "2 rebanadas"
+              },
+              {
+                "alimento": "Pechuga de pavo",
+                "cantidad": "2 rebanadas"
+              },
+              {
+                "alimento": "Queso panela",
+                "cantidad": "30 g"
+              },
+              {
+                "alimento": "Jitomate y lechuga",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Pera con nueces",
+            "platilloClave": "pera-con-nueces",
+            "ingredientes": [
+              {
+                "alimento": "Pera",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Nuez",
+                "cantidad": "3 mitades"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Ensalada fría de lentejas con jitomate y aguacate",
+            "platilloClave": "ensalada-lentejas",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Jitomate, cebolla y cilantro",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              },
+              {
+                "alimento": "Tostada horneada",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Martes",
+        "fecha": "2026-12-01",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Hot cakes de avena y plátano",
+            "platilloClave": "hot-cakes-avena-platano",
+            "ingredientes": [
+              {
+                "alimento": "Avena molida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              },
+              {
+                "alimento": "Huevo",
+                "cantidad": "1 pieza"
+              },
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Pozole verde de pollo",
+            "platilloClave": "pozole-verde-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Pollo deshebrado",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Maíz pozolero cocido",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Caldo verde (tomate, pepita y chile)",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Lechuga, rábano y cebolla",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas de frijol con nopales",
+            "platilloClave": "tostada-frijol-nopales",
+            "ingredientes": [
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Frijoles cocidos machacados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada de nopales",
+                "cantidad": "1 taza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Miércoles",
+        "fecha": "2026-12-02",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pan integral con crema de cacahuate y plátano",
+            "platilloClave": "pan-crema-cacahuate",
+            "ingredientes": [
+              {
+                "alimento": "Pan integral (sin lácteos)",
+                "cantidad": "2 rebanadas"
+              },
+              {
+                "alimento": "Crema de cacahuate natural",
+                "cantidad": "1 cucharada"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Licuado de leche con plátano",
+            "platilloClave": "licuado-leche-platano",
+            "ingredientes": [
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Plátano",
+                "cantidad": "½ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tacos de cochinita pibil con cebolla morada",
+            "platilloClave": "cochinita-pibil",
+            "ingredientes": [
+              {
+                "alimento": "Carne de cerdo en achiote (cochinita)",
+                "cantidad": "90 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Cebolla morada encurtida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Ensalada de pepino",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Queso panela con pepino",
+            "platilloClave": "panela-con-pepino",
+            "ingredientes": [
+              {
+                "alimento": "Queso panela",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Pepino",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tofu a la mexicana con tortillas",
+            "platilloClave": "tofu-a-la-mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Jitomate, cebolla y chile serrano",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Aceite vegetal",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Jueves",
+        "fecha": "2026-12-03",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Pudín de chía con bebida de coco y mango",
+            "platilloClave": "chia-con-mango",
+            "ingredientes": [
+              {
+                "alimento": "Semillas de chía",
+                "cantidad": "2 cucharadas"
+              },
+              {
+                "alimento": "Bebida de coco sin azúcar",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Mango",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Edamames cocidos con limón",
+            "platilloClave": "edamames",
+            "ingredientes": [
+              {
+                "alimento": "Edamames en vaina",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y sal",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Sopa de verduras con tofu y fideo",
+            "platilloClave": "sopa-verduras-tofu",
+            "ingredientes": [
+              {
+                "alimento": "Tofu firme en cubos",
+                "cantidad": "100 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Fideo cocido",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Ensalada de garbanzo y quinoa con verduras",
+            "platilloClave": "ensalada-garbanzo-quinoa",
+            "ingredientes": [
+              {
+                "alimento": "Garbanzos cocidos",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Quinoa cocida",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Jitomate, pepino y pimiento",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Aceite de oliva y limón",
+                "cantidad": "1 cucharadita"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Viernes",
+        "fecha": "2026-12-04",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles verdes horneados con pollo",
+            "platilloClave": "chilaquiles-horneados-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa verde",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pechuga de pollo deshebrada",
+                "cantidad": "60 g"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "20 g"
+              },
+              {
+                "alimento": "Crema ligera",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Hummus con bastones de zanahoria",
+            "platilloClave": "hummus-zanahoria",
+            "ingredientes": [
+              {
+                "alimento": "Hummus (garbanzo y tahini)",
+                "cantidad": "3 cucharadas"
+              },
+              {
+                "alimento": "Zanahoria y apio",
+                "cantidad": "1 taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Calabacitas a la mexicana con elote y queso fresco",
+            "platilloClave": "calabacitas-elote-queso",
+            "ingredientes": [
+              {
+                "alimento": "Calabacitas, jitomate y cebolla",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Elote desgranado",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Fruta y verdura picada con chile y limón",
+            "platilloClave": "fruta-picada-chile-limon",
+            "ingredientes": [
+              {
+                "alimento": "Papaya",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Pepino y jícama",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Limón y chile en polvo",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Huevos pochados sobre espinacas con pan tostado",
+            "platilloClave": "huevos-pochados-espinaca",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Espinacas salteadas",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Pan integral tostado",
+                "cantidad": "1 rebanada"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Sábado",
+        "fecha": "2026-12-05",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Quesadillas de flor de calabaza en tortilla de maíz",
+            "platilloClave": "quesadillas-flor-calabaza",
+            "ingredientes": [
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Queso Oaxaca",
+                "cantidad": "40 g"
+              },
+              {
+                "alimento": "Flor de calabaza guisada",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Almendras con manzana",
+            "platilloClave": "almendras-y-manzana",
+            "ingredientes": [
+              {
+                "alimento": "Almendras",
+                "cantidad": "10 piezas"
+              },
+              {
+                "alimento": "Manzana",
+                "cantidad": "1 pieza chica"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tacos de nopales asados con frijol y salsa",
+            "platilloClave": "tacos-nopal-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Nopales asados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Frijoles cocidos",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas"
+              },
+              {
+                "alimento": "Salsa de molcajete",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Mandarina con pepitas de calabaza",
+            "platilloClave": "mandarina-y-pepitas",
+            "ingredientes": [
+              {
+                "alimento": "Mandarina",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Pepitas de calabaza",
+                "cantidad": "1 cucharada"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Sopa de verduras con pollo deshebrado",
+            "platilloClave": "sopa-verduras-pollo",
+            "ingredientes": [
+              {
+                "alimento": "Pollo deshebrado",
+                "cantidad": "60 g"
+              },
+              {
+                "alimento": "Verduras mixtas",
+                "cantidad": "1½ tazas"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dia": "Domingo",
+        "fecha": "2026-12-06",
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Chilaquiles rojos horneados con frijol y aguacate",
+            "platilloClave": "chilaquiles-rojos-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Totopos de tortilla horneados",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa roja",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Frijoles de la olla",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate y cebolla",
+                "cantidad": "⅓ pieza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación matutina",
+            "platillo": "Yogur griego natural con fresas",
+            "platilloClave": "yogur-griego-fresas",
+            "ingredientes": [
+              {
+                "alimento": "Yogur griego natural",
+                "cantidad": "¾ taza"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "½ taza"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Tacos de pollo asado con ensalada",
+            "platilloClave": "tacos-pollo-asado-ensalada",
+            "ingredientes": [
+              {
+                "alimento": "Pechuga de pollo asada",
+                "cantidad": "80 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Ensalada de lechuga y pepino",
+                "cantidad": "1 taza"
+              },
+              {
+                "alimento": "Salsa verde",
+                "cantidad": "al gusto"
+              }
+            ]
+          },
+          {
+            "tiempo": "Colación vespertina",
+            "platillo": "Palomitas naturales de maíz",
+            "platilloClave": "palomitas-naturales",
+            "ingredientes": [
+              {
+                "alimento": "Palomitas naturales de maíz, sin grasa añadida",
+                "cantidad": "3 tazas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Tostadas horneadas de frijol y aguacate",
+            "platilloClave": "tostadas-aguacate-frijol",
+            "ingredientes": [
+              {
+                "alimento": "Tostada de maíz horneada",
+                "cantidad": "2 piezas"
+              },
+              {
+                "alimento": "Frijoles cocidos machacados",
+                "cantidad": "½ taza"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅓ pieza"
+              },
+              {
+                "alimento": "Jitomate",
+                "cantidad": "½ pieza"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

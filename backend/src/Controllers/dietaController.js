@@ -42,9 +42,32 @@ const obtener = controlador(async (req, res) => {
 
 const CAMPOS = ['nombre', 'inicio', 'fin', 'nota', 'dias'];
 
+/* Seguridad de la asignación automática: una comida conserva su vínculo con el platillo del catálogo
+   (`platilloClave`) solo si sigue siendo ese platillo (mismo nombre y mismos alimentos). Si el personal la
+   edita, el vínculo se quita y la dieta deja de asignarse automáticamente (no se puede verificar contra alergias). */
+const PLATILLOS_BASE = require('../data/platillos-base.json');
+const normalizarTexto = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+const firma = (nombre, ingredientes = []) => `${normalizarTexto(nombre)}|${ingredientes.map((i) => normalizarTexto(i.alimento)).sort().join(',')}`;
+async function verificarVinculos(dias) {
+  if (!Array.isArray(dias)) return dias;
+  const Platillo = require('../Models/Platillo'); // eslint-disable-line global-require
+  const catalogo = new Map(PLATILLOS_BASE.map((p) => [p.clave, p]));
+  (await Platillo.find({}).select('clave nombre ingredientes').lean()).forEach((p) => catalogo.set(p.clave, p));
+  return dias.map((d) => ({
+    ...d,
+    comidas: (d.comidas || []).map((c) => {
+      const p = c.platilloClave && catalogo.get(String(c.platilloClave).toLowerCase());
+      if (!c.platilloClave || (p && firma(p.nombre, p.ingredientes) === firma(c.platillo, c.ingredientes))) return c;
+      const { platilloClave, ...resto } = c; // eslint-disable-line no-unused-vars
+      return resto;
+    }),
+  }));
+}
+
 // POST /api/dietas
 const crear = controlador(async (req, res) => {
   const datos = tomarCampos(req.body, CAMPOS);
+  if (datos.dias) datos.dias = await verificarVinculos(datos.dias);
   const base = claveDesdeNombre(datos.nombre);
   let clave = base;
   for (let n = 2; await Dieta.exists({ clave }); n += 1) clave = `${base}-${n}`;
@@ -59,6 +82,7 @@ const actualizar = controlador(async (req, res) => {
   if (!dieta) throw new ErrorHttp(404, 'Dieta no encontrada');
   const cambios = tomarCampos(req.body, [...CAMPOS, 'activa']);
   if (req.body?.nota === '') cambios.nota = ''; // permite borrar la nota
+  if (cambios.dias) cambios.dias = await verificarVinculos(cambios.dias);
   dieta.set({ ...cambios, actualizadoPor: req.usuario?.nombre });
   await dieta.save();
   registrarAuditoria(req, {

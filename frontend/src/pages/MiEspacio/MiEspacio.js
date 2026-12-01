@@ -111,7 +111,16 @@ function MiDieta({ datos }) {
   const [diaActivo, setDiaActivo] = useState('');
   const registros = useMemo(() => Object.fromEntries((cumplimiento || []).map((r) => [`${r.fecha}|${r.tiempo}`, r.estado])), [cumplimiento]);
   if (!portal.dieta) return <NoCompartido que="tu dieta" />;
-  if (!dieta) return <section className="panel vacio">Aún no tienes una dieta asignada.</section>;
+  if (!dieta) {
+    return (
+      <section className="panel vacio">
+        <p>Aún no tienes una dieta asignada.</p>
+        {datos.dietaAsignacion?.motivo
+          ? <p className="campo__ayuda">{datos.dietaAsignacion.motivo}</p>
+          : <p className="campo__ayuda">Llena tus preferencias en <Link to="/mi-espacio/plan">«Mi plan alimentario»</Link> y te asignaremos una dieta según tus gustos y alergias.</p>}
+      </section>
+    );
+  }
   const dia = dieta.dias.find((d) => d.fecha === diaActivo) || dieta.dias[0];
   const ETIQUETA = { cumplio: ['Cumplida', 'ok'], parcial: ['Parcial', 'medio'], no: ['No cumplida', 'no'] };
 
@@ -127,6 +136,11 @@ function MiDieta({ datos }) {
           </div>
           <button className="boton boton--secundario no-imprimir" onClick={() => window.print()}>Imprimir</button>
         </div>
+        {datos.dietaAsignacion?.origen === 'automatica' && (
+          <p className="aviso no-imprimir" role="note" style={{ margin: '0 0 var(--e3)' }}>
+            {datos.dietaAsignacion.motivo} Es orientativa hasta tu consulta: tu nutriólogo puede ajustarla.
+          </p>
+        )}
         <div className="pestanas" role="tablist">
           {dieta.dias.map((d) => (
             <button key={d.fecha} role="tab" aria-selected={d.fecha === dia.fecha}

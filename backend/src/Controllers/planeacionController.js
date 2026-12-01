@@ -178,7 +178,11 @@ const activarPlan = controlador(async (req, res) => {
   plan.estado = 'vigente';
   plan.historial.push({ usuario: req.usuario.nombre, accion: 'activación' });
   await plan.save();
-  if (plan.dietaId) await Paciente.updateOne({ _id: plan.pacienteId }, { $set: { dietaId: plan.dietaId } }); // vínculo con Cumplimiento
+  if (plan.dietaId) { // vínculo con Cumplimiento; elección profesional (la asignación automática no la reemplaza)
+    await Paciente.updateOne({ _id: plan.pacienteId }, {
+      $set: { dietaId: plan.dietaId, dietaAsignacion: { origen: 'profesional', fecha: new Date(), motivo: `Plan nutricional activado por ${req.usuario.nombre}` } },
+    });
+  }
   registrarAuditoria(req, { accion: 'actualizar', entidad: 'PlanNutricional', entidadId: plan._id, pacienteId: plan.pacienteId, campos: ['estado'] });
   evaluarEnSegundoPlano(plan.pacienteId);
   res.json(plan);

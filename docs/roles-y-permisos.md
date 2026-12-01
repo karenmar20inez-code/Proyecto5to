@@ -130,6 +130,25 @@ lo que el rol no puede usar. La única fuente de verdad es
 - La identidad de BIENOVA (nombre, eslogan «El futuro del bienestar comienza aquí», descriptor, logotipo e ilustración) está en
   `frontend/src/config/marca.js`.
 
+## Dietas variadas asignadas según las preferencias
+
+- **Catálogo:** además de «Dieta semana 2» hay 8 dietas semanales: equilibrada (omnívora), vegetariana, vegana,
+  pescetariana, sin gluten, sin lácteos, baja en sodio y sin azúcar añadida (`backend/src/data/dietas-base.json`,
+  construidas con los platillos del catálogo). Cada comida guarda su `platilloClave`.
+- **Asignación automática** (`Services/nutricion/asignacionDieta.js`): al guardar las preferencias (portal, entrevista
+  o personal) y al registrar o modificar una alergia/intolerancia, el servidor revisa cada platillo de cada dieta con el
+  mismo filtro estricto del generador (alergias e intolerancias activas o reportadas, alimentos que no quiere, tipo de
+  alimentación, restricciones culturales/religiosas y diagnósticos) y asigna la más adecuada. El paciente la ve de
+  inmediato en «Mi dieta» con la nota de que es orientativa hasta su consulta.
+- **Nunca reemplaza la elección del personal:** si el personal asigna, cambia o retira la dieta (Pacientes, Dietas o
+  al activar un plan nutricional), queda como `profesional`. Las dietas asignadas antes de esta función se conservan.
+- Si ninguna dieta es apta, no se asigna y se le indica al paciente que su nutriólogo preparará una. Si una alergia nueva
+  vuelve no apta su dieta automática, se cambia por otra apta o se retira.
+- Si el personal edita un platillo de una dieta del catálogo, ese platillo pierde su vínculo y la dieta deja de
+  asignarse sola («Asignación automática pausada»), porque ya no se puede verificar contra las alergias.
+- El plan personalizado del **generador** (abajo) sigue disponible: el nutriólogo lo genera con las calorías del
+  paciente y lo aprueba; el paciente lo ve en «Mi plan alimentario».
+
 ## Generador de planes alimentarios
 
 - **Dónde:** expediente del paciente → pestaña **Plan alimentario** (personal clínico) y portal → **Mi plan alimentario**

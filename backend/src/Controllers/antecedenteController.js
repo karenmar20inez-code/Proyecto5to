@@ -10,6 +10,14 @@ const { ErrorHttp, exigirId, tomarCampos, controlador } = require('../Services/h
 
 const CAMPOS = ['categoria', 'descripcion', 'codigo', 'detalle', 'fechaInicio', 'fechaFin', 'estado', 'observaciones', 'consultaId'];
 
+/* Una alergia o intolerancia nueva o modificada puede volver no apta la dieta asignada automáticamente:
+   se reevalúa (en segundo plano; nunca cambia una dieta elegida por el personal). */
+function reevaluarDietaSiAlergia(req, pacienteId, categoria) {
+  if (!['alergia', 'intolerancia'].includes(categoria)) return;
+  const { reevaluarDieta } = require('./generadorController'); // eslint-disable-line global-require
+  reevaluarDieta(req, pacienteId).catch((e) => console.error('No se pudo reevaluar la dieta:', e.message));
+}
+
 const exigirEscritura = (req) => {
   if (!tienePermiso(req.usuario, 'clinico:escribir')) throw new ErrorHttp(403, 'No tienes permiso para modificar la historia clínica');
 };
@@ -40,6 +48,7 @@ const crear = controlador(async (req, res) => {
   });
   registrarAuditoria(req, { accion: 'crear', entidad: 'Antecedente', entidadId: a._id, pacienteId, campos: Object.keys(datos) });
   evaluarEnSegundoPlano(pacienteId);
+  reevaluarDietaSiAlergia(req, pacienteId, a.categoria);
   res.status(201).json(a);
 });
 
@@ -71,6 +80,7 @@ const actualizar = controlador(async (req, res) => {
 
   registrarAuditoria(req, { accion: 'actualizar', entidad: 'Antecedente', entidadId: nueva._id, pacienteId: anterior.pacienteId, campos: Object.keys(cambios) });
   evaluarEnSegundoPlano(anterior.pacienteId);
+  reevaluarDietaSiAlergia(req, anterior.pacienteId, anterior.categoria);
   res.json(nueva);
 });
 

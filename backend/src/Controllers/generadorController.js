@@ -17,6 +17,7 @@ const Prescripcion = require('../Models/Prescripcion');
 const PlanNutricional = require('../Models/PlanNutricional');
 const PLATILLOS_BASE = require('../data/platillos-base.json');
 const g = require('../Services/nutricion/generadorDietas');
+const { asignarDietaAutomatica } = require('../Services/nutricion/asignacionDieta');
 const { registrarAuditoria } = require('../Services/auditoria');
 const { exigirAccesoClinico } = require('../Services/seguridad/middleware');
 const { tienePermiso } = require('../Services/seguridad/permisos');
@@ -176,8 +177,21 @@ const actualizarPreferencias = controlador(async (req, res) => {
   const pref = await guardarPreferencias(req, req.params.pacienteId, 'profesional');
   const ctx = await contextoPaciente(req.params.pacienteId);
   await revisarPlanAprobado(req, req.params.pacienteId, ctx);
-  res.json({ preferencias: pref.toObject(), contexto: resumenContexto(ctx), faltan: faltantesDe(ctx) });
+  const dieta = await reevaluarDieta(req, req.params.pacienteId, ctx);
+  res.json({ preferencias: pref.toObject(), contexto: resumenContexto(ctx), faltan: faltantesDe(ctx), dieta });
 });
+
+/**
+ * Asigna o reevalúa la dieta del catálogo según las preferencias, alergias y diagnósticos vigentes
+ * (nunca reemplaza una dieta elegida por el personal). Si se cambia, queda en la bitácora.
+ */
+async function reevaluarDieta(req, pacienteId, ctx) {
+  const r = await asignarDietaAutomatica(pacienteId, ctx || await contextoPaciente(pacienteId));
+  if (['asignada', 'retirada'].includes(r.estado)) {
+    registrarAuditoria(req, { accion: 'actualizar', entidad: 'Paciente', entidadId: pacienteId, pacienteId, campos: ['dietaId', `asignacion-automatica:${r.estado}`, ...(r.dieta ? [r.dieta.clave] : [])] });
+  }
+  return r;
+}
 
 const catalogosUI = () => ({
   tiposAlimentacion: g.TIPOS_ALIMENTACION, restricciones: g.RESTRICCIONES, alergenos: g.ALERGENOS,
@@ -383,13 +397,19 @@ const portalPreferencias = controlador(async (req, res) => {
   delete req.body?.notas; // las notas son del profesional
   const extra = req.body?.solicitarPlan ? { solicitudPlan: new Date() } : {};
   const pref = await guardarPreferencias(req, pacienteId, 'paciente', extra);
-  await revisarPlanAprobado(req, pacienteId); // si reportó una alergia nueva, el plan aprobado se retira
+  const ctx = await contextoPaciente(pacienteId);
+  await revisarPlanAprobado(req, pacienteId, ctx); // si reportó una alergia nueva, el plan aprobado se retira
+  const dieta = await reevaluarDieta(req, pacienteId, ctx); // dieta del catálogo según sus preferencias
   const p = pref.toObject();
-  res.json({ preferencias: tomarCampos(p, [...CAMPOS_PREFERENCIAS.filter((c) => c !== 'notas'), 'solicitudPlan', 'updatedAt']), enRevision: Boolean(p.solicitudPlan) });
+  res.json({
+    preferencias: tomarCampos(p, [...CAMPOS_PREFERENCIAS.filter((c) => c !== 'notas'), 'solicitudPlan', 'updatedAt']),
+    enRevision: Boolean(p.solicitudPlan),
+    dieta: { estado: dieta.estado, nombre: dieta.dieta?.nombre },
+  });
 });
 
 module.exports = {
-  ADVERTENCIA, sembrarPlatillos, contextoPaciente,
+  ADVERTENCIA, sembrarPlatillos, contextoPaciente, reevaluarDieta,
   listarPlatillos, crearPlatillo, actualizarPlatillo,
   obtenerPreferencias, actualizarPreferencias,
   listarPlanes, generar, obtenerPlan, aprobarPlan, archivarPlan,

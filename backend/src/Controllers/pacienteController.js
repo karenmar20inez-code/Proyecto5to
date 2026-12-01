@@ -117,6 +117,13 @@ const actualizarPaciente = controlador(async (req, res) => {
   if (!Object.keys(set).length && !Object.keys(unset).length) throw new ErrorHttp(400, 'No se enviaron campos para actualizar');
 
   const cambios = {};
+  // Si el personal cambia la dieta, queda como elección profesional: la asignación automática ya no la reemplaza
+  if ('dietaId' in set) {
+    const actual = await Paciente.findById(id).select('dietaId').lean();
+    if (actual && (actual.dietaId || '') !== (set.dietaId || '')) {
+      set.dietaAsignacion = { origen: 'profesional', fecha: new Date(), motivo: `Asignada por ${req.usuario.nombre}` };
+    }
+  }
   if (Object.keys(set).length) cambios.$set = set;
   if (Object.keys(unset).length) cambios.$unset = unset;
   const paciente = await Paciente.findByIdAndUpdate(id, cambios, { returnDocument: 'after', runValidators: true });

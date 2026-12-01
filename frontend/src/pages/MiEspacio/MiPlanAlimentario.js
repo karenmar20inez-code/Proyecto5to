@@ -23,10 +23,16 @@ function MiPlanAlimentario() {
   const guardar = async (valores) => {
     setGuardando(true); setError(''); setAviso('');
     try {
-      await generadorApi.portalPreferencias(valores);
-      setAviso(valores.solicitarPlan
-        ? 'Listo: enviamos tus preferencias a tu nutriólogo. Verás tu plan aquí cuando lo revise y apruebe.'
-        : 'Tus preferencias se guardaron.');
+      const r = await generadorApi.portalPreferencias(valores);
+      const base = valores.solicitarPlan
+        ? 'Listo: enviamos tus preferencias a tu nutriólogo. Verás tu plan personalizado aquí cuando lo revise y apruebe.'
+        : 'Tus preferencias se guardaron.';
+      // Dieta del catálogo asignada según sus preferencias (la ve de inmediato en «Mi dieta»)
+      const extra = r?.dieta?.estado === 'asignada' ? ` Según tus preferencias te asignamos la «${r.dieta.nombre}»: ya puedes verla en «Mi dieta».`
+        : r?.dieta?.estado === 'sin-coincidencias' ? ' Ninguna dieta del catálogo se ajusta a todas tus preferencias y alergias; tu nutriólogo preparará una para ti.'
+          : r?.dieta?.estado === 'retirada' ? ' Tu dieta anterior ya no se ajusta a tus alergias o preferencias, así que la retiramos; tu nutriólogo preparará una nueva.'
+            : '';
+      setAviso(base + extra);
       setEditando(false);
       await cargar();
     } catch (e) { setError(e.message); } finally { setGuardando(false); }

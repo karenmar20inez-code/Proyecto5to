@@ -17,6 +17,8 @@ const ingredienteSchema = new mongoose.Schema({
 const comidaSchema = new mongoose.Schema({
   tiempo: { type: String, required: [true, 'Indica el tiempo de comida'], trim: true, maxlength: 40 },
   platillo: { type: String, trim: true, maxlength: 150, default: null },
+  // Platillo del catálogo del que proviene (permite revisar alergias y preferencias al asignar la dieta)
+  platilloClave: { type: String, trim: true, lowercase: true, maxlength: 60 },
   pendiente: { type: String, trim: true, maxlength: 300 },
   ingredientes: { type: [ingredienteSchema], default: [] },
 }, { _id: false });
@@ -43,6 +45,13 @@ const dietaSchema = new mongoose.Schema(
       validate: { validator: (d) => d.length >= 1 && d.length <= 14, message: 'La dieta debe tener entre 1 y 14 días' },
     },
     activa: { type: Boolean, default: true, index: true },
+    /* Perfil para la asignación automática según las preferencias del paciente. Solo participan las dietas
+       `asignable` cuyas comidas tienen todas `platilloClave` (así se verifica cada platillo contra sus alergias). */
+    perfil: {
+      tipoAlimentacion: { type: String, enum: ['omnivora', 'vegetariana', 'vegana', 'pescetariana'] },
+      enfoques: [{ type: String, enum: ['sin-gluten', 'sin-lacteos', 'bajo-sodio', 'sin-azucar'] }],
+      asignable: { type: Boolean, default: false },
+    },
     creadoPor: String,
     actualizadoPor: String,
   },

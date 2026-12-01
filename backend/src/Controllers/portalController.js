@@ -107,6 +107,8 @@ const miEspacio = controlador(async (req, res) => {
     tieneConsultas: consultas > 0 || mediciones.length > 0,
     solicitudesCita: solicitudes.map((c) => ({ ...c, _id: String(c._id) })),
     plan: plan && { nombre: plan.nombre, vigencia: plan.vigencia, recomendaciones: portal.recomendaciones ? plan.recomendaciones : undefined },
+    // Cómo se asignó su dieta (automática según sus preferencias o elegida por su nutriólogo)
+    dietaAsignacion: paciente.dietaAsignacion?.origen ? { origen: paciente.dietaAsignacion.origen, motivo: paciente.dietaAsignacion.motivo } : null,
     // El menú completo solo si el nutriólogo comparte la dieta
     dieta: portal.dieta && dieta ? { ...dieta, id: dieta.clave, _id: undefined, creadoPor: undefined, actualizadoPor: undefined } : null,
     // Para el radar de apego basta con los nombres de los tiempos de comida (sin platillos)
