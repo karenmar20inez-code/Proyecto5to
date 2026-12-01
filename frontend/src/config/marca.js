@@ -31,7 +31,7 @@ export const MARCA = {
     responsable: 'BIENOVA — Sistema Integral de Gestión Nutricional',
     domicilio: '',
     correo: '',
-    actualizado: '28 de noviembre de 2026',
+    actualizado: '1 de diciembre de 2026',
   },
   logo,
   ilustracion,
