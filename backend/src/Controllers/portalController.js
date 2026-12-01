@@ -16,6 +16,7 @@ const PlanNutricional = require('../Models/PlanNutricional');
 const Adherencia = require('../Models/Adherencia');
 const Dieta = require('../Models/Dieta');
 const Consulta = require('../Models/Consulta');
+const PreferenciasAlimentarias = require('../Models/PreferenciasAlimentarias');
 const { sembrarBase } = require('./dietaController');
 const { registrarAuditoria } = require('../Services/auditoria');
 const { ErrorHttp, controlador } = require('../Services/http');
@@ -52,7 +53,7 @@ const miEspacio = controlador(async (req, res) => {
   // La dieta se lee si se comparte o para el apego por tiempo de comida (Mi progreso)
   const leerDieta = Boolean(paciente.dietaId && (portal.dieta || portal.cumplimiento));
   if (leerDieta) await sembrarBase(); // el catálogo inicial existe aunque nadie haya abierto Dietas
-  const [responsable, consultorio, citas, mediciones, plan, dieta, consultas, solicitudes] = await Promise.all([
+  const [responsable, consultorio, citas, mediciones, plan, dieta, consultas, solicitudes, preferencias] = await Promise.all([
     expediente.responsableId ? Usuario.findById(expediente.responsableId).select('nombre cedulaProfesional especialidad correo telefono').lean() : null,
     paciente.consultorioId ? Consultorio.findById(paciente.consultorioId).select('nombre direccion telefono').lean() : null,
     portal.citas ? Cita.find({ pacienteId }).select('fechaHora duracionMin motivo estado').sort({ fechaHora: -1 }).limit(50).lean() : [],
@@ -66,6 +67,8 @@ const miEspacio = controlador(async (req, res) => {
     // Sus propias solicitudes de cita pendientes: siempre las ve, aunque las citas no estén compartidas
     Cita.find({ pacienteId, estado: 'solicitada', fechaHora: { $gte: new Date(Date.now() - 864e5) } })
       .select('fechaHora motivo modalidad estado').sort({ fechaHora: 1 }).lean(),
+    // Días en que quiere llevar su dieta (solo ese campo; no se envían notas ni alergias)
+    PreferenciasAlimentarias.findOne({ pacienteId }).select('diasDieta').lean(),
   ]);
 
   // Mediciones: solo los campos autorizados (nunca notas, responsable ni versiones)
@@ -107,6 +110,8 @@ const miEspacio = controlador(async (req, res) => {
     tieneConsultas: consultas > 0 || mediciones.length > 0,
     solicitudesCita: solicitudes.map((c) => ({ ...c, _id: String(c._id) })),
     plan: plan && { nombre: plan.nombre, vigencia: plan.vigencia, recomendaciones: portal.recomendaciones ? plan.recomendaciones : undefined },
+    // Días elegidos para llevar la dieta (vacío = toda la semana)
+    diasDieta: preferencias?.diasDieta?.length ? preferencias.diasDieta : [],
     // Cómo se asignó su dieta (automática según sus preferencias o elegida por su nutriólogo)
     dietaAsignacion: paciente.dietaAsignacion?.origen ? { origen: paciente.dietaAsignacion.origen, motivo: paciente.dietaAsignacion.motivo } : null,
     // El menú completo solo si el nutriólogo comparte la dieta

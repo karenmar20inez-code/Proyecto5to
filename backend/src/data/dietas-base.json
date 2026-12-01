@@ -636,23 +636,299 @@
           },
           {
             "tiempo": "Cena",
-            "platillo": null,
-            "pendiente": "No se alcanzó a distinguir en la fotografía del plan.",
-            "ingredientes": []
+            "platillo": "Calabacitas con queso a la mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Calabacita italiana",
+                "cantidad": "1 pieza (110 g)"
+              },
+              {
+                "alimento": "Queso fresco",
+                "cantidad": "3 rebanadas (120 g)"
+              },
+              {
+                "alimento": "Cebolla blanca",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Tomate rojo",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "1 pieza (30 g)"
+              }
+            ]
           }
         ]
       },
       {
         "dia": "Sábado",
         "fecha": "2026-11-07",
-        "comidas": [],
-        "pendiente": "Sin alimentos registrados en el plan."
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Omelette con espinacas y aguacate",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "4 piezas (132 g)"
+              },
+              {
+                "alimento": "Espinacas",
+                "cantidad": "½ taza (15 g)"
+              },
+              {
+                "alimento": "Jitomate",
+                "cantidad": "1 rebanada (10 g)"
+              },
+              {
+                "alimento": "Pan integral",
+                "cantidad": "2 piezas (70 g)"
+              },
+              {
+                "alimento": "Aguacate",
+                "cantidad": "⅛ pieza (23.5 g)"
+              }
+            ]
+          },
+          {
+            "tiempo": "Medio día",
+            "platillo": "Fresas con yogur y granola",
+            "ingredientes": [
+              {
+                "alimento": "Yogur sin azúcar",
+                "cantidad": "1 taza (240 ml)"
+              },
+              {
+                "alimento": "Granola",
+                "cantidad": "1 cucharada (10.3 g)"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "7 piezas (84 g)"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Sopa de lentejas y chayote relleno con queso y verduras",
+            "ingredientes": [
+              {
+                "alimento": "Lentejas cocidas",
+                "cantidad": "1 taza (180 g)"
+              },
+              {
+                "alimento": "Chayote",
+                "cantidad": "1 taza (120 g)"
+              },
+              {
+                "alimento": "Queso panela",
+                "cantidad": "1 rebanada (40 g)"
+              },
+              {
+                "alimento": "Tomate rojo",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Cebolla blanca",
+                "cantidad": "5 g"
+              },
+              {
+                "alimento": "Tortilla de maíz",
+                "cantidad": "3 piezas (60 g)"
+              }
+            ]
+          },
+          {
+            "tiempo": "Media tarde",
+            "platillo": "Avena con leche y plátano",
+            "ingredientes": [
+              {
+                "alimento": "Plátano",
+                "cantidad": "1 pieza (120 g)"
+              },
+              {
+                "alimento": "Avena cruda",
+                "cantidad": "¼ taza (20 g)"
+              },
+              {
+                "alimento": "Canela",
+                "cantidad": ""
+              },
+              {
+                "alimento": "Leche descremada",
+                "cantidad": "½ taza (100 ml)"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Molletes con pico de gallo",
+            "ingredientes": [
+              {
+                "alimento": "Queso panela",
+                "cantidad": "2 rebanadas (80 g)"
+              },
+              {
+                "alimento": "Pan bolillo sin migajón",
+                "cantidad": "1 pieza (60 g)"
+              },
+              {
+                "alimento": "Frijoles bayos refritos",
+                "cantidad": "½ taza (35 g)"
+              },
+              {
+                "alimento": "Jitomate",
+                "cantidad": "30 g"
+              },
+              {
+                "alimento": "Cebolla blanca",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Chile serrano",
+                "cantidad": "5 g"
+              },
+              {
+                "alimento": "Cilantro",
+                "cantidad": ""
+              }
+            ]
+          }
+        ]
       },
       {
         "dia": "Domingo",
         "fecha": "2026-11-08",
-        "comidas": [],
-        "pendiente": "Sin alimentos registrados en el plan."
+        "comidas": [
+          {
+            "tiempo": "Desayuno",
+            "platillo": "Huevo con ejotes a la mexicana",
+            "ingredientes": [
+              {
+                "alimento": "Huevo",
+                "cantidad": "2 piezas (100 g)"
+              },
+              {
+                "alimento": "Ejotes cocidos",
+                "cantidad": "½ taza (65 g)"
+              },
+              {
+                "alimento": "Cebolla blanca",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Tomate rojo",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Aceite en aerosol",
+                "cantidad": "5 ml"
+              },
+              {
+                "alimento": "Frijoles refritos",
+                "cantidad": "⅓ taza (40 g)"
+              },
+              {
+                "alimento": "Sanissimo",
+                "cantidad": "3 piezas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Medio día",
+            "platillo": "Licuado de fresa",
+            "ingredientes": [
+              {
+                "alimento": "Leche semidescremada",
+                "cantidad": "240 ml"
+              },
+              {
+                "alimento": "Fresas",
+                "cantidad": "4 piezas (50 g)"
+              },
+              {
+                "alimento": "Azúcar",
+                "cantidad": "½ cucharadita (2 g)"
+              }
+            ]
+          },
+          {
+            "tiempo": "Comida",
+            "platillo": "Fajitas de pollo con morrón",
+            "ingredientes": [
+              {
+                "alimento": "Pechuga de pollo asada",
+                "cantidad": "120 g"
+              },
+              {
+                "alimento": "Pimiento rojo o verde",
+                "cantidad": "¼ taza (45 g)"
+              },
+              {
+                "alimento": "Cebolla picada",
+                "cantidad": "2 cucharadas (10 g)"
+              },
+              {
+                "alimento": "Arroz blanco cocido",
+                "cantidad": "½ taza (100 g)"
+              },
+              {
+                "alimento": "Sanissimo",
+                "cantidad": "2 piezas"
+              }
+            ]
+          },
+          {
+            "tiempo": "Media tarde",
+            "platillo": "Verduras cocidas",
+            "ingredientes": [
+              {
+                "alimento": "Calabacita italiana",
+                "cantidad": "½ pieza (55 g)"
+              },
+              {
+                "alimento": "Chayote",
+                "cantidad": "½ taza (60 g)"
+              },
+              {
+                "alimento": "Papa amarilla",
+                "cantidad": "50 g"
+              }
+            ]
+          },
+          {
+            "tiempo": "Cena",
+            "platillo": "Atún con ensalada de verduras",
+            "ingredientes": [
+              {
+                "alimento": "Atún",
+                "cantidad": "2 latas (180 g)"
+              },
+              {
+                "alimento": "Chícharo",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Elote",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Papa",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Zanahoria",
+                "cantidad": "10 g"
+              },
+              {
+                "alimento": "Sanissimo",
+                "cantidad": "3 piezas"
+              }
+            ]
+          }
+        ]
       }
     ]
   },

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const { pluginCifrado } = require('../Services/seguridad/cifrado');
-const { TIPOS_ALIMENTACION, RESTRICCIONES } = require('../Services/nutricion/generadorDietas');
+const { TIPOS_ALIMENTACION, RESTRICCIONES, DIAS: DIAS_SEMANA } = require('../Services/nutricion/generadorDietas');
 
 /**
  * Preferencias alimentarias del paciente (colección `preferencias_alimentarias`, una por paciente).
@@ -19,6 +19,12 @@ const preferenciasSchema = new mongoose.Schema(
     pacienteId: { type: mongoose.Schema.Types.ObjectId, ref: 'Paciente', required: true, unique: true },
     tipoAlimentacion: { type: String, enum: { values: Object.keys(TIPOS_ALIMENTACION), message: 'Tipo de alimentación no válido' } },
     numeroComidas: { type: Number, enum: { values: [3, 4, 5], message: 'El número de comidas debe ser 3, 4 o 5' } },
+    // Días de la semana en que quiere llevar su dieta (sin definir = toda la semana)
+    diasDieta: {
+      type: [{ type: String, enum: { values: DIAS_SEMANA, message: 'Día no válido' } }],
+      validate: { validator: (l) => !l || (l.length >= 1 && new Set(l).size === l.length), message: 'Elige al menos un día (sin repetir)' },
+      default: undefined,
+    },
     restricciones: [{ type: String, enum: { values: Object.keys(RESTRICCIONES), message: 'Restricción no válida' } }],
     gustos: lista('alimentos que le gustan'),
     rechazos: lista('alimentos que no quiere'),

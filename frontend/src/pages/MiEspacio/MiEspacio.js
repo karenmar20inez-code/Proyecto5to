@@ -121,7 +121,11 @@ function MiDieta({ datos }) {
       </section>
     );
   }
-  const dia = dieta.dias.find((d) => d.fecha === diaActivo) || dieta.dias[0];
+  // Solo los días que el paciente eligió para llevar su dieta (sin elegir = toda la semana)
+  const elegidos = datos.diasDieta?.length ? datos.diasDieta : null;
+  const diasVisibles = elegidos ? dieta.dias.filter((d) => elegidos.includes(d.dia)) : dieta.dias;
+  const libres = elegidos ? dieta.dias.filter((d) => !elegidos.includes(d.dia)).map((d) => d.dia) : [];
+  const dia = diasVisibles.find((d) => d.fecha === diaActivo) || diasVisibles[0] || dieta.dias[0];
   const ETIQUETA = { cumplio: ['Cumplida', 'ok'], parcial: ['Parcial', 'medio'], no: ['No cumplida', 'no'] };
 
   return (
@@ -141,8 +145,13 @@ function MiDieta({ datos }) {
             {datos.dietaAsignacion.motivo} Es orientativa hasta tu consulta: tu nutriólogo puede ajustarla.
           </p>
         )}
+        {libres.length > 0 && (
+          <p className="campo__ayuda no-imprimir" style={{ margin: '0 0 var(--e2)' }}>
+            Llevas tu dieta {diasVisibles.length} día(s) a la semana. Días libres: {libres.join(', ')}. Puedes cambiarlo en <Link to="/mi-espacio/plan">«Mi plan alimentario»</Link>.
+          </p>
+        )}
         <div className="pestanas" role="tablist">
-          {dieta.dias.map((d) => (
+          {diasVisibles.map((d) => (
             <button key={d.fecha} role="tab" aria-selected={d.fecha === dia.fecha}
               className={`pestana${d.fecha === dia.fecha ? ' pestana--activa' : ''}`} onClick={() => setDiaActivo(d.fecha)}>
               {d.dia} <small>{formatoFecha(d.fecha, { day: 'numeric' })}</small>
@@ -150,7 +159,7 @@ function MiDieta({ datos }) {
           ))}
         </div>
         {comidasEvaluables(dia).length === 0 ? (
-          <div className="comida comida--pendiente vacio">{dia.pendiente || 'Sin alimentos registrados para este día.'}</div>
+          <div className="comida comida--pendiente vacio">{dia.pendiente || 'Este día aún no tiene comidas en tu dieta. Pídele a tu nutriólogo que lo complete.'}</div>
         ) : (
           <div className="comidas-grid">
             {comidasEvaluables(dia).map((c, n) => {

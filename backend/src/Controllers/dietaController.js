@@ -19,9 +19,38 @@ function sembrarBase() {
   if (!sembrado) {
     sembrado = Promise.all(DIETAS_BASE.map((d) => Dieta.updateOne(
       { clave: d.clave }, { $setOnInsert: { ...d, creadoPor: 'Catálogo inicial' } }, { upsert: true }
-    ))).catch((error) => { sembrado = null; throw error; });
+    ))).then(completarDiasVacios).catch((error) => { sembrado = null; throw error; });
   }
   return sembrado;
+}
+
+/* Las dietas del catálogo inicial cubren toda la semana. En la base solo se llenan los días (o comidas)
+   que siguen VACÍOS con el contenido del catálogo; nunca se sobrescribe lo que el personal editó. */
+async function completarDiasVacios() {
+  for (const base of DIETAS_BASE) {
+    // eslint-disable-next-line no-await-in-loop
+    const dieta = await Dieta.findOne({ clave: base.clave });
+    if (!dieta) continue; // eslint-disable-line no-continue
+    let cambios = false;
+    dieta.dias.forEach((dia) => {
+      const delCatalogo = base.dias.find((b) => b.dia === dia.dia);
+      if (!delCatalogo) return;
+      if (!dia.comidas.length && delCatalogo.comidas.length) {
+        dia.comidas = delCatalogo.comidas;
+        dia.pendiente = undefined;
+        cambios = true;
+        return;
+      }
+      dia.comidas.forEach((c) => {
+        const llena = !c.platillo && delCatalogo.comidas.find((b) => b.tiempo === c.tiempo && b.platillo);
+        if (llena) { c.platillo = llena.platillo; c.ingredientes = llena.ingredientes; c.pendiente = undefined; cambios = true; }
+      });
+    });
+    if (cambios) {
+      dieta.actualizadoPor = 'Catálogo inicial (semana completa)';
+      await dieta.save(); // eslint-disable-line no-await-in-loop
+    }
+  }
 }
 
 // GET /api/dietas?archivadas=1

@@ -144,7 +144,7 @@ async function revisarPlanAprobado(req, pacienteId, ctx) {
 
 /* ================= PREFERENCIAS (personal clínico) ================= */
 
-const CAMPOS_PREFERENCIAS = ['tipoAlimentacion', 'numeroComidas', 'restricciones', 'gustos', 'rechazos', 'preparacion', 'modalidadConsulta', 'alergiasReportadas', 'notas'];
+const CAMPOS_PREFERENCIAS = ['tipoAlimentacion', 'numeroComidas', 'diasDieta', 'restricciones', 'gustos', 'rechazos', 'preparacion', 'modalidadConsulta', 'alergiasReportadas', 'notas'];
 
 async function guardarPreferencias(req, pacienteId, origen, extra = {}) {
   const datos = tomarCampos(req.body, CAMPOS_PREFERENCIAS);

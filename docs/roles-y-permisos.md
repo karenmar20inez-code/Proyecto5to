@@ -146,6 +146,10 @@ lo que el rol no puede usar. La única fuente de verdad es
   vuelve no apta su dieta automática, se cambia por otra apta o se retira.
 - Si el personal edita un platillo de una dieta del catálogo, ese platillo pierde su vínculo y la dieta deja de
   asignarse sola («Asignación automática pausada»), porque ya no se puede verificar contra las alergias.
+- **Semana completa y días elegidos:** todas las dietas del catálogo cubren los 7 días («Dieta semana 2» se completó:
+  sábado = lunes, domingo = jueves, cena del viernes = miércoles; en la base solo se llenan días o comidas vacías, nunca
+  lo editado). En sus preferencias, el paciente elige **qué días quiere llevar su dieta** (`diasDieta`, por omisión toda
+  la semana) y «Mi dieta» muestra solo esos días e indica los días libres.
 - El plan personalizado del **generador** (abajo) sigue disponible: el nutriólogo lo genera con las calorías del
   paciente y lo aprueba; el paciente lo ve en «Mi plan alimentario».
 

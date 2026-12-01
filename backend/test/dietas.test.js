@@ -58,6 +58,8 @@ test('Catálogo inicial: la dieta "semana-2" migrada del frontend es válida y c
   assert.ok(base, 'se conserva semana-2');
   assert.equal(new Dieta(base).validateSync(), undefined);
   assert.equal(base.dias.length, 7);
-  assert.equal(base.dias.reduce((t, d) => t + d.comidas.length, 0), 27);
-  assert.equal(base.dias.reduce((t, d) => t + d.comidas.reduce((u, c) => u + c.ingredientes.length, 0), 0), 111);
+  // Semana completa: sábado (= lunes), domingo (= jueves) y la cena del viernes (= miércoles) se completaron
+  assert.equal(base.dias.reduce((t, d) => t + d.comidas.length, 0), 37);
+  assert.equal(base.dias.reduce((t, d) => t + d.comidas.reduce((u, c) => u + c.ingredientes.length, 0), 0), 165);
+  assert.ok(base.dias.every((d) => d.comidas.length > 0 && d.comidas.every((c) => c.platillo)), 'los 7 días tienen todas sus comidas');
 });

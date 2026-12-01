@@ -5,6 +5,7 @@ import './PlanAlimentario.css';
 const PREPARACION = { rapido: 'Platillos rápidos de preparar', 'sin-coccion': 'Platillos sin cocinar' };
 export const MODALIDADES = { presencial: 'Presencial (en el consultorio)', videollamada: 'En línea (videollamada)' };
 const aTexto = (lista) => (Array.isArray(lista) ? lista.join(', ') : lista || '');
+export const DIAS_SEMANA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
 /**
  * Preferencias alimentarias. Lo usan el nutriólogo (modo "profesional", con notas internas) y el paciente
@@ -14,6 +15,7 @@ function FormPreferencias({ valores, catalogos, modo = 'profesional', guardando 
   const [f, setF] = useState(() => ({
     tipoAlimentacion: valores?.tipoAlimentacion || '',
     numeroComidas: valores?.numeroComidas ? String(valores.numeroComidas) : '',
+    diasDieta: valores?.diasDieta?.length ? valores.diasDieta : DIAS_SEMANA, // por omisión, toda la semana
     restricciones: valores?.restricciones || [],
     preparacion: valores?.preparacion || [],
     modalidadConsulta: valores?.modalidadConsulta || '',
@@ -33,10 +35,12 @@ function FormPreferencias({ valores, catalogos, modo = 'profesional', guardando 
     const err = {};
     if (!f.tipoAlimentacion) err.tipoAlimentacion = 'Elige un tipo de alimentación';
     if (!f.numeroComidas) err.numeroComidas = 'Elige cuántas comidas haces al día';
+    if (!f.diasDieta.length) err.diasDieta = 'Elige al menos un día';
     setErrores(err);
     if (Object.keys(err).length) return;
     const datos = {
       tipoAlimentacion: f.tipoAlimentacion, numeroComidas: Number(f.numeroComidas),
+      diasDieta: DIAS_SEMANA.filter((d) => f.diasDieta.includes(d)), // en orden de la semana
       restricciones: f.restricciones, preparacion: f.preparacion,
       ...(f.modalidadConsulta ? { modalidadConsulta: f.modalidadConsulta } : {}),
       gustos: f.gustos.split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean),
@@ -73,6 +77,17 @@ function FormPreferencias({ valores, catalogos, modo = 'profesional', guardando 
             f.numeroComidas === n, () => cambiar('numeroComidas', n)))}
         </div>
         {errores.numeroComidas && <small className="campo__error" id="pref-comidas-error">{errores.numeroComidas}</small>}
+      </fieldset>
+
+      <fieldset className="campo campo--completo grupo-opciones" aria-describedby={errores.diasDieta ? 'pref-dias-error' : 'pref-dias-ayuda'}>
+        <legend>¿Qué días {paciente ? 'quieres' : 'quiere'} llevar {paciente ? 'tu' : 'su'} dieta? *</legend>
+        <div className="grupo-opciones__lista">
+          {DIAS_SEMANA.map((d) => opcion('checkbox', 'diasDieta', d, d, f.diasDieta.includes(d), () => alternar('diasDieta', d)))}
+        </div>
+        <small className="campo__ayuda" id="pref-dias-ayuda">
+          {f.diasDieta.length === 7 ? 'Toda la semana.' : `${f.diasDieta.length} día(s). Los demás días ${paciente ? 'no verás' : 'no verá'} menú en «Mi dieta».`}
+        </small>
+        {errores.diasDieta && <small className="campo__error" id="pref-dias-error">{errores.diasDieta}</small>}
       </fieldset>
 
       <fieldset className="campo campo--completo grupo-opciones">
