@@ -48,8 +48,11 @@ lo que el rol no puede usar. La única fuente de verdad es
 ## Registro autónomo de pacientes («Crear cuenta»)
 
 - En la pantalla de inicio de sesión, **«¿Eres paciente y no tienes cuenta? Crear cuenta»**. Es exclusivo para pacientes:
-  nombre completo, correo, teléfono, contraseña (y su confirmación), mensaje opcional para el consultorio y
-  aceptación del aviso de privacidad.
+  nombre completo, fecha de nacimiento, correo, teléfono, contraseña (y su confirmación), mensaje opcional para el
+  consultorio y aceptación del aviso de privacidad.
+- **Solo mayores de 18 años:** BIENOVA no es para menores de edad. El modelo `Paciente` rechaza una fecha de nacimiento o
+  una edad menor a 18 años en cualquier vía (registro en línea, «Registrar paciente» o edición), con el mensaje «BIENOVA es
+  solo para personas mayores de 18 años». El aviso de privacidad y el acuerdo de confidencialidad lo indican.
 - La cuenta se crea **activa de inmediato**, sin aprobación: el servidor crea el paciente, su expediente, su cuenta
   con rol **paciente** (cualquier rol enviado se ignora) y el registro del consentimiento (aviso de privacidad y datos
   sensibles). El mensaje queda en el motivo de consulta del expediente.

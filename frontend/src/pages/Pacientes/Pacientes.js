@@ -16,6 +16,13 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { usuariosApi } from '../../services/api';
 
+/* BIENOVA no es para menores de edad: fecha de nacimiento más reciente permitida (hoy hace 18 años) */
+const hace18Anios = () => {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - 18);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
 const VACIO = {
   nombreCompleto: '',
   fechaNacimiento: '',
@@ -403,8 +410,8 @@ function Pacientes() {
             <div className="campo">
               <label htmlFor="fechaNacimiento">Fecha de nacimiento *</label>
               <input id="fechaNacimiento" type="date" name="fechaNacimiento" value={form.fechaNacimiento} onChange={cambiar}
-                max={new Date().toISOString().slice(0, 10)} required={!editandoId || !!form.fechaNacimiento} />
-              <span className="campo__ayuda">La edad se calcula automáticamente.</span>
+                max={hace18Anios()} required={!editandoId || !!form.fechaNacimiento} />
+              <span className="campo__ayuda">La edad se calcula automáticamente. Solo pacientes mayores de 18 años.</span>
               {error('fechaNacimiento')}
             </div>
             {!editandoId && usuario?.rol !== 'nutriologo' && (

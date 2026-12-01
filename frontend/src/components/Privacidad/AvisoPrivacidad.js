@@ -133,8 +133,13 @@ export function TextoAvisoPrivacidad() {
         comprometidos, las medidas que tomamos y lo que puedes hacer para protegerte.
       </p>
 
-      <h3>11. Personas menores de edad</h3>
-      <p>Los datos de menores de edad o de personas en estado de interdicción solo se tratan con el consentimiento de quien ejerza la patria potestad o la tutela.</p>
+      <h3>11. Solo para mayores de edad</h3>
+      <p>
+        {MARCA.nombre} no está dirigido a menores de edad. Solo pueden registrarse y recibir atención en la plataforma personas de
+        18 años o más: al crear tu cuenta te pedimos tu fecha de nacimiento y no se permite el registro si eres menor. No recabamos de
+        forma intencional datos de menores de edad; si detectamos una cuenta de una persona menor, la desactivaremos y suprimiremos sus
+        datos, salvo los que la ley nos obligue a conservar.
+      </p>
 
       <h3>12. Cookies y almacenamiento en tu navegador</h3>
       <p>{MARCA.nombre} no usa cookies de rastreo ni de publicidad. Solo guarda en tu navegador lo indispensable para funcionar: tu sesión (se borra al cerrar la pestaña) y preferencias de la interfaz, como el modo claro u oscuro. La tipografía se descarga de Google Fonts.</p>

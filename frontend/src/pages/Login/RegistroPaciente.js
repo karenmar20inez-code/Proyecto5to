@@ -3,14 +3,24 @@ import { UserPlus, ArrowLeft, CheckCircle2, LogIn, Stethoscope } from 'lucide-re
 import { authApi } from '../../services/api';
 import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
 
-const VACIO = { nombre: '', correo: '', telefono: '', contrasena: '', confirmacion: '', mensaje: '', aceptaPrivacidad: false };
+const VACIO = { nombre: '', fechaNacimiento: '', correo: '', telefono: '', contrasena: '', confirmacion: '', mensaje: '', aceptaPrivacidad: false };
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TELEFONO = /^[0-9+()\-\s]{7,20}$/;
+const EDAD_MINIMA = 18; // BIENOVA no es para menores de edad
+
+/** Fecha (AAAA-MM-DD) en que hoy cumple 18 años alguien: la más reciente permitida */
+const fechaMaxima = () => {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - EDAD_MINIMA);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 /** Mismas reglas que el servidor (el servidor vuelve a validar todo) */
 function validar(f) {
   const e = {};
   if (f.nombre.trim().length < 3) e.nombre = 'Escribe tu nombre completo';
+  if (!f.fechaNacimiento) e.fechaNacimiento = 'Indica tu fecha de nacimiento';
+  else if (f.fechaNacimiento > fechaMaxima()) e.fechaNacimiento = 'BIENOVA es solo para personas mayores de 18 años';
   if (!CORREO.test(f.correo.trim())) e.correo = 'El correo electrónico no es válido';
   if (!TELEFONO.test(f.telefono.trim())) e.telefono = 'Teléfono no válido (7 a 20 caracteres: números, espacios, +, ( ) o -)';
   if (f.contrasena.length < 10 || !/[a-záéíóúñ]/i.test(f.contrasena) || !/\d/.test(f.contrasena)) e.contrasena = 'Mínimo 10 caracteres con letras y números';
@@ -46,7 +56,7 @@ function RegistroPaciente({ onVolver, onEntrar }) {
     setEnviando(true);
     try {
       const r = await authApi.registrarPaciente({
-        nombre: f.nombre.trim(), correo: f.correo.trim(), telefono: f.telefono.trim(),
+        nombre: f.nombre.trim(), fechaNacimiento: f.fechaNacimiento, correo: f.correo.trim(), telefono: f.telefono.trim(),
         contrasena: f.contrasena, confirmacion: f.confirmacion, mensaje: f.mensaje.trim(), aceptaPrivacidad: true,
       });
       setCreada(r);
@@ -96,12 +106,19 @@ function RegistroPaciente({ onVolver, onEntrar }) {
     <form className="login__formulario" onSubmit={enviar} noValidate>
       <h2 className="login__subtitulo">Crear cuenta</h2>
       <p className="campo__ayuda" style={{ marginTop: -8 }}>
-        Registro exclusivo para pacientes. Tu cuenta queda lista al instante y se te asigna un nutriólogo.
+        Registro exclusivo para pacientes <strong>mayores de 18 años</strong>. Tu cuenta queda lista al instante y se te asigna un nutriólogo.
       </p>
       <div className="campo">
         <label htmlFor="reg-nombre">Nombre completo *</label>
         <input id="reg-nombre" value={f.nombre} required minLength={3} maxLength={120} autoComplete="name" onChange={(e) => cambiar('nombre', e.target.value)} autoFocus />
         {errorDe('nombre')}
+      </div>
+      <div className="campo">
+        <label htmlFor="reg-nacimiento">Fecha de nacimiento *</label>
+        <input id="reg-nacimiento" type="date" value={f.fechaNacimiento} required min="1900-01-01" max={fechaMaxima()} autoComplete="bday"
+          aria-describedby="reg-nacimiento-ayuda" onChange={(e) => cambiar('fechaNacimiento', e.target.value)} />
+        <span className="campo__ayuda" id="reg-nacimiento-ayuda">BIENOVA no es para menores de edad.</span>
+        {errorDe('fechaNacimiento')}
       </div>
       <div className="campo">
         <label htmlFor="reg-correo">Correo electrónico *</label>

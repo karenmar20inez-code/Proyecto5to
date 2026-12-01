@@ -15,6 +15,10 @@ function edadEnFecha(fechaNacimiento, fecha = new Date()) {
   return edad;
 }
 
+/* BIENOVA no es para menores de edad: solo pacientes de 18 años o más */
+const EDAD_MINIMA = 18;
+const MENSAJE_MAYORIA = 'BIENOVA es solo para personas mayores de 18 años';
+
 /* Valida un formato solo si el valor no está cifrado (el cifrado ocurre al guardar) */
 const formato = (regex) => (v) => !v || estaCifrado(v) || regex.test(v);
 
@@ -34,15 +38,22 @@ const pacienteSchema = new mongoose.Schema(
     },
     fechaNacimiento: {
       type: Date,
-      validate: {
-        validator: (v) => !v || (v <= new Date() && v >= new Date('1900-01-01')),
-        message: 'Fecha de nacimiento no válida',
-      },
+      validate: [
+        {
+          validator: (v) => !v || (v <= new Date() && v >= new Date('1900-01-01')),
+          message: 'Fecha de nacimiento no válida',
+        },
+        {
+          // BIENOVA es solo para personas mayores de edad
+          validator: (v) => !v || edadEnFecha(v) >= EDAD_MINIMA,
+          message: MENSAJE_MAYORIA,
+        },
+      ],
     },
     // Edad declarada (registros anteriores). Si hay fecha de nacimiento se recalcula al guardar.
     edad: {
       type: Number,
-      min: [0, 'La edad no puede ser negativa'],
+      min: [EDAD_MINIMA, MENSAJE_MAYORIA],
       max: [120, 'La edad no puede ser mayor a 120 años'],
       validate: { validator: Number.isInteger, message: 'La edad debe ser un número entero' },
     },
@@ -130,3 +141,5 @@ module.exports = mongoose.model('Paciente', pacienteSchema);
 module.exports.ESTADOS = ESTADOS;
 module.exports.SEXOS = SEXOS;
 module.exports.edadEnFecha = edadEnFecha;
+module.exports.EDAD_MINIMA = EDAD_MINIMA;
+module.exports.MENSAJE_MAYORIA = MENSAJE_MAYORIA;

@@ -1,7 +1,8 @@
 /**
  * Registro autónomo de pacientes (público).
  *
- *  POST /api/auth/registro  { nombre, correo, telefono, contrasena, mensaje?, aceptaPrivacidad: true }
+ *  POST /api/auth/registro  { nombre, fechaNacimiento (AAAA-MM-DD, 18 años o más), correo, telefono, contrasena, mensaje?, aceptaPrivacidad: true }
+ *  BIENOVA no es para menores de edad: sin fecha de nacimiento o con menos de 18 años no se crea la cuenta.
  *
  * Crea en un solo paso, sin aprobación manual:
  *   1. el paciente (identificación) y su expediente clínico,
@@ -54,6 +55,15 @@ function validar(body = {}) {
   if (datos.nombre.length < 3 || datos.nombre.length > 120) errores.nombre = 'Escribe tu nombre completo (3 a 120 caracteres)';
   if (!CORREO.test(datos.correo) || datos.correo.length > 254) errores.correo = 'El correo electrónico no es válido';
   if (!TELEFONO.test(datos.telefono)) errores.telefono = 'Teléfono no válido (7 a 20 caracteres: números, espacios, +, ( ) o -)';
+  // Solo mayores de edad: la fecha de nacimiento es obligatoria y se verifica aquí (nunca se confía en el navegador)
+  const nacimiento = /^\d{4}-\d{2}-\d{2}$/.test(texto(body.fechaNacimiento)) ? new Date(`${texto(body.fechaNacimiento)}T00:00:00Z`) : null;
+  if (!nacimiento || Number.isNaN(nacimiento.getTime()) || nacimiento > new Date() || nacimiento < new Date('1900-01-01')) {
+    errores.fechaNacimiento = 'Indica tu fecha de nacimiento';
+  } else if (Paciente.edadEnFecha(nacimiento) < Paciente.EDAD_MINIMA) {
+    errores.fechaNacimiento = Paciente.MENSAJE_MAYORIA;
+  } else {
+    datos.fechaNacimiento = nacimiento;
+  }
   if (datos.mensaje.length > 500) errores.mensaje = 'El mensaje no puede exceder 500 caracteres';
   const politica = validarPolitica(body.contrasena);
   if (politica.length) errores.contrasena = politica.join(', ');
@@ -87,6 +97,7 @@ const registrarPaciente = controlador(async (req, res) => {
   try {
     paciente = await Paciente.create({
       nombreCompleto: datos.nombre,
+      fechaNacimiento: datos.fechaNacimiento,
       correo: datos.correo,
       telefono: datos.telefono,
       objetivo: OBJETIVO_INICIAL,
