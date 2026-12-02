@@ -16,7 +16,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { usuariosApi } from '../../services/api';
 
-/* BIENOVA no es para menores de edad: fecha de nacimiento más reciente permitida (hoy hace 18 años) */
+/* NUTRIONIX no es para menores de edad: fecha de nacimiento más reciente permitida (hoy hace 18 años) */
 const hace18Anios = () => {
   const d = new Date();
   d.setFullYear(d.getFullYear() - 18);

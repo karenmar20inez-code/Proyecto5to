@@ -15,9 +15,9 @@ function edadEnFecha(fechaNacimiento, fecha = new Date()) {
   return edad;
 }
 
-/* BIENOVA no es para menores de edad: solo pacientes de 18 años o más */
+/* NUTRIONIX no es para menores de edad: solo pacientes de 18 años o más */
 const EDAD_MINIMA = 18;
-const MENSAJE_MAYORIA = 'BIENOVA es solo para personas mayores de 18 años';
+const MENSAJE_MAYORIA = 'NUTRIONIX es solo para personas mayores de 18 años';
 
 /* Valida un formato solo si el valor no está cifrado (el cifrado ocurre al guardar) */
 const formato = (regex) => (v) => !v || estaCifrado(v) || regex.test(v);
@@ -44,7 +44,7 @@ const pacienteSchema = new mongoose.Schema(
           message: 'Fecha de nacimiento no válida',
         },
         {
-          // BIENOVA es solo para personas mayores de edad
+          // NUTRIONIX es solo para personas mayores de edad
           validator: (v) => !v || edadEnFecha(v) >= EDAD_MINIMA,
           message: MENSAJE_MAYORIA,
         },

@@ -1,5 +1,5 @@
 /* ==========================================
-   IDENTIDAD DE BIENOVA (única fuente)
+   IDENTIDAD DE NUTRIONIX (única fuente)
    Nombre, eslogan, descriptor y recursos gráficos de la marca. Cualquier pantalla que muestre la
    marca los toma de aquí: cambiar un texto o el logotipo se hace en este archivo.
    Jerarquía de presentación: nombre (protagonista) → eslogan → descriptor.
@@ -16,10 +16,12 @@ import logo from '../Assets/Picture/LaNutria.webp';
 import ilustracion from '../Assets/Picture/Nutria_Mejorada.png';
 
 export const MARCA = {
-  nombre: 'BIENOVA',
+  nombre: 'NUTRIONIX',
   eslogan: 'El futuro del bienestar comienza aquí.',
   descriptor: 'SISTEMA INTEGRAL DE GESTIÓN NUTRICIONAL',
-  nombreCompleto: 'BIENOVA — Sistema Integral de Gestión Nutricional',
+  nombreCompleto: 'NUTRIONIX — Sistema Integral de Gestión Nutricional',
+  // Empresa que opera la plataforma (razón social): aparece como responsable en los textos legales
+  empresa: 'Bienova, S.A. de C.V.',
   // WhatsApp predeterminado para que los pacientes agenden cita (formato internacional: 52 + 10 dígitos)
   whatsapp: '525538973066',
   whatsappVisible: '55 3897 3066',
@@ -28,7 +30,7 @@ export const MARCA = {
   instagramUsuario: '@nutrionix2026',
   // Aviso de privacidad: completa domicilio y correo del responsable (la ley los pide); si quedan vacíos no se muestran
   privacidad: {
-    responsable: 'BIENOVA — Sistema Integral de Gestión Nutricional',
+    responsable: 'Bienova, S.A. de C.V.', // la empresa; NUTRIONIX es el nombre de la plataforma
     domicilio: '',
     correo: '',
     actualizado: '1 de diciembre de 2026',

@@ -2,7 +2,7 @@
  * Registro autónomo de pacientes (público).
  *
  *  POST /api/auth/registro  { nombre, fechaNacimiento (AAAA-MM-DD, 18 años o más), correo, telefono, contrasena, mensaje?, aceptaPrivacidad: true }
- *  BIENOVA no es para menores de edad: sin fecha de nacimiento o con menos de 18 años no se crea la cuenta.
+ *  NUTRIONIX no es para menores de edad: sin fecha de nacimiento o con menos de 18 años no se crea la cuenta.
  *
  * Crea en un solo paso, sin aprobación manual:
  *   1. el paciente (identificación) y su expediente clínico,
@@ -25,7 +25,7 @@ const { sortearNutriologo, cuentaDe } = require('../Services/pacientes/asignacio
 
 const VERSION_AVISO = 'Aviso web (registro en línea)'; // máx. 40 caracteres (Consentimiento.versionDocumento)
 const OBJETIVO_INICIAL = 'Por definir en la primera consulta';
-const BIENVENIDA = '¡Tu cuenta BIENOVA ha sido creada exitosamente! Ya puedes comenzar a utilizar tu espacio de bienestar nutricional.';
+const BIENVENIDA = '¡Tu cuenta NUTRIONIX ha sido creada exitosamente! Ya puedes comenzar a utilizar tu espacio de bienestar nutricional.';
 
 /* Límite por IP (memoria del proceso): REGISTROS_MAX_POR_IP por hora (5 por omisión) */
 const MAX_POR_IP = Number(process.env.REGISTROS_MAX_POR_IP) || 5;

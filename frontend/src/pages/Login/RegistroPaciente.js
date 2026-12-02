@@ -6,7 +6,7 @@ import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
 const VACIO = { nombre: '', fechaNacimiento: '', correo: '', telefono: '', contrasena: '', confirmacion: '', mensaje: '', aceptaPrivacidad: false };
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TELEFONO = /^[0-9+()\-\s]{7,20}$/;
-const EDAD_MINIMA = 18; // BIENOVA no es para menores de edad
+const EDAD_MINIMA = 18; // NUTRIONIX no es para menores de edad
 
 /** Fecha (AAAA-MM-DD) en que hoy cumple 18 años alguien: la más reciente permitida */
 const fechaMaxima = () => {
@@ -20,7 +20,7 @@ function validar(f) {
   const e = {};
   if (f.nombre.trim().length < 3) e.nombre = 'Escribe tu nombre completo';
   if (!f.fechaNacimiento) e.fechaNacimiento = 'Indica tu fecha de nacimiento';
-  else if (f.fechaNacimiento > fechaMaxima()) e.fechaNacimiento = 'BIENOVA es solo para personas mayores de 18 años';
+  else if (f.fechaNacimiento > fechaMaxima()) e.fechaNacimiento = 'NUTRIONIX es solo para personas mayores de 18 años';
   if (!CORREO.test(f.correo.trim())) e.correo = 'El correo electrónico no es válido';
   if (!TELEFONO.test(f.telefono.trim())) e.telefono = 'Teléfono no válido (7 a 20 caracteres: números, espacios, +, ( ) o -)';
   if (f.contrasena.length < 10 || !/[a-záéíóúñ]/i.test(f.contrasena) || !/\d/.test(f.contrasena)) e.contrasena = 'Mínimo 10 caracteres con letras y números';
@@ -84,7 +84,7 @@ function RegistroPaciente({ onVolver, onEntrar }) {
     return (
       <div className="login__enviada" role="status">
         <CheckCircle2 aria-hidden="true" />
-        <h2>¡Bienvenido(a) a BIENOVA!</h2>
+        <h2>¡Bienvenido(a) a NUTRIONIX!</h2>
         <p>{creada.mensaje}</p>
         {creada.nutriologo?.nombre && (
           <p className="login__nutriologo">
@@ -117,7 +117,7 @@ function RegistroPaciente({ onVolver, onEntrar }) {
         <label htmlFor="reg-nacimiento">Fecha de nacimiento *</label>
         <input id="reg-nacimiento" type="date" value={f.fechaNacimiento} required min="1900-01-01" max={fechaMaxima()} autoComplete="bday"
           aria-describedby="reg-nacimiento-ayuda" onChange={(e) => cambiar('fechaNacimiento', e.target.value)} />
-        <span className="campo__ayuda" id="reg-nacimiento-ayuda">BIENOVA no es para menores de edad.</span>
+        <span className="campo__ayuda" id="reg-nacimiento-ayuda">NUTRIONIX no es para menores de edad.</span>
         {errorDe('fechaNacimiento')}
       </div>
       <div className="campo">

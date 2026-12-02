@@ -26,7 +26,7 @@ export function SolicitudesPendientes({ solicitudes = [] }) {
 }
 
 /**
- * Portal del paciente: solicitar una cita dentro de BIENOVA.
+ * Portal del paciente: solicitar una cita dentro de NUTRIONIX.
  * La cita queda «solicitada» hasta que el consultorio la confirma o la rechaza en la Agenda.
  */
 function SolicitarCitaApp({ motivoInicial = 'seguimiento', solicitudes = [], onEnviada, enPanel = true }) {

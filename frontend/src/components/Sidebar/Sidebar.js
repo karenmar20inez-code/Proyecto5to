@@ -62,7 +62,7 @@ const esActiva = (pathname, { to, end }) => (end ? pathname === to : pathname ==
 
 /**
  * Menú lateral único.
- *  - Encabezado: logotipo de BIENOVA + nombre + descriptor + botón de hamburguesa.
+ *  - Encabezado: logotipo de NUTRIONIX + nombre + descriptor + botón de hamburguesa.
  *  - colapsado: barra estrecha; el encabezado muestra solo la imagen y el botón queda
  *    en el borde del menú para volver a expandirlo. Iconos con tooltip.
  *  - expandido: imagen, nombre, subtítulo y nombre de cada sección.
