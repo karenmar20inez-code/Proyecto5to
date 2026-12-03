@@ -72,6 +72,24 @@ const REGLAS = {
     }];
   },
 
+  /* Pérdida respecto al peso habitual del paciente (Blackburn 1977) con la última medición.
+     El peso habitual no tiene fecha: un solo umbral configurable, sin clasificar por tiempo. */
+  perdida_peso_habitual(regla, { paciente, mediciones }) {
+    const { porcentaje = 10 } = regla.parametros || {};
+    const habitual = Number(paciente?.pesoHabitualKg);
+    if (!(habitual > 0)) return [];
+    const pesos = (mediciones || []).filter((m) => m.pesoKg != null).sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+    if (!pesos.length) return [];
+    const ultima = pesos[pesos.length - 1];
+    const perdida = ((habitual - ultima.pesoKg) / habitual) * 100;
+    if (perdida < porcentaje) return [];
+    return [{
+      llave: `${regla.codigo}|${ultima._id}`,
+      motivo: `Pérdida de ${perdida.toFixed(1)} % respecto al peso habitual (${habitual} → ${ultima.pesoKg} kg al ${iso(ultima.fecha)}); umbral configurado ${porcentaje} %. Valore en cuánto tiempo ocurrió.`,
+      origen: { coleccion: 'mediciones', id: ultima._id, pestana: 'antropometria' },
+    }];
+  },
+
   seguimiento_pendiente(regla, { paciente, expediente, consultas, mediciones, citas, ahora }) {
     const { dias = 30 } = regla.parametros || {};
     if (paciente.estado !== 'activo' || ['alta', 'archivado'].includes(expediente?.estado)) return [];
@@ -152,6 +170,7 @@ const REGLAS = {
 const REGLAS_POR_OMISION = [
   { codigo: 'LAB-RANGO-LAB', tipo: 'laboratorio_fuera_rango_lab', nombre: 'Laboratorio fuera de rango del laboratorio', prioridad: 'media', parametros: {}, nota: 'Usa el rango de referencia capturado del propio reporte de laboratorio.' },
   { codigo: 'PESO-CAMBIO', tipo: 'cambio_peso', nombre: 'Cambio de peso relevante', prioridad: 'media', parametros: { porcentaje: 5, dias: 180 }, nota: 'Valor por omisión inspirado en criterios GLIM (pérdida > 5 % en 6 meses). Ajústelo a su criterio clínico.' },
+  { codigo: 'PESO-HABITUAL', tipo: 'perdida_peso_habitual', nombre: 'Pérdida respecto al peso habitual', prioridad: 'media', parametros: { porcentaje: 10 }, activa: false, nota: 'Desactivada por omisión. Blackburn (JPEN 1977) interpreta la pérdida según el tiempo (p. ej. > 10 % en 6 meses); el peso habitual no tiene fecha, así que el umbral es único. Ajústelo a su criterio clínico.' },
   { codigo: 'SEGUIMIENTO', tipo: 'seguimiento_pendiente', nombre: 'Seguimiento pendiente', prioridad: 'baja', parametros: { dias: 30 }, nota: 'Umbral operativo de agenda, no clínico.' },
   { codigo: 'OBJ-REVISION', tipo: 'objetivo_sin_revision', nombre: 'Objetivo sin revisión', prioridad: 'baja', parametros: {}, nota: 'Usa la frecuencia de revisión de cada objetivo.' },
   { codigo: 'DATOS-INCOMPLETOS', tipo: 'datos_incompletos', nombre: 'Datos clínicos incompletos', prioridad: 'baja', parametros: {} },

@@ -1,5 +1,5 @@
 const Evaluacion = require('../Models/Evaluacion');
-const { resultadosConAjustes } = require('../Services/nutricion/evaluacion');
+const { resultadosConAjustes, esAjustable } = require('../Services/nutricion/evaluacion');
 const { registrarAuditoria } = require('../Services/auditoria');
 const { exigirAccesoClinico } = require('../Services/seguridad/middleware');
 const { tienePermiso } = require('../Services/seguridad/permisos');
@@ -17,8 +17,12 @@ const ajustar = controlador(async (req, res) => {
   if (!evaluacion) throw new ErrorHttp(404, 'Evaluación no encontrada');
   await exigirAccesoClinico(req, evaluacion.pacienteId);
   if (!evaluacion.vigente) throw new ErrorHttp(409, 'Solo se ajustan evaluaciones vigentes');
-  if (!indicador || !(indicador in (evaluacion.resultados || {}))) {
+  // Solo claves propias de los resultados (no nombres heredados como «constructor» o «__proto__»)
+  if (typeof indicador !== 'string' || !Object.prototype.hasOwnProperty.call(evaluacion.resultados || {}, indicador)) {
     throw new ErrorHttp(400, 'Indicador no válido', { indicador: 'No existe en la evaluación' });
+  }
+  if (!esAjustable(indicador)) {
+    throw new ErrorHttp(400, 'Este indicador no se ajusta a mano (es un valor medido o depende de otros). Corrige la medición para recalcularlo.', { indicador: 'No ajustable' });
   }
   if (valor === undefined || valor === null || valor === '') {
     throw new ErrorHttp(400, 'Indica el valor ajustado', { valor: 'Obligatorio' });

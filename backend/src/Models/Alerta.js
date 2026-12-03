@@ -4,6 +4,7 @@ const TIPOS_REGLA = {
   laboratorio_fuera_rango_lab: 'Resultado fuera del rango de referencia del laboratorio',
   laboratorio_umbral: 'Resultado de laboratorio fuera de un umbral configurado',
   cambio_peso: 'Cambio de peso relevante en un periodo',
+  perdida_peso_habitual: 'Pérdida de peso respecto al peso habitual',
   seguimiento_pendiente: 'Seguimiento pendiente',
   objetivo_sin_revision: 'Objetivo sin revisión',
   datos_incompletos: 'Datos clínicos incompletos',

@@ -80,6 +80,30 @@ async function evaluarDietas(perfil) {
   return { aptas, descartadas };
 }
 
+const KCAL_RESPALDO = 2000;
+
+/**
+ * kcal usadas al asignar y su origen. Se guardan aparte del motivo (`dietaAsignacion.kcalReferencia` y
+ * `origenKcal`), solo para el personal: el motivo lo ve el paciente y las kcal de la prescripción no se le
+ * muestran si el nutriólogo no las comparte. Las dietas del catálogo no guardan kcal y la selección no
+ * depende de ellas.
+ */
+function kcalAsignacion(kcal, origen) {
+  if (Number(kcal) > 0) return { kcalReferencia: Math.round(Number(kcal)), origenKcal: origen || 'prescripción vigente' };
+  return { kcalReferencia: KCAL_RESPALDO, origenKcal: 'respaldo' };
+}
+
+const MAX_MOTIVO = 300; // Paciente.dietaAsignacion.motivo
+
+/** Motivo de la asignación (≤ 300 caracteres): si no cabe, se acorta la lista de razones, nunca el aviso final */
+function componerMotivo(razones = [], frase = '') {
+  const fin = `Se excluyen tus alergias e intolerancias registradas. ${frase}`.trim();
+  let inicio = `Asignada según tus preferencias${razones.length ? `: ${razones.join(', ')}` : ''}.`;
+  const disponible = MAX_MOTIVO - fin.length - 1;
+  if (inicio.length > disponible) inicio = `${inicio.slice(0, Math.max(0, disponible - 2)).trimEnd()}….`;
+  return `${inicio} ${fin}`;
+}
+
 /**
  * Asigna (o reevalúa) la dieta automática del paciente.
  * @param {object} ctx  Contexto de generadorController.contextoPaciente (preferencias, alergias, diagnósticos)
@@ -97,7 +121,9 @@ async function asignarDietaAutomatica(pacienteId, ctx) {
 
   const { sembrarBase } = require('../../Controllers/dietaController'); // eslint-disable-line global-require
   await sembrarBase(); // el catálogo variado existe aunque nadie haya abierto Dietas
-  const perfil = g.construirPerfil({ kcal: 2000, preferencias: ctx.preferencias, alergias: ctx.alergias, diagnosticos: ctx.diagnosticos });
+  // kcal de la prescripción o del plan vigente; 2000 solo como respaldo (no influye en la selección)
+  const usadas = kcalAsignacion(ctx.kcal, ctx.origenKcal);
+  const perfil = g.construirPerfil({ kcal: usadas.kcalReferencia, preferencias: ctx.preferencias, alergias: ctx.alergias, diagnosticos: ctx.diagnosticos });
   const { aptas } = await evaluarDietas(perfil);
   const actual = aptas.find((a) => a.dieta.clave === paciente.dietaId);
   const mejor = aptas[0];
@@ -110,11 +136,11 @@ async function asignarDietaAutomatica(pacienteId, ctx) {
   // Si la dieta automática actual sigue siendo apta y es tan buena como la mejor, no se cambia
   if (actual && actual.puntaje >= mejor.puntaje) return { estado: 'sin-cambio', dieta: { clave: actual.dieta.clave, nombre: actual.dieta.nombre } };
 
-  const motivo = `Asignada según tus preferencias${mejor.razones.length ? `: ${mejor.razones.join(', ')}` : ''}. Se excluyen tus alergias e intolerancias registradas.`;
+  const motivo = componerMotivo(mejor.razones);
   await Paciente.updateOne({ _id: pacienteId }, {
-    $set: { dietaId: mejor.dieta.clave, dietaAsignacion: { origen: 'automatica', fecha: new Date(), motivo: motivo.slice(0, 300) } },
+    $set: { dietaId: mejor.dieta.clave, dietaAsignacion: { origen: 'automatica', fecha: new Date(), motivo: motivo.slice(0, 300), ...usadas } },
   });
   return { estado: 'asignada', dieta: { clave: mejor.dieta.clave, nombre: mejor.dieta.nombre }, motivo };
 }
 
-module.exports = { evaluarDietas, asignarDietaAutomatica, enfoquesNecesarios };
+module.exports = { evaluarDietas, asignarDietaAutomatica, enfoquesNecesarios, kcalAsignacion, componerMotivo, KCAL_RESPALDO };

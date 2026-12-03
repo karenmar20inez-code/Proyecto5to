@@ -14,7 +14,8 @@
     "restaurar": "node scripts/respaldo.js",
     "importar-catalogo": "node scripts/importar-catalogo.js",
     "migrar-roles": "node scripts/migrar-roles.js",
-    "renombrar-superusuario": "node scripts/renombrar-superusuario.js"
+    "renombrar-superusuario": "node scripts/renombrar-superusuario.js",
+    "agregar-regla-peso-habitual": "node scripts/agregar-regla-peso-habitual.js"
   },
   "keywords": [],
   "author": "",

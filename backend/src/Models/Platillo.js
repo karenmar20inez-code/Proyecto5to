@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
-const { TIEMPOS, ALERGENOS, KCAL_EQUIVALENTE } = require('../Services/nutricion/generadorDietas');
+const {
+  TIEMPOS, ALERGENOS, KCAL_EQUIVALENTE, SUBGRUPOS_NUEVOS, CLAVES_EQUIVALENTE, equivalentesDuplicados,
+} = require('../Services/nutricion/generadorDietas');
 
 /**
  * Catálogo de platillos que usa el generador de planes (colección `platillos`).
@@ -17,8 +19,14 @@ const ingredienteSchema = new mongoose.Schema({
   cantidad: { type: String, trim: true, maxlength: 80, default: '' },
 }, { _id: false });
 
+const campoEquivalente = { type: Number, min: [0, 'Equivalentes no válidos'], max: [10, 'Equivalentes no válidos'] };
 const equivalentesSchema = new mongoose.Schema(
-  Object.fromEntries(Object.keys(KCAL_EQUIVALENTE).map((g) => [g, { type: Number, min: [0, 'Equivalentes no válidos'], max: [10, 'Equivalentes no válidos'], default: 0 }])),
+  {
+    // Grupos anteriores (sin cambios)
+    ...Object.fromEntries(Object.keys(KCAL_EQUIVALENTE).map((g) => [g, { ...campoEquivalente, default: 0 }])),
+    // Subgrupos del SMAE: opcionales y sin valor por omisión, para no alterar los platillos guardados
+    ...Object.fromEntries(SUBGRUPOS_NUEVOS.map((s) => [s, campoEquivalente])),
+  },
   { _id: false }
 );
 
@@ -52,8 +60,13 @@ const platilloSchema = new mongoose.Schema(
 );
 
 platilloSchema.path('equivalentes').validate(function alMenosUnEquivalente(eq) {
-  return Object.keys(KCAL_EQUIVALENTE).some((g) => Number(eq?.[g]) > 0);
+  return CLAVES_EQUIVALENTE.some((g) => Number(eq?.[g]) > 0);
 }, 'Indica los equivalentes del platillo');
+
+// Un grupo anterior y su subgrupo a la vez (p. ej. «aoa» y «aoaBajo») contarían dos veces el mismo alimento
+platilloSchema.path('equivalentes').validate(function sinDuplicados(eq) {
+  return equivalentesDuplicados(eq).length === 0;
+}, 'No captures un grupo y su subgrupo equivalente a la vez (p. ej. «aoa» y «aoaBajo»)');
 
 module.exports = mongoose.model('Platillo', platilloSchema, 'platillos');
 module.exports.PROTEINAS = PROTEINAS;

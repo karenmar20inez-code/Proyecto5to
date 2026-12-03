@@ -20,6 +20,7 @@ const PreferenciasAlimentarias = require('../Models/PreferenciasAlimentarias');
 const { sembrarBase } = require('./dietaController');
 const { registrarAuditoria } = require('../Services/auditoria');
 const { ErrorHttp, controlador } = require('../Services/http');
+const F = require('../Services/nutricion/formulas');
 
 const ANTROPOMETRIA = ['pesoKg', 'estaturaCm', 'cinturaCm', 'caderaCm', 'grasaPorcentaje', 'masaMuscularKg'];
 const CLINICOS = ['presionSistolica', 'presionDiastolica', 'glucosaMgDl', 'colesterolTotalMgDl', 'hdlMgDl', 'ldlMgDl', 'trigliceridosMgDl', 'hba1cPct'];
@@ -30,7 +31,12 @@ const nombreNutriologo = (paciente, responsable) => responsable?.nombre || pacie
 /** Tiempos de comida con platillo de una dieta, sin repetir y en orden de aparición */
 const tiemposDe = (dieta) => [...new Set((dieta.dias || []).flatMap((d) => (d.comidas || []).filter((c) => c.platillo).map((c) => c.tiempo)))];
 
-const imcDe = (peso, estatura) => (peso && estatura ? Math.round((peso / ((estatura / 100) ** 2)) * 10) / 10 : null);
+/* IMC del portal con el motor de fórmulas (mismo redondeo a 1 decimal que antes).
+   Un dato faltante o fuera de rango da null: el portal nunca falla por un valor capturado. */
+const imcPortal = (peso, estatura) => {
+  if (!peso || !estatura) return null;
+  try { return F.imc({ pesoKg: peso, estaturaCm: estatura }).valor; } catch (e) { return null; }
+};
 
 // GET /api/portal  → toda la información visible para el paciente que inició sesión
 const miEspacio = controlador(async (req, res) => {
@@ -78,7 +84,7 @@ const miEspacio = controlador(async (req, res) => {
     if (m.estaturaCm) estatura = m.estaturaCm;
     const fila = { fecha: m.fecha };
     campos.forEach((c) => { if (m[c] != null) fila[c] = m[c]; });
-    if (portal.progreso && m.pesoKg) fila.imc = imcDe(m.pesoKg, estatura);
+    if (portal.progreso && m.pesoKg) fila.imc = imcPortal(m.pesoKg, estatura);
     return fila;
   }).filter((f) => Object.keys(f).length > 1);
 
@@ -171,4 +177,4 @@ const solicitarCita = controlador(async (req, res) => {
   res.status(201).json({ _id: String(cita._id), fechaHora: cita.fechaHora, motivo: cita.motivo, modalidad: cita.modalidad, estado: cita.estado });
 });
 
-module.exports = { miEspacio, solicitarCita, miNutriologo };
+module.exports = { miEspacio, solicitarCita, miNutriologo, imcPortal };

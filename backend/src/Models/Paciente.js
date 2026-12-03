@@ -94,6 +94,8 @@ const pacienteSchema = new mongoose.Schema(
     },
     peso: { type: Number, min: [1, 'El peso debe ser mayor a 0 kg'], max: [400, 'El peso no puede exceder 400 kg'] },
     estatura: { type: Number, min: [30, 'La estatura debe ser de al menos 30 cm'], max: [250, 'La estatura no puede exceder 250 cm'] },
+    // Peso habitual referido por el paciente (opcional, sin valor por omisión): para el % de pérdida de Blackburn
+    pesoHabitualKg: { type: Number, min: [1, 'El peso habitual debe ser mayor a 0 kg'], max: [400, 'El peso habitual no puede exceder 400 kg'] },
     fechaRegistro: { type: Date, default: Date.now },
     estado: {
       type: String,
@@ -110,6 +112,9 @@ const pacienteSchema = new mongoose.Schema(
       origen: { type: String, enum: ['automatica', 'profesional'] },
       fecha: Date,
       motivo: { type: String, trim: true, maxlength: 300 },
+      // Requerimiento de energía registrado al asignar (solo personal clínico; el portal no lo devuelve)
+      kcalReferencia: { type: Number, min: 0, max: 15000 },
+      origenKcal: { type: String, enum: ['prescripción vigente', 'plan nutricional vigente', 'respaldo'] },
     },
     /* Cómo se dio de alta: por el personal o por el propio paciente en «Crear cuenta» */
     origenRegistro: { type: String, enum: ['personal', 'portal'], default: 'personal' },

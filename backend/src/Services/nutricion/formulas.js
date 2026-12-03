@@ -26,7 +26,9 @@
  * ============================================================
  */
 
-const VERSION_FORMULAS = '1.0.0';
+/* 1.1.0: pesos de referencia (peso ideal por IMC, peso ajustado, % de adecuación).
+   Las evaluaciones guardadas conservan la versión con la que se calcularon. */
+const VERSION_FORMULAS = '1.1.0';
 
 class ErrorValidacion extends Error {
   constructor(campo, mensaje) {
@@ -62,6 +64,9 @@ function faltan(datos) {
   return Object.entries(datos).filter(([, v]) => v === null).map(([k]) => k);
 }
 
+/* Edad a partir de la cual se agrega la interpretación de IMC para adulto mayor */
+const EDAD_ADULTO_MAYOR = 65;
+
 /* Rangos fisiológicos aceptados (validación de captura, no de normalidad) */
 const RANGOS = {
   pesoKg: { min: 1, max: 400 },
@@ -87,9 +92,24 @@ function imc({ pesoKg, estaturaCm, edad } = {}) {
   if (años !== null && años < 18) {
     adv.push('En menores de 18 años el IMC debe interpretarse con percentiles por edad y sexo (OMS/CDC).');
   }
+  if (años !== null && años >= EDAD_ADULTO_MAYOR) {
+    adv.push('En adultos de 65 años o más los cortes de IMC del adulto pueden no aplicar; consulta la categoría de adulto mayor.');
+  }
   const f = faltan({ pesoKg: peso, estaturaCm: estatura });
   const valor = f.length ? null : redondear(peso / (estatura / 100) ** 2, 1);
   return resultado('IMC', 'kg/m²', 'calculado', valor, f, adv);
+}
+
+/**
+ * Categoría de referencia para adultos de 65 años o más (clasificación, no diagnóstico).
+ * < 22 bajo peso · 22–27 normal · > 27 sobrepeso.
+ * Ref.: Lipschitz DA. Screening for nutritional status in the elderly. Prim Care. 1994;21(1):55-67.
+ */
+function categoriaImcAdultoMayor(valorImc) {
+  if (esVacio(valorImc)) return null;
+  if (valorImc < 22) return 'Bajo peso';
+  if (valorImc <= 27) return 'Normal';
+  return 'Sobrepeso';
 }
 
 /** Categoría de referencia OMS para adultos (clasificación, no diagnóstico). */
@@ -137,6 +157,9 @@ function tmrMifflinStJeor({ pesoKg, estaturaCm, edad, sexo } = {}) {
  * GET = TMR × factor de actividad física
  * Ref.: FAO/OMS/UNU. Human energy requirements. 2004 (PAL 1.40 – 2.40).
  * El factor lo prescribe el nutriólogo.
+ * Si el factor es un PAL de FAO/OMS/UNU 2004, ya incluye el efecto térmico de los
+ * alimentos (ETA): no se suma un 10 % adicional de ETA sobre este resultado, sea cual
+ * sea la ecuación del gasto basal (Mifflin-St Jeor, Harris-Benedict, FAO/OMS/UNU…).
  * ============================================================ */
 function gastoEnergeticoTotal({ tmrKcal, factorActividad } = {}) {
   const tmr = numero('tmrKcal', tmrKcal, RANGOS.kcal);
@@ -185,6 +208,73 @@ function relacionCinturaCadera({ cinturaCm, caderaCm } = {}) {
   const f = faltan({ cinturaCm: cintura, caderaCm: cadera });
   return resultado('cintura / cadera', 'razón', 'calculado',
     f.length ? null : redondear(cintura / cadera, 2), f);
+}
+
+/* Sexo válido para clasificar por sexo (igual criterio que Mifflin-St Jeor) */
+const sexoBinario = (sexo) => (sexo === 'Masculino' || sexo === 'Femenino' ? sexo : null);
+const AVISO_SEXO = 'La clasificación usa cortes por sexo Femenino o Masculino; el profesional debe interpretarla.';
+
+/**
+ * Categoría de referencia del índice cintura-cadera (clasificación, no diagnóstico).
+ * Riesgo aumentado de complicaciones metabólicas: ≥ 0.90 hombres, ≥ 0.85 mujeres.
+ * Ref.: WHO. Waist circumference and waist–hip ratio: report of a WHO expert consultation, 2008.
+ * @returns {{ categoria: string|null, advertencias: string[] }}
+ */
+function categoriaIcc(valorIcc, sexo) {
+  if (esVacio(valorIcc)) return { categoria: null, advertencias: [] };
+  const s = sexoBinario(sexo);
+  if (!s) return { categoria: null, advertencias: [AVISO_SEXO] };
+  const corte = s === 'Masculino' ? 0.90 : 0.85;
+  return { categoria: valorIcc >= corte ? 'Riesgo aumentado' : 'Sin riesgo aumentado', advertencias: [] };
+}
+
+/* Criterios de circunferencia de cintura (cm) por sexo */
+const CRITERIOS_CINTURA = {
+  // Alberti KGMM, Zimmet P, Shaw J. Metabolic syndrome — a new world-wide definition. A consensus statement
+  // from the International Diabetes Federation. Diabet Med. 2006;23:469-480 (población de Centro y Sudamérica).
+  IDF2006: {
+    nombre: 'IDF 2006',
+    cortes: { Masculino: [[90, 'Obesidad abdominal']], Femenino: [[80, 'Obesidad abdominal']] },
+    sinRiesgo: 'Sin obesidad abdominal',
+  },
+  // WHO. Waist circumference and waist–hip ratio: report of a WHO expert consultation, 2008.
+  OMS2008: {
+    nombre: 'OMS 2008',
+    cortes: {
+      Masculino: [[102, 'Riesgo sustancialmente aumentado'], [94, 'Riesgo aumentado']],
+      Femenino: [[88, 'Riesgo sustancialmente aumentado'], [80, 'Riesgo aumentado']],
+    },
+    sinRiesgo: 'Sin riesgo aumentado',
+  },
+};
+/* Criterio por omisión definido por la coordinación */
+const CRITERIO_CINTURA = 'IDF2006';
+
+/**
+ * Categoría de referencia de la circunferencia de cintura (clasificación, no diagnóstico).
+ * @returns {{ categoria: string|null, criterio: string, advertencias: string[] }}
+ */
+function categoriaCintura(cinturaCm, sexo, criterio = CRITERIO_CINTURA) {
+  const c = CRITERIOS_CINTURA[criterio];
+  if (!c) throw new ErrorValidacion('criterio', `Criterio de cintura no válido (${Object.keys(CRITERIOS_CINTURA).join(', ')})`);
+  if (esVacio(cinturaCm)) return { categoria: null, criterio: c.nombre, advertencias: [] };
+  const s = sexoBinario(sexo);
+  if (!s) return { categoria: null, criterio: c.nombre, advertencias: [AVISO_SEXO] };
+  const corte = c.cortes[s].find(([minimo]) => cinturaCm >= minimo);
+  return { categoria: corte ? corte[1] : c.sinRiesgo, criterio: c.nombre, advertencias: [] };
+}
+
+/**
+ * Circunferencia de cintura medida, con su categoría de referencia (tipo 'medido': no hay cálculo).
+ * Valida el rango de captura y agrega `categoriaReferencia` y `criterio`.
+ */
+function circunferenciaCintura({ cinturaCm, sexo, criterio = CRITERIO_CINTURA } = {}) {
+  const cintura = numero('cinturaCm', cinturaCm, RANGOS.cinturaCm);
+  const f = faltan({ cinturaCm: cintura });
+  const cat = categoriaCintura(cintura, sexo, criterio);
+  const r = resultado('circunferencia medida', 'cm', 'medido', cintura, f, cat.advertencias);
+  if (r.valor !== null) { r.categoriaReferencia = cat.categoria; r.criterio = cat.criterio; }
+  return r;
 }
 
 /* ============================================================
@@ -273,16 +363,33 @@ function requerimientoProteico({ pesoKg, gramosPorKg } = {}) {
 /* ============================================================
  * 11. HIDRATACIÓN (estimación orientativa)
  * agua (ml/día) = peso (kg) × ml/kg (por omisión 35 ml/kg)
- * Ref.: Práctica clínica 30–35 ml/kg en adultos sanos (ESPEN 2019).
+ * 30–35 ml/kg es un criterio clínico orientativo de uso común; no se
+ * confirmó una fuente primaria para ese intervalo.
+ * Referencia de ingesta adecuada de agua total (bebidas + alimentos):
+ *   EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion
+ *   on Dietary Reference Values for water. EFSA Journal. 2010;8(3):1459
+ *   → 2.0 L/día mujeres, 2.5 L/día hombres (adultos).
+ * En adultos mayores, la guía ESPEN de geriatría (Volkert D, et al. Clin Nutr.
+ * 2019;38:10-47) recomienda volúmenes fijos (1.6 L mujeres, 2.0 L hombres), no ml/kg.
+ * `pesoReferenciaKg` (opcional) sustituye al peso actual, p. ej. el peso ajustado
+ * en obesidad; sin él, el cálculo es el de la versión 1.0.0.
  * No aplica en insuficiencia renal/cardiaca u otras restricciones.
  * ============================================================ */
-function hidratacionEstimada({ pesoKg, mlPorKg = 35 } = {}) {
-  const peso = numero('pesoKg', pesoKg, RANGOS.pesoKg);
+const AGUA_TOTAL_EFSA_L = { Femenino: 2.0, Masculino: 2.5 };
+
+function hidratacionEstimada({ pesoKg, mlPorKg = 35, pesoReferenciaKg, sexo } = {}) {
+  const pesoActual = numero('pesoKg', pesoKg, RANGOS.pesoKg);
+  const referencia = numero('pesoReferenciaKg', pesoReferenciaKg, RANGOS.pesoKg);
   const factor = numero('mlPorKg', mlPorKg, { min: 20, max: 50 });
+  const peso = referencia ?? pesoActual;
+  const adv = ['Estimación orientativa para adultos sanos; ajustar según clima, actividad y condición clínica.'];
+  if (referencia !== null) adv.push(`Calculada con un peso de referencia de ${referencia} kg en lugar del peso actual.`);
+  if (AGUA_TOTAL_EFSA_L[sexo]) {
+    adv.push(`Referencia EFSA 2010 de ingesta adecuada de agua total: ${AGUA_TOTAL_EFSA_L[sexo].toFixed(1)} L/día en ${sexo === 'Femenino' ? 'mujeres adultas' : 'hombres adultos'} (incluye el agua de los alimentos).`);
+  }
   const f = faltan({ pesoKg: peso, mlPorKg: factor });
   return resultado('peso × ml/kg', 'ml/día', 'estimado',
-    f.length ? null : redondear(peso * factor, 0), f,
-    ['Estimación orientativa para adultos sanos; ajustar según clima, actividad y condición clínica.']);
+    f.length ? null : redondear(peso * factor, 0), f, adv);
 }
 
 /* ============================================================
@@ -411,16 +518,227 @@ function variacionPeriodo(serie = [], dias = 7) {
   }, [], adv);
 }
 
+/* ============================================================
+ * 17. PESO IDEAL POR IMC (peso de referencia)
+ * peso ideal (kg) = IMC objetivo × estatura (m)²   (por omisión IMC 22)
+ * Ref.: Lemmens HJ, Brodsky JB, Bernstein DP. Estimating ideal body weight —
+ *       a new formula. Obes Surg. 2005;15(7):1082-1083.
+ * Es un valor de referencia para cálculos, no una meta clínica ni un diagnóstico.
+ * ============================================================ */
+function pesoIdealImc({ estaturaCm, imcObjetivo = 22, edad } = {}) {
+  const estatura = numero('estaturaCm', estaturaCm, RANGOS.estaturaCm);
+  const objetivo = numero('imcObjetivo', imcObjetivo, { min: 18.5, max: 30 });
+  const años = numero('edad', edad, RANGOS.edad);
+  const adv = [`Peso de referencia con IMC ${objetivo ?? '—'}; no es una meta clínica.`];
+  if (años !== null && años < 18) adv.push('En menores de 18 años el peso de referencia se interpreta con percentiles por edad y sexo.');
+  const f = faltan({ estaturaCm: estatura, imcObjetivo: objetivo });
+  return resultado('IMC objetivo × estatura²', 'kg', 'estimado',
+    f.length ? null : redondear(objetivo * (estatura / 100) ** 2, 1), f, adv);
+}
+
+/* ============================================================
+ * 18. PESO AJUSTADO (exceso de peso)
+ * peso ajustado (kg) = peso ideal + factor × (peso actual − peso ideal)
+ * Factor por omisión 0.25, configurable (otros autores usan 0.5).
+ * Ref.: Krenitsky J. Adjusted body weight, pro: evidence to support the use of
+ *       adjusted body weight in calculating calorie requirements.
+ *       Nutr Clin Pract. 2005;20(4):468-473.
+ * Solo aplica cuando el peso actual es mayor que el ideal: con peso igual o
+ * menor el resultado es null (no se "ajusta" hacia arriba un bajo peso).
+ * ============================================================ */
+function pesoAjustado({ pesoKg, pesoIdealKg, factor = 0.25 } = {}) {
+  const peso = numero('pesoKg', pesoKg, RANGOS.pesoKg);
+  const ideal = numero('pesoIdealKg', pesoIdealKg, RANGOS.pesoKg);
+  const fac = numero('factor', factor, { min: 0, max: 1 });
+  const f = faltan({ pesoKg: peso, pesoIdealKg: ideal, factor: fac });
+  const adv = [];
+  let valor = null;
+  if (!f.length) {
+    if (peso > ideal) valor = redondear(ideal + fac * (peso - ideal), 1);
+    else adv.push('El peso ajustado solo aplica cuando el peso actual es mayor que el peso ideal; con peso igual o menor se usa el peso actual.');
+  }
+  return resultado('ideal + factor × (actual − ideal)', 'kg', 'estimado', valor, f, adv);
+}
+
+/* ============================================================
+ * 19. PORCENTAJE DE ADECUACIÓN DEL PESO
+ * % adecuación = peso actual / peso ideal × 100
+ * Ref.: Blackburn GL, Bistrian BR, Maini BS, et al. Nutritional and metabolic
+ *       assessment of the hospitalized patient. JPEN. 1977;1(1):11-22.
+ * ============================================================ */
+function porcentajeAdecuacionPeso({ pesoKg, pesoIdealKg } = {}) {
+  const peso = numero('pesoKg', pesoKg, RANGOS.pesoKg);
+  const ideal = numero('pesoIdealKg', pesoIdealKg, RANGOS.pesoKg);
+  const f = faltan({ pesoKg: peso, pesoIdealKg: ideal });
+  return resultado('actual / ideal × 100', '%', 'calculado',
+    f.length ? null : redondear((peso / ideal) * 100, 1), f);
+}
+
+/* ============================================================
+ * 20. PÉRDIDA DE PESO RESPECTO AL PESO HABITUAL
+ * % pérdida = (peso habitual − peso actual) / peso habitual × 100
+ * (+) pérdida, (−) ganancia.
+ * Ref.: Blackburn GL, Bistrian BR, Maini BS, et al. Nutritional and metabolic
+ *       assessment of the hospitalized patient. JPEN. 1977;1(1):11-22.
+ * Blackburn interpreta la pérdida según el tiempo en que ocurrió; el peso
+ * habitual no tiene fecha, por lo que aquí no se clasifica la gravedad.
+ * ============================================================ */
+function perdidaPesoHabitual({ pesoHabitualKg, pesoActualKg } = {}) {
+  const habitual = numero('pesoHabitualKg', pesoHabitualKg, RANGOS.pesoKg);
+  const actual = numero('pesoActualKg', pesoActualKg, RANGOS.pesoKg);
+  const f = faltan({ pesoHabitualKg: habitual, pesoActualKg: actual });
+  return resultado('(habitual − actual) / habitual × 100', '%', 'calculado',
+    f.length ? null : redondear(((habitual - actual) / habitual) * 100, 1), f,
+    ['La gravedad depende del tiempo en que ocurrió la pérdida (Blackburn 1977); valórela con la historia clínica.']);
+}
+
+/* ============================================================
+ * 21. GASTO ENERGÉTICO BASAL · Harris-Benedict (ecuación original)
+ * Hombres: 66.473 + 13.7516·peso + 5.0033·estatura − 6.755·edad
+ * Mujeres: 655.0955 + 9.5634·peso + 1.8496·estatura − 4.6756·edad
+ * Ref.: Harris JA, Benedict FG. A biometric study of basal metabolism in man.
+ *       Washington DC: Carnegie Institution of Washington; 1919. Publ. No. 279.
+ * No integrada en evaluarMedicion (etapa 8, opcional).
+ * ============================================================ */
+function harrisBenedict({ pesoKg, estaturaCm, edad, sexo } = {}) {
+  const peso = numero('pesoKg', pesoKg, RANGOS.pesoKg);
+  const estatura = numero('estaturaCm', estaturaCm, RANGOS.estaturaCm);
+  const años = numero('edad', edad, RANGOS.edad);
+  const s = sexoBinario(sexo);
+  const adv = [];
+  if (!esVacio(sexo) && !s) adv.push('La ecuación requiere sexo biológico Femenino o Masculino; el profesional debe definir el valor.');
+  if (años !== null && años < 18) adv.push('Ecuación derivada en adultos; en menores de 18 años la estimación es menos precisa.');
+  const f = faltan({ pesoKg: peso, estaturaCm: estatura, edad: años, sexo: s });
+  let valor = null;
+  if (!f.length) {
+    valor = s === 'Masculino'
+      ? 66.473 + 13.7516 * peso + 5.0033 * estatura - 6.755 * años
+      : 655.0955 + 9.5634 * peso + 1.8496 * estatura - 4.6756 * años;
+    valor = redondear(valor, 0);
+    if (valor < 500) adv.push('Resultado menor a 500 kcal/día: verifique peso, estatura y edad.');
+  }
+  return resultado('Harris-Benedict (1919)', 'kcal/día', 'estimado', valor, f, adv);
+}
+
+/* ============================================================
+ * 22. GASTO ENERGÉTICO BASAL · FAO/OMS/UNU 1985 (por edad y sexo)
+ * GEB = a·peso + b, con los coeficientes de la tabla por grupo de edad.
+ * Ref.: FAO/WHO/UNU. Energy and protein requirements. Report of a joint
+ *       FAO/WHO/UNU expert consultation. WHO Technical Report Series 724; 1985.
+ * Mismas 12 ecuaciones que la hoja «necesidades y equivalentes» de Dieto calculo 2
+ * (filas 23–35). No son las ecuaciones de FAO/OMS/UNU 2004.
+ * ============================================================ */
+const FAO_OMS_UNU_1985 = {
+  Masculino: [[0, 3, 60.9, -54], [3, 10, 22.7, 495], [10, 18, 17.5, 651], [18, 30, 15.3, 679], [30, 60, 11.6, 879], [60, Infinity, 13.5, 487]],
+  Femenino: [[0, 3, 61.0, -51], [3, 10, 22.5, 499], [10, 18, 12.2, 746], [18, 30, 14.7, 496], [30, 60, 8.7, 829], [60, Infinity, 10.5, 596]],
+};
+
+function faoOmsUnu({ pesoKg, edad, sexo } = {}) {
+  const peso = numero('pesoKg', pesoKg, RANGOS.pesoKg);
+  const años = numero('edad', edad, RANGOS.edad);
+  const s = sexoBinario(sexo);
+  const adv = [];
+  if (!esVacio(sexo) && !s) adv.push('La ecuación requiere sexo biológico Femenino o Masculino; el profesional debe definir el valor.');
+  const f = faltan({ pesoKg: peso, edad: años, sexo: s });
+  let valor = null;
+  if (!f.length) {
+    const [desde, hasta, a, b] = FAO_OMS_UNU_1985[s].find(([d, h]) => años >= d && años < h);
+    valor = redondear(a * peso + b, 0);
+    adv.push(`Ecuación para ${s === 'Masculino' ? 'hombres' : 'mujeres'} de ${desde}${hasta === Infinity ? ' años o más' : ` a ${hasta} años`}: ${a}·peso ${b < 0 ? '−' : '+'} ${Math.abs(b)}.`);
+  }
+  return resultado('FAO/OMS/UNU 1985', 'kcal/día', 'estimado', valor, f, adv);
+}
+
+/* ============================================================
+ * 23. DENSIDAD CORPORAL · Durnin y Womersley (4 pliegues)
+ * D = c − m · log10(Σ bíceps + tríceps + subescapular + suprailiaco, en mm)
+ * Ref.: Durnin JVGA, Womersley J. Body fat assessed from total body density and its
+ *       estimation from skinfold thickness: measurements on 481 men and women aged
+ *       from 16 to 72 years. Br J Nutr. 1974;32(1):77-97.
+ * En hombres de 50 años o más la constante es 1.1715 (no 1.175 como en el libro de Excel).
+ * ============================================================ */
+const DURNIN_WOMERSLEY = {
+  Masculino: [[17, 20, 1.1620, 0.0630], [20, 30, 1.1631, 0.0632], [30, 40, 1.1422, 0.0544], [40, 50, 1.1620, 0.0700], [50, Infinity, 1.1715, 0.0779]],
+  Femenino: [[16, 20, 1.1549, 0.0678], [20, 30, 1.1599, 0.0717], [30, 40, 1.1423, 0.0632], [40, 50, 1.1333, 0.0612], [50, Infinity, 1.1339, 0.0645]],
+};
+
+function densidadDurninWomersley({ sumaPlieguesMm, edad, sexo } = {}) {
+  const suma = numero('sumaPlieguesMm', sumaPlieguesMm, { min: 4, max: 400 });
+  const años = numero('edad', edad, RANGOS.edad);
+  const s = sexoBinario(sexo);
+  const adv = [];
+  if (!esVacio(sexo) && !s) adv.push('La tabla requiere sexo biológico Femenino o Masculino; el profesional debe definir el valor.');
+  const f = faltan({ sumaPlieguesMm: suma, edad: años, sexo: s });
+  let valor = null;
+  if (!f.length) {
+    const fila = DURNIN_WOMERSLEY[s].find(([d, h]) => años >= d && años < h);
+    if (fila) valor = redondear(fila[2] - fila[3] * Math.log10(suma), 4);
+    else adv.push(`La tabla de Durnin y Womersley inicia a los ${DURNIN_WOMERSLEY[s][0][0]} años en ${s === 'Masculino' ? 'hombres' : 'mujeres'}.`);
+  }
+  return resultado('Durnin-Womersley (1974)', 'g/cm³', 'estimado', valor, f, adv);
+}
+
+/* Densidad corporal válida para convertir a % de grasa (rango fisiológico amplio) */
+const RANGO_DENSIDAD = { min: 0.9, max: 1.2 };
+
+/* ============================================================
+ * 24. % DE GRASA A PARTIR DE LA DENSIDAD · Siri
+ * % grasa = 495 / D − 450
+ * Ref.: Siri WE. Body composition from fluid spaces and density: analysis of methods.
+ *       En: Brozek J, Henschel A, eds. Techniques for measuring body composition.
+ *       Washington DC: National Academy of Sciences; 1961:223-244.
+ * ============================================================ */
+/* Aviso cuando el % de grasa derivado de la densidad no es fisiológico (no cambia el valor) */
+const avisoGrasa = (valor) => (valor !== null && (valor < 0 || valor > 100)
+  ? ['El % de grasa resultante está fuera de 0–100 %: verifique la densidad o los pliegues.'] : []);
+
+function grasaSiri(densidad) {
+  const d = numero('densidad', densidad, RANGO_DENSIDAD);
+  const f = faltan({ densidad: d });
+  const valor = f.length ? null : redondear(495 / d - 450, 1);
+  return resultado('495 / D − 450', '%', 'estimado', valor, f, avisoGrasa(valor));
+}
+
+/* ============================================================
+ * 25. % DE GRASA A PARTIR DE LA DENSIDAD · Brozek
+ * % grasa = 457 / D − 414.2   (el libro de Excel usa 414)
+ * Ref.: Brozek J, Grande F, Anderson JT, Keys A. Densitometric analysis of body
+ *       composition: revision of some quantitative assumptions.
+ *       Ann N Y Acad Sci. 1963;110:113-140.
+ * ============================================================ */
+function grasaBrozek(densidad) {
+  const d = numero('densidad', densidad, RANGO_DENSIDAD);
+  const f = faltan({ densidad: d });
+  const valor = f.length ? null : redondear(457 / d - 414.2, 1);
+  return resultado('457 / D − 414.2', '%', 'estimado', valor, f, avisoGrasa(valor));
+}
+
+/* Pendientes de referencia (no implementadas): Katch-McArdle (370 + 21.6·MLG; solo se encontró la cita
+   del libro de texto de McArdle, Katch y Katch) y Cunningham (500 + 22·MLG; no se confirmó si es la
+   ecuación de 1980 o la de 1991). Se agregan cuando la coordinación confirme cita y coeficientes. */
+
 /* Catálogo para documentación / endpoint */
 const REFERENCIAS = {
   imc: 'OMS. Obesity: preventing and managing the global epidemic. WHO TRS 894, 2000.',
+  categoriaImcAdultoMayor: 'Lipschitz DA. Screening for nutritional status in the elderly. Prim Care. 1994;21(1):55-67.',
   tmrMifflinStJeor: 'Mifflin MD, St Jeor ST, et al. Am J Clin Nutr. 1990;51(2):241-247.',
   gastoEnergeticoTotal: 'FAO/WHO/UNU. Human energy requirements. Food and Nutrition Technical Report 1, 2004.',
   relacionCinturaCadera: 'WHO. Waist circumference and waist–hip ratio: report of a WHO expert consultation, 2008.',
   relacionCinturaEstatura: 'Ashwell M, Gibson S. BMJ Open. 2016;6:e010159.',
+  categoriaIcc: 'WHO. Waist circumference and waist–hip ratio: report of a WHO expert consultation, 2008.',
+  categoriaCintura: 'IDF 2006: Alberti KGMM, Zimmet P, Shaw J. Metabolic syndrome — a new world-wide definition. Diabet Med. 2006;23:469-480. OMS 2008: WHO. Waist circumference and waist–hip ratio: report of a WHO expert consultation, 2008.',
   distribucionMacronutrientes: 'FAO. Food energy – methods of analysis and conversion factors. FNP 77, 2003 (Atwater).',
   requerimientoProteico: 'Institute of Medicine. Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids. 2005.',
-  hidratacionEstimada: 'Volkert D, et al. ESPEN guideline on clinical nutrition and hydration in geriatrics. Clin Nutr. 2019;38:10-47.',
+  hidratacionEstimada: 'EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on Dietary Reference Values for water. EFSA Journal. 2010;8(3):1459. (30–35 ml/kg: criterio clínico orientativo, sin fuente primaria confirmada. Adultos mayores: Volkert D, et al. Clin Nutr. 2019;38:10-47.)',
+  pesoIdealImc: 'Lemmens HJ, Brodsky JB, Bernstein DP. Estimating ideal body weight — a new formula. Obes Surg. 2005;15(7):1082-1083.',
+  pesoAjustado: 'Krenitsky J. Adjusted body weight, pro: evidence to support the use of adjusted body weight in calculating calorie requirements. Nutr Clin Pract. 2005;20(4):468-473.',
+  harrisBenedict: 'Harris JA, Benedict FG. A biometric study of basal metabolism in man. Washington DC: Carnegie Institution of Washington; 1919. Publ. No. 279.',
+  faoOmsUnu: 'FAO/WHO/UNU. Energy and protein requirements. WHO Technical Report Series 724. Geneva: WHO; 1985.',
+  densidadDurninWomersley: 'Durnin JVGA, Womersley J. Body fat assessed from total body density and its estimation from skinfold thickness. Br J Nutr. 1974;32(1):77-97.',
+  grasaSiri: 'Siri WE. Body composition from fluid spaces and density: analysis of methods. In: Brozek J, Henschel A, eds. Techniques for measuring body composition. Washington DC: National Academy of Sciences; 1961:223-244.',
+  grasaBrozek: 'Brozek J, Grande F, Anderson JT, Keys A. Densitometric analysis of body composition: revision of some quantitative assumptions. Ann N Y Acad Sci. 1963;110:113-140.',
+  perdidaPesoHabitual: 'Blackburn GL, Bistrian BR, Maini BS, et al. Nutritional and metabolic assessment of the hospitalized patient. JPEN. 1977;1(1):11-22.',
+  porcentajeAdecuacionPeso: 'Blackburn GL, Bistrian BR, Maini BS, et al. Nutritional and metabolic assessment of the hospitalized patient. JPEN. 1977;1(1):11-22.',
 };
 
 module.exports = {
@@ -430,12 +748,19 @@ module.exports = {
   PUNTAJE_ADHERENCIA,
   imc,
   categoriaImcOMS,
+  categoriaImcAdultoMayor,
+  EDAD_ADULTO_MAYOR,
   tmrMifflinStJeor,
   gastoEnergeticoTotal,
   balanceEnergetico,
   cambioPesoPorcentual,
   relacionCinturaCadera,
   relacionCinturaEstatura,
+  categoriaIcc,
+  categoriaCintura,
+  circunferenciaCintura,
+  CRITERIOS_CINTURA,
+  CRITERIO_CINTURA,
   composicionCorporal,
   distribucionMacronutrientes,
   requerimientoProteico,
@@ -445,4 +770,15 @@ module.exports = {
   adherenciaPlan,
   promedioConsumoCalorico,
   variacionPeriodo,
+  pesoIdealImc,
+  pesoAjustado,
+  porcentajeAdecuacionPeso,
+  perdidaPesoHabitual,
+  harrisBenedict,
+  faoOmsUnu,
+  FAO_OMS_UNU_1985,
+  densidadDurninWomersley,
+  DURNIN_WOMERSLEY,
+  grasaSiri,
+  grasaBrozek,
 };

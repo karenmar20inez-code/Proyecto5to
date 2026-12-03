@@ -8,7 +8,7 @@ const { pacientesIdentificables, exigirAccesoClinico } = require('../Services/se
 const { tienePermiso, alcanceGlobal } = require('../Services/seguridad/permisos');
 
 /* Información nutricional del paciente: solo para personal con acceso clínico */
-const CAMPOS_NUTRICIONALES = ['peso', 'estatura', 'dietaId'];
+const CAMPOS_NUTRICIONALES = ['peso', 'estatura', 'pesoHabitualKg', 'dietaId', 'dietaAsignacion'];
 const sinNutricionales = (req, obj) => {
   if (tienePermiso(req.usuario, 'clinico:leer')) return obj;
   const copia = { ...obj };
@@ -20,9 +20,9 @@ const { ErrorHttp, exigirId, controlador } = require('../Services/http');
 // Solo estos campos pueden venir del cliente
 const CAMPOS = [
   'nombreCompleto', 'fechaNacimiento', 'edad', 'curp', 'correo', 'telefono', 'direccion', 'ocupacion',
-  'contactoEmergencia', 'sexo', 'objetivo', 'peso', 'estatura', 'fechaRegistro', 'estado', 'dietaId',
+  'contactoEmergencia', 'sexo', 'objetivo', 'peso', 'estatura', 'pesoHabitualKg', 'fechaRegistro', 'estado', 'dietaId',
 ];
-const OPCIONALES = ['sexo', 'peso', 'estatura', 'curp', 'direccion', 'ocupacion', 'fechaNacimiento'];
+const OPCIONALES = ['sexo', 'peso', 'estatura', 'pesoHabitualKg', 'curp', 'direccion', 'ocupacion', 'fechaNacimiento'];
 
 /* Colecciones con información clínica: si existe alguna, el paciente no se elimina (NOM-004) */
 const COLECCIONES_CLINICAS = ['mediciones', 'consultas', 'antecedentes', 'laboratorios', 'diagnosticos', 'objetivos', 'planes', 'prescripciones', 'adherencias'];
@@ -133,7 +133,8 @@ const actualizarPaciente = controlador(async (req, res) => {
     accion: 'actualizar', entidad: 'Paciente', entidadId: paciente._id, pacienteId: paciente._id,
     campos: [...Object.keys(set), ...Object.keys(unset)],
   });
-  res.json(conEdad(paciente.toObject(), await Expediente.findOne({ pacienteId: id }).lean()));
+  // Igual que en GET y POST: sin acceso clínico no se devuelven peso, estatura, peso habitual ni dieta
+  res.json(sinNutricionales(req, conEdad(paciente.toObject(), await Expediente.findOne({ pacienteId: id }).lean())));
 });
 
 // DELETE /api/pacientes/:id  (solo administrador y solo sin información clínica)

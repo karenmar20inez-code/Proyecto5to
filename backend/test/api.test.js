@@ -89,7 +89,7 @@ test('Autorización por rol → 403', async () => {
 test('GET /api/calculos/formulas expone versión y referencias', async () => {
   const r = await pedir('GET', '/api/calculos/formulas');
   assert.equal(r.status, 200);
-  assert.equal(r.json.version, '1.0.0');
+  assert.equal(r.json.version, '1.1.0');
   assert.ok(r.json.referencias.tmrMifflinStJeor);
 });
 

@@ -32,6 +32,7 @@ const VACIO = {
   objetivo: '',
   peso: '',
   estatura: '',
+  pesoHabitualKg: '',
   estado: 'activo',
   dietaId: '',
   responsableId: '',
@@ -143,10 +144,11 @@ function Pacientes() {
       ...form,
       peso: form.peso === '' ? '' : Number(form.peso),
       estatura: form.estatura === '' ? '' : Number(form.estatura),
+      pesoHabitualKg: form.pesoHabitualKg === '' ? '' : Number(form.pesoHabitualKg),
     };
     // Al registrar, no se envían los opcionales vacíos; al editar, el responsable se gestiona en el expediente
     if (!editandoId) {
-      ['sexo', 'peso', 'estatura', 'fechaNacimiento', 'responsableId', 'motivoConsulta'].forEach((k) => datos[k] === '' && delete datos[k]);
+      ['sexo', 'peso', 'estatura', 'pesoHabitualKg', 'fechaNacimiento', 'responsableId', 'motivoConsulta'].forEach((k) => datos[k] === '' && delete datos[k]);
     } else {
       delete datos.responsableId;
       delete datos.motivoConsulta;
@@ -468,6 +470,12 @@ function Pacientes() {
               <label htmlFor="estatura">Estatura (cm)</label>
               <input id="estatura" type="number" min="30" max="250" step="0.1" name="estatura" value={form.estatura} onChange={cambiar} />
               {error('estatura')}
+            </div>
+            <div className="campo">
+              <label htmlFor="pesoHabitualKg">Peso habitual (kg)</label>
+              <input id="pesoHabitualKg" type="number" min="1" max="400" step="0.1" name="pesoHabitualKg" value={form.pesoHabitualKg} onChange={cambiar} />
+              <small className="campo__ayuda">Peso que el paciente refiere mantener normalmente (opcional).</small>
+              {error('pesoHabitualKg')}
             </div>
             </>)}
             <div className="campo">

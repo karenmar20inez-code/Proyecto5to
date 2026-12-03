@@ -22,6 +22,46 @@ const KCAL_EQUIVALENTE = {
 };
 const GRUPOS = Object.keys(KCAL_EQUIVALENTE);
 
+/* Subgrupos del SMAE: energía (kcal) y macronutrientes (g) por equivalente.
+   Ref.: Pérez Lizaur AB, Palacios González B, Castro Becerra AL, Flores Galicia I. Sistema Mexicano de
+   Alimentos Equivalentes. 4.ª ed. México: Fomento de Nutrición y Salud; 2014.
+   Valores pendientes de cotejo final contra el libro por la coordinación. */
+const SUBGRUPOS_SMAE = {
+  verduras: { kcal: 25, proteina: 2, lipidos: 0, hidratos: 4 },
+  frutas: { kcal: 60, proteina: 0, lipidos: 0, hidratos: 15 },
+  cerealesSinGrasa: { kcal: 70, proteina: 2, lipidos: 0, hidratos: 15 },
+  cerealesConGrasa: { kcal: 115, proteina: 2, lipidos: 5, hidratos: 15 },
+  leguminosas: { kcal: 120, proteina: 8, lipidos: 1, hidratos: 20 },
+  aoaMuyBajo: { kcal: 40, proteina: 7, lipidos: 1, hidratos: 0 },
+  aoaBajo: { kcal: 55, proteina: 7, lipidos: 3, hidratos: 0 },
+  aoaModerado: { kcal: 75, proteina: 7, lipidos: 5, hidratos: 0 },
+  aoaAlto: { kcal: 100, proteina: 7, lipidos: 8, hidratos: 0 },
+  lecheDescremada: { kcal: 95, proteina: 9, lipidos: 2, hidratos: 12 },
+  lecheSemidescremada: { kcal: 110, proteina: 9, lipidos: 4, hidratos: 12 },
+  lecheEntera: { kcal: 150, proteina: 9, lipidos: 8, hidratos: 12 },
+  lecheConAzucar: { kcal: 200, proteina: 8, lipidos: 5, hidratos: 30 },
+  grasasSinProteina: { kcal: 45, proteina: 0, lipidos: 5, hidratos: 0 },
+  grasasConProteina: { kcal: 70, proteina: 3, lipidos: 5, hidratos: 3 },
+  azucaresSinGrasa: { kcal: 40, proteina: 0, lipidos: 0, hidratos: 10 },
+  azucaresConGrasa: { kcal: 85, proteina: 0, lipidos: 5, hidratos: 10 },
+};
+/* Compatibilidad: cada grupo anterior equivale al subgrupo cuyo valor ya usaba (mismas kcal que KCAL_EQUIVALENTE) */
+const SUBGRUPO_DE_GRUPO = {
+  cereales: 'cerealesSinGrasa', verduras: 'verduras', frutas: 'frutas', leguminosas: 'leguminosas', aoa: 'aoaBajo',
+  lacteos: 'lecheDescremada', grasas: 'grasasSinProteina', grasasProteina: 'grasasConProteina', azucares: 'azucaresSinGrasa',
+};
+/* Claves de subgrupo que no coinciden con un grupo anterior (campos nuevos del platillo) */
+const SUBGRUPOS_NUEVOS = Object.keys(SUBGRUPOS_SMAE).filter((s) => !(s in KCAL_EQUIVALENTE));
+/* Todas las claves aceptadas en `equivalentes` */
+const CLAVES_EQUIVALENTE = [...GRUPOS, ...SUBGRUPOS_NUEVOS];
+
+/** Pares grupo anterior / subgrupo capturados a la vez en un platillo (se contarían dos veces). [] = sin conflicto */
+function equivalentesDuplicados(equivalentes = {}) {
+  return Object.entries(SUBGRUPO_DE_GRUPO)
+    .filter(([grupo, sub]) => grupo !== sub && Number(equivalentes?.[grupo]) > 0 && Number(equivalentes?.[sub]) > 0)
+    .map(([grupo, sub]) => `${grupo}/${sub}`);
+}
+
 const TIEMPOS = { desayuno: 'Desayuno', colacion: 'Colación', comida: 'Comida', cena: 'Cena' };
 /* Distribución de la energía del día según el número de comidas */
 const DISTRIBUCION = {
@@ -77,7 +117,21 @@ const textoPlatillo = (p) => normalizar([p.nombre, ...(p.ingredientes || []).map
 
 /** kcal de un platillo (porción 1) a partir de sus equivalentes */
 function kcalPlatillo(platillo) {
-  return Math.round(GRUPOS.reduce((t, g) => t + (Number(platillo.equivalentes?.[g]) || 0) * KCAL_EQUIVALENTE[g], 0));
+  const anteriores = GRUPOS.reduce((t, g) => t + (Number(platillo.equivalentes?.[g]) || 0) * KCAL_EQUIVALENTE[g], 0);
+  const nuevos = SUBGRUPOS_NUEVOS.reduce((t, s) => t + (Number(platillo.equivalentes?.[s]) || 0) * SUBGRUPOS_SMAE[s].kcal, 0);
+  return Math.round(anteriores + nuevos);
+}
+
+/** Proteína, lípidos e hidratos de carbono (g) de un platillo (porción 1), con claves anteriores o de subgrupo */
+function macrosPlatillo(platillo) {
+  const total = { proteina: 0, lipidos: 0, hidratos: 0 };
+  CLAVES_EQUIVALENTE.forEach((clave) => {
+    const cantidad = Number(platillo.equivalentes?.[clave]) || 0;
+    if (!cantidad) return;
+    const sub = SUBGRUPOS_SMAE[SUBGRUPO_DE_GRUPO[clave] || clave];
+    Object.keys(total).forEach((m) => { total[m] += cantidad * sub[m]; });
+  });
+  return Object.fromEntries(Object.entries(total).map(([m, v]) => [m, Math.round(v * 10) / 10]));
 }
 
 /* Ingredientes de origen animal reconocibles en el texto (por si un platillo nuevo no está bien etiquetado) */
@@ -411,8 +465,9 @@ function listaCompras(plan) {
 }
 
 module.exports = {
-  KCAL_EQUIVALENTE, TIEMPOS, DISTRIBUCION, DIAS, TIPOS_ALIMENTACION, RESTRICCIONES, ALERGENOS,
+  KCAL_EQUIVALENTE, SUBGRUPOS_SMAE, SUBGRUPO_DE_GRUPO, SUBGRUPOS_NUEVOS, CLAVES_EQUIVALENTE,
+  TIEMPOS, DISTRIBUCION, DIAS, TIPOS_ALIMENTACION, RESTRICCIONES, ALERGENOS,
   MAX_REPETICIONES_SEMANA, TOLERANCIA_KCAL,
-  normalizar, kcalPlatillo, clasificar, construirPerfil, datosFaltantes, motivoExclusion,
+  normalizar, kcalPlatillo, macrosPlatillo, equivalentesDuplicados, clasificar, construirPerfil, datosFaltantes, motivoExclusion,
   generarPlan, validarPlan, generarPlanValido, listaCompras,
 };

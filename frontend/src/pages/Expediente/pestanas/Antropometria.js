@@ -94,14 +94,23 @@ function Antropometria() {
             <h2 id="t-eval">Evaluación de la medición del {fecha(ultima.fecha)}</h2>
             <p className="panel-descripcion">Motor de fórmulas v{ultima.evaluacion.versionFormulas}. Pasa el cursor sobre un indicador para ver datos faltantes y restricciones.</p>
             <div className="rejilla-kpi" style={{ marginBottom: 0 }}>
-              <Indicador titulo="IMC" resultado={r.imc} detalle={r.imc?.categoriaReferencia && `Ref. OMS: ${r.imc.categoriaReferencia}`} />
+              <Indicador titulo="IMC" resultado={r.imc} detalle={r.imc?.categoriaReferencia && `Ref. OMS: ${r.imc.categoriaReferencia}${r.imc.categoriaAdultoMayor ? ` · Adulto mayor (Lipschitz): ${r.imc.categoriaAdultoMayor}` : ''}`} />
               <Indicador titulo="TMR (Mifflin-St Jeor)" resultado={r.tmr} decimales={0} />
               <Indicador titulo="Gasto energético total" resultado={r.get} decimales={0} />
-              <Indicador titulo="Cintura / cadera" resultado={r.relacionCinturaCadera} decimales={2} />
+              <Indicador titulo="Cintura / cadera" resultado={r.relacionCinturaCadera} decimales={2} detalle={r.relacionCinturaCadera?.categoriaReferencia ? `Ref. OMS 2008: ${r.relacionCinturaCadera.categoriaReferencia}` : undefined} />
+              {r.cintura && <Indicador titulo="Cintura" resultado={r.cintura} detalle={r.cintura.categoriaReferencia ? `${r.cintura.criterio}: ${r.cintura.categoriaReferencia}` : undefined} />}
               <Indicador titulo="Cintura / estatura" resultado={r.relacionCinturaEstatura} decimales={2} />
               <Indicador titulo="Masa grasa" valor={r.composicion?.valor?.masaGrasaKg ?? null} unidad="kg" origen="calculado" />
               <Indicador titulo="Masa libre de grasa" valor={r.composicion?.valor?.masaLibreGrasaKg ?? null} unidad="kg" origen="calculado" />
               <Indicador titulo="Cambio de peso" resultado={r.cambioPeso} decimales={2} />
+              {r.balanceEnergetico && <Indicador titulo="Balance energético" resultado={r.balanceEnergetico} decimales={0} detalle={typeof r.balanceEnergetico.valor === 'number' ? (r.balanceEnergetico.valor < 0 ? 'Déficit' : r.balanceEnergetico.valor > 0 ? 'Superávit' : 'Equilibrio') : undefined} />}
+              {r.requerimientoProteico && <Indicador titulo="Requerimiento proteico" resultado={r.requerimientoProteico} />}
+              {r.progresoPeso && <Indicador titulo="Progreso hacia el peso objetivo" resultado={r.progresoPeso} />}
+              {/* Pesos de referencia (motor v1.1.0): solo en evaluaciones que los calcularon */}
+              {r.pesoIdeal && <Indicador titulo="Peso ideal (IMC 22)" resultado={r.pesoIdeal} detalle={r.pesoIdeal.valor !== null ? 'Referencia de cálculo, no es meta' : undefined} />}
+              {r.pesoAjustado && <Indicador titulo="Peso ajustado" resultado={r.pesoAjustado} detalle={r.pesoAjustado.valor === null && !r.pesoAjustado.faltantes?.length && !r.pesoAjustado.error ? 'Solo con peso mayor al ideal' : undefined} />}
+              {r.adecuacionPeso && <Indicador titulo="Adecuación del peso" resultado={r.adecuacionPeso} />}
+              {r.perdidaPesoHabitual && <Indicador titulo="Pérdida respecto al peso habitual" resultado={r.perdidaPesoHabitual} detalle={r.perdidaPesoHabitual.valor !== null && r.perdidaPesoHabitual.valor < 0 ? 'Valor negativo: ganancia de peso' : undefined} />}
             </div>
           </section>
           {puede('clinico:escribir') && <PanelAjuste evaluacion={ultima.evaluacion} fechaMedicion={fecha(ultima.fecha)} onGuardado={() => { cargar(); recargar(); }} />}
