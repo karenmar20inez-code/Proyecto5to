@@ -6,7 +6,8 @@ import Modal from '../../../components/ui/Modal';
 import FormularioMedicion from '../../../components/FormularioMedicion/FormularioMedicion';
 import Indicador from '../../../components/Indicador/Indicador';
 import { PanelAjuste } from '../../AnalisisPaciente/PanelesClinicos';
-import { medicionesApi, consultasApi } from '../../../services/api';
+import TablaInterpretacion from '../../../components/Interpretacion/TablaInterpretacion';
+import { medicionesApi, consultasApi, expedienteApi } from '../../../services/api';
 import { formatoFecha, fechaISO, useNutri } from '../../../context/NutriContext';
 import { useAuth } from '../../../context/AuthContext';
 
@@ -22,11 +23,17 @@ function Antropometria() {
   const [consultas, setConsultas] = useState([]);
   const [formulario, setFormulario] = useState(null); // null | { medicion }
   const [versiones, setVersiones] = useState(null);
+  const [interpretacion, setInterpretacion] = useState(null);
 
   const cargar = useCallback(async () => {
-    const [m, c] = await Promise.all([medicionesApi.listar(pacienteId), consultasApi.listar(pacienteId).catch(() => [])]);
+    const [m, c, i] = await Promise.all([
+      medicionesApi.listar(pacienteId), consultasApi.listar(pacienteId).catch(() => []),
+      // Última medición contra la anterior: rango, interpretación y relación con los objetivos
+      expedienteApi.comparacion(pacienteId, {}).catch(() => null),
+    ]);
     setMediciones(m.mediciones);
     setConsultas(c);
+    setInterpretacion(i);
   }, [pacienteId]);
   useEffect(() => { cargar(); }, [cargar]);
 
@@ -115,6 +122,17 @@ function Antropometria() {
           </section>
           {puede('clinico:escribir') && <PanelAjuste evaluacion={ultima.evaluacion} fechaMedicion={fecha(ultima.fecha)} onGuardado={() => { cargar(); recargar(); }} />}
         </div>
+      )}
+
+      {interpretacion?.actual && (
+        <section className="panel" aria-labelledby="t-interp">
+          <h2 id="t-interp">Interpretación de resultados</h2>
+          <p className="panel-descripcion">
+            Medición del {fecha(interpretacion.actual.fecha)}{interpretacion.anterior ? ` comparada con la del ${fecha(interpretacion.anterior.fecha)}` : ''}:
+            rango de referencia, interpretación orientativa y relación con los objetivos activos.
+          </p>
+          <TablaInterpretacion datos={interpretacion} fecha={fecha} />
+        </section>
       )}
 
       <Modal abierto={!!formulario} titulo={formulario?.medicion ? `Corregir medición del ${fecha(formulario.medicion.fecha)}` : 'Registrar medición'}

@@ -25,6 +25,7 @@ const expedienteSchema = new mongoose.Schema(
       progreso: { type: Boolean, default: false },         // peso, IMC, cintura, % grasa, masa muscular
       cumplimiento: { type: Boolean, default: false },     // su registro de cumplimiento de la dieta
       indicadoresClinicos: { type: Boolean, default: false }, // presión, glucosa, lípidos, HbA1c (requiere autorización expresa)
+      objetivo: { type: Boolean, default: false },         // su objetivo general (lo asigna el nutriólogo)
     },
     historial: [{
       _id: false, fecha: { type: Date, default: Date.now }, usuarioId: mongoose.Schema.Types.ObjectId, campos: [String],
@@ -44,7 +45,7 @@ expedienteSchema.statics.siguienteFolio = async function siguienteFolio() {
 };
 
 module.exports = mongoose.model('Expediente', expedienteSchema, 'expedientes');
-module.exports.CLAVES_PORTAL = ['dieta', 'recomendaciones', 'citas', 'progreso', 'cumplimiento', 'indicadoresClinicos'];
+module.exports.CLAVES_PORTAL = ['dieta', 'recomendaciones', 'citas', 'progreso', 'cumplimiento', 'indicadoresClinicos', 'objetivo'];
 /* Derecho del paciente a ver su propia dieta asignada y su progreso (mediciones antropométricas y apego a la dieta):
    siempre visibles en su portal, sin depender de que el nutriólogo los comparta. */
 module.exports.SIEMPRE_VISIBLES_PORTAL = ['dieta', 'progreso', 'cumplimiento'];

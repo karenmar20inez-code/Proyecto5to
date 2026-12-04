@@ -37,6 +37,10 @@ const solicitar = controlador(async (req, res) => {
   limitar(req.ip);
   const datos = tomarCampos(req.body, ['nombre', 'correo', 'telefono', 'rolSolicitado', 'cedulaProfesional', 'mensaje']);
   ['nombre', 'correo', 'telefono', 'rolSolicitado', 'cedulaProfesional', 'mensaje'].forEach((c) => { if (c in datos) datos[c] = String(datos[c]); });
+  // Las cuentas de paciente las crea el consultorio: con el registro cerrado no se aceptan solicitudes de paciente
+  if (datos.rolSolicitado === 'paciente' && process.env.REGISTRO_PACIENTES !== 'abierto') {
+    throw new ErrorHttp(403, 'El registro de pacientes lo realiza tu consultorio. Pide a tu nutriólogo que cree tu cuenta.');
+  }
   const errores = validarPolitica(req.body?.contrasena);
   if (errores.length) throw new ErrorHttp(400, `Contraseña insegura: ${errores.join(', ')}`, { contrasena: errores.join(', ') });
 

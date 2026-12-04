@@ -33,6 +33,35 @@ const tiemposDe = (dieta) => [...new Set((dieta.dias || []).flatMap((d) => (d.co
 
 /* IMC del portal con el motor de fórmulas (mismo redondeo a 1 decimal que antes).
    Un dato faltante o fuera de rango da null: el portal nunca falla por un valor capturado. */
+/* Privacidad del plan: el paciente ve su menú, nunca el nombre ni la clasificación de la dieta del catálogo
+   (nombre, clave, perfil ni quién la creó). La clave se sustituye por un identificador fijo. */
+const ID_PLAN_PORTAL = 'mi-plan';
+const dietaParaPaciente = (dieta) => dieta && ({
+  id: ID_PLAN_PORTAL,
+  inicio: dieta.inicio,
+  fin: dieta.fin,
+  nota: dieta.nota, // «Nota para el paciente» del editor de dietas
+  dias: (dieta.dias || []).map((d) => ({
+    dia: d.dia, fecha: d.fecha, pendiente: d.pendiente,
+    comidas: (d.comidas || []).map((c) => ({
+      tiempo: c.tiempo, platillo: c.platillo, pendiente: c.pendiente,
+      ingredientes: (c.ingredientes || []).map((i) => ({ alimento: i.alimento, cantidad: i.cantidad })),
+    })),
+  })),
+});
+
+/* Cómo se asignó su plan, sin las razones de clasificación que el motivo guardado puede incluir */
+const MOTIVO_PORTAL = {
+  automatica: 'Asignado según tus preferencias. Se excluyen tus alergias e intolerancias registradas.',
+  sinDieta: 'Ningún plan del catálogo es compatible con tus preferencias y alergias actuales; tu nutriólogo preparará uno para ti.',
+  profesional: 'Tu nutriólogo eligió este plan para ti.',
+};
+const asignacionParaPaciente = (asignacion, tieneDieta) => {
+  if (!asignacion?.origen) return null;
+  const clave = asignacion.origen === 'automatica' && !tieneDieta ? 'sinDieta' : asignacion.origen;
+  return { origen: asignacion.origen, motivo: MOTIVO_PORTAL[clave] || null };
+};
+
 const imcPortal = (peso, estatura) => {
   if (!peso || !estatura) return null;
   try { return F.imc({ pesoKg: peso, estaturaCm: estatura }).valor; } catch (e) { return null; }
@@ -66,7 +95,7 @@ const miEspacio = controlador(async (req, res) => {
     portal.progreso || portal.indicadoresClinicos
       ? Medicion.find({ pacienteId, vigente: true, anulada: { $ne: true } }).sort({ fecha: 1 }).lean()
       : [],
-    portal.recomendaciones ? PlanNutricional.findOne({ pacienteId, estado: 'vigente' }).select('nombre vigencia recomendaciones').sort({ updatedAt: -1 }).lean() : null,
+    portal.recomendaciones ? PlanNutricional.findOne({ pacienteId, estado: 'vigente' }).select('vigencia recomendaciones').sort({ updatedAt: -1 }).lean() : null,
     leerDieta ? Dieta.findOne({ clave: paciente.dietaId }).lean() : null,
     // Solo si ya tuvo alguna consulta (para orientar al paciente en «Mi progreso»); no se envía su contenido
     Consulta.countDocuments({ pacienteId }),
@@ -98,7 +127,9 @@ const miEspacio = controlador(async (req, res) => {
     paciente: {
       nombreCompleto: paciente.nombreCompleto, fechaNacimiento: paciente.fechaNacimiento,
       edad: paciente.fechaNacimiento ? Paciente.edadEnFecha(paciente.fechaNacimiento, ahora) : paciente.edad,
-      sexo: paciente.sexo, correo: paciente.correo, telefono: paciente.telefono, objetivo: paciente.objetivo,
+      sexo: paciente.sexo, correo: paciente.correo, telefono: paciente.telefono,
+      // El objetivo general lo asigna el nutriólogo y solo se muestra si lo comparte
+      objetivo: portal.objetivo ? (paciente.objetivo || null) : undefined,
       estado: paciente.estado, fechaRegistro: paciente.fechaRegistro,
     },
     expediente: { folio: expediente.folio, estado: expediente.estado },
@@ -115,13 +146,14 @@ const miEspacio = controlador(async (req, res) => {
     // Sin consultas ni mediciones aún no hay progreso que mostrar
     tieneConsultas: consultas > 0 || mediciones.length > 0,
     solicitudesCita: solicitudes.map((c) => ({ ...c, _id: String(c._id) })),
-    plan: plan && { nombre: plan.nombre, vigencia: plan.vigencia, recomendaciones: portal.recomendaciones ? plan.recomendaciones : undefined },
+    // Sin el nombre del plan nutricional (puede delatar la clasificación)
+    plan: plan && { vigencia: plan.vigencia, recomendaciones: portal.recomendaciones ? plan.recomendaciones : undefined },
     // Días elegidos para llevar la dieta (vacío = toda la semana)
     diasDieta: preferencias?.diasDieta?.length ? preferencias.diasDieta : [],
     // Cómo se asignó su dieta (automática según sus preferencias o elegida por su nutriólogo)
-    dietaAsignacion: paciente.dietaAsignacion?.origen ? { origen: paciente.dietaAsignacion.origen, motivo: paciente.dietaAsignacion.motivo } : null,
-    // El menú completo solo si el nutriólogo comparte la dieta
-    dieta: portal.dieta && dieta ? { ...dieta, id: dieta.clave, _id: undefined, creadoPor: undefined, actualizadoPor: undefined } : null,
+    dietaAsignacion: asignacionParaPaciente(paciente.dietaAsignacion, Boolean(paciente.dietaId)),
+    // El menú, sin nombre ni clasificación de la dieta del catálogo
+    dieta: portal.dieta && dieta ? dietaParaPaciente(dieta) : null,
     // Para el radar de apego basta con los nombres de los tiempos de comida (sin platillos)
     tiemposDieta: portal.cumplimiento && dieta ? tiemposDe(dieta) : [],
     cumplimiento,
@@ -177,4 +209,4 @@ const solicitarCita = controlador(async (req, res) => {
   res.status(201).json({ _id: String(cita._id), fechaHora: cita.fechaHora, motivo: cita.motivo, modalidad: cita.modalidad, estado: cita.estado });
 });
 
-module.exports = { miEspacio, solicitarCita, miNutriologo, imcPortal };
+module.exports = { miEspacio, solicitarCita, miNutriologo, imcPortal, dietaParaPaciente, asignacionParaPaciente, MOTIVO_PORTAL };

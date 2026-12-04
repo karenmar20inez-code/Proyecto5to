@@ -29,24 +29,10 @@ const VACIO = {
   correo: '',
   telefono: '',
   sexo: '',
-  objetivo: '',
-  peso: '',
-  estatura: '',
-  pesoHabitualKg: '',
   estado: 'activo',
-  dietaId: '',
   responsableId: '',
   motivoConsulta: '',
 };
-
-const OBJETIVOS = [
-  'Reducción de peso',
-  'Aumento de masa muscular',
-  'Control de glucosa',
-  'Control de presión arterial',
-  'Alimentación saludable',
-  'Rendimiento deportivo',
-];
 
 /* Paciente de la API → valores del formulario */
 const aFormulario = (p) => ({
@@ -59,7 +45,7 @@ function Pacientes() {
     pacientes, ultimasMediciones, cumplimiento,
     cargandoPacientes, errorPacientes, recargarPacientes,
     agregarPaciente, actualizarPaciente, eliminarPaciente,
-    dietas, buscarDieta,
+    buscarDieta,
   } = useNutri();
   const { usuario, puede } = useAuth();
   const [profesionales, setProfesionales] = useState([]);
@@ -140,15 +126,12 @@ function Pacientes() {
 
   const enviar = async (e) => {
     e.preventDefault();
-    const datos = {
-      ...form,
-      peso: form.peso === '' ? '' : Number(form.peso),
-      estatura: form.estatura === '' ? '' : Number(form.estatura),
-      pesoHabitualKg: form.pesoHabitualKg === '' ? '' : Number(form.pesoHabitualKg),
-    };
+    // Solo datos generales y de contacto: el objetivo lo asigna el nutriólogo en «Objetivos», la dieta en
+    // «Dietas» o «Plan nutricional», y peso, estatura y peso habitual se capturan en la evaluación nutricional.
+    const datos = { ...form };
     // Al registrar, no se envían los opcionales vacíos; al editar, el responsable se gestiona en el expediente
     if (!editandoId) {
-      ['sexo', 'peso', 'estatura', 'pesoHabitualKg', 'fechaNacimiento', 'responsableId', 'motivoConsulta'].forEach((k) => datos[k] === '' && delete datos[k]);
+      ['sexo', 'fechaNacimiento', 'responsableId', 'motivoConsulta'].forEach((k) => datos[k] === '' && delete datos[k]);
     } else {
       delete datos.responsableId;
       delete datos.motivoConsulta;
@@ -287,7 +270,7 @@ function Pacientes() {
             {imc && <span className={`insignia insignia--${clase.tono}`}>{clase.texto}</span>}
           </td>
           <td>
-            <div>{p.objetivo}</div>
+            <div>{p.objetivo || (clinico ? 'Sin objetivo asignado' : '—')}</div>
             <small style={{ color: 'var(--color-texto-suave)' }}>
               {clinico && (dieta ? dieta.nombre : 'Sin dieta')}
               {clinico && dieta && p.dietaAsignacion?.origen === 'automatica' && ' (automática)'}
@@ -452,32 +435,6 @@ function Pacientes() {
               <input id="telefono" type="tel" name="telefono" value={form.telefono} onChange={cambiar} required pattern="[0-9 \(\)+\-]{7,20}" title="7 a 20 caracteres: números, espacios, +, ( ) o -" />
               {error('telefono')}
             </div>
-            <div className="campo campo--completo">
-              <label htmlFor="objetivo">Objetivo nutricional *</label>
-              <input id="objetivo" list="lista-objetivos" name="objetivo" value={form.objetivo} onChange={cambiar} placeholder="Ej. Reducción de peso" required maxLength={200} />
-              <datalist id="lista-objetivos">
-                {OBJETIVOS.map((o) => <option key={o} value={o} />)}
-              </datalist>
-              {error('objetivo')}
-            </div>
-            {clinico && (<>
-            <div className="campo">
-              <label htmlFor="peso">Peso (kg)</label>
-              <input id="peso" type="number" min="1" max="400" step="0.1" name="peso" value={form.peso} onChange={cambiar} />
-              {error('peso')}
-            </div>
-            <div className="campo">
-              <label htmlFor="estatura">Estatura (cm)</label>
-              <input id="estatura" type="number" min="30" max="250" step="0.1" name="estatura" value={form.estatura} onChange={cambiar} />
-              {error('estatura')}
-            </div>
-            <div className="campo">
-              <label htmlFor="pesoHabitualKg">Peso habitual (kg)</label>
-              <input id="pesoHabitualKg" type="number" min="1" max="400" step="0.1" name="pesoHabitualKg" value={form.pesoHabitualKg} onChange={cambiar} />
-              <small className="campo__ayuda">Peso que el paciente refiere mantener normalmente (opcional).</small>
-              {error('pesoHabitualKg')}
-            </div>
-            </>)}
             <div className="campo">
               <label htmlFor="estado">Estado</label>
               <select id="estado" name="estado" value={form.estado} onChange={cambiar}>
@@ -486,16 +443,6 @@ function Pacientes() {
               </select>
               {error('estado')}
             </div>
-            {clinico && (
-            <div className="campo">
-              <label htmlFor="dietaId">Dieta asignada</label>
-              <select id="dietaId" name="dietaId" value={form.dietaId} onChange={cambiar}>
-                <option value="">Sin asignar</option>
-                {dietas.map((d) => <option key={d.id} value={d.id}>{d.nombre}</option>)}
-                {form.dietaId && !buscarDieta(form.dietaId) && <option value={form.dietaId}>{form.dietaId} (archivada)</option>}
-              </select>
-            </div>
-            )}
 
             {errorForm && (
               <p className="aviso aviso--error campo--completo" role="alert">

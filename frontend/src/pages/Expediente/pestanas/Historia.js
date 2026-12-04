@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Plus, History, Pencil, Ban, ShieldCheck } from 'lucide-react';
+import { Plus, History, Pencil, Ban, ShieldCheck, Utensils, Scale } from 'lucide-react';
 import { useFicha } from '../FichaPaciente';
 import Modal from '../../../components/ui/Modal';
 import BuscadorCatalogo from '../../../components/ui/BuscadorCatalogo';
-import { antecedentesApi, pacientesApi, expedienteApi, planeacionApi } from '../../../services/api';
+import EditorRecordatorio, { recordatorioInicial, datosRecordatorio, NOMBRE_TIEMPO } from '../../../components/Recordatorio24h/EditorRecordatorio';
+import { antecedentesApi, pacientesApi, expedienteApi, planeacionApi, recordatoriosApi } from '../../../services/api';
 import { formatoFecha, useNutri } from '../../../context/NutriContext';
+import { useAuth } from '../../../context/AuthContext';
 
 const fecha = (f) => (f ? formatoFecha(String(f).slice(0, 10)) : '—');
 
@@ -16,7 +18,7 @@ const DETALLE = {
   alergia: [['reaccion', 'Reacción', 'text'], ['severidad', 'Severidad referida', 'select', ['Leve', 'Moderada', 'Grave', 'No especificada']]],
   intolerancia: [['sintomas', 'Síntomas', 'text']],
   medicamento: [['dosis', 'Dosis', 'text'], ['frecuencia', 'Frecuencia', 'text'], ['via', 'Vía', 'select', ['Oral', 'Subcutánea', 'Intramuscular', 'Intravenosa', 'Tópica', 'Otra']]],
-  suplemento: [['dosis', 'Dosis', 'text'], ['frecuencia', 'Frecuencia', 'text']],
+  suplemento: [['dosis', 'Dosis', 'text'], ['frecuencia', 'Frecuencia', 'text'], ['motivo', 'Motivo', 'text']],
   cirugia: [['motivo', 'Motivo', 'text']], hospitalizacion: [['motivo', 'Motivo', 'text'], ['dias', 'Días de estancia', 'number']],
   nutricional: [], habito_alimentario: [['comidasDia', 'Comidas al día', 'number'], ['horarios', 'Horarios', 'text']],
   actividad_fisica: [['tipo', 'Tipo de actividad', 'text'], ['minutosSemana', 'Minutos por semana', 'number']],
@@ -27,7 +29,7 @@ const DETALLE = {
     ['fum', 'Fecha de última menstruación', 'date'], ['embarazoActual', '¿Embarazo actual?', 'select', ['No', 'Sí', 'No sabe']], ['lactancia', '¿Lactancia?', 'select', ['No', 'Sí']]],
 };
 const CON_CODIGO = ['enfermedad', 'personal_patologico', 'heredofamiliar'];
-const NEGABLES = ['alergia', 'intolerancia', 'tabaco', 'alcohol', 'cirugia'];
+const NEGABLES = ['alergia', 'intolerancia', 'medicamento', 'suplemento', 'tabaco', 'alcohol', 'cirugia'];
 const ESTADOS = { activo: ['Activo', 'info'], resuelto: ['Resuelto', 'ok'], suspendido: ['Suspendido', ''], negado: ['Negado', ''] };
 
 const resumenDetalle = (d = {}) => Object.entries(d).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `${k}: ${v}`).join(' · ');
@@ -243,9 +245,164 @@ function Consentimientos() {
   );
 }
 
+/* ---------- Peso habitual (referido por el paciente) ---------- */
+function PesoHabitual({ puedeEditar }) {
+  const { pacienteId, ficha, recargar } = useFicha();
+  const actual = ficha.paciente.pesoHabitualKg;
+  const [editando, setEditando] = useState(false);
+  const [valor, setValor] = useState('');
+  const [error, setError] = useState('');
+
+  const guardar = async (e) => {
+    e.preventDefault();
+    if (valor !== '' && !(Number(valor) >= 1 && Number(valor) <= 400)) { setError('El peso habitual debe estar entre 1 y 400 kg.'); return; }
+    try {
+      await pacientesApi.actualizar(pacienteId, { pesoHabitualKg: valor === '' ? null : Number(valor) });
+      setEditando(false); recargar();
+    } catch (err) { setError(err.message); }
+  };
+
+  return (
+    <section className="panel" aria-labelledby="t-peso-hab">
+      <div className="panel-encabezado">
+        <div><h2 id="t-peso-hab"><Scale size={16} aria-hidden="true" /> Peso habitual</h2>
+          <p className="panel-descripcion">Referido por el paciente. Se usa para el porcentaje de pérdida de peso.</p></div>
+        {puedeEditar && (
+          <button className="boton boton--secundario boton--chico" onClick={() => { setValor(actual != null ? String(actual) : ''); setError(''); setEditando(true); }}>
+            <Pencil aria-hidden="true" /> {actual != null ? 'Editar' : 'Registrar'}
+          </button>
+        )}
+      </div>
+      <p className="lista-registros__titulo">{actual != null ? `${actual} kg` : 'Sin registrar'}</p>
+      <Modal abierto={editando} titulo="Peso habitual" onCerrar={() => setEditando(false)}>
+        <form className="formulario" onSubmit={guardar}>
+          <div className="campo campo--completo">
+            <label htmlFor="ph-kg">Peso habitual referido (kg)</label>
+            <input id="ph-kg" type="number" min="1" max="400" step="0.1" value={valor} onChange={(e) => setValor(e.target.value)} />
+            <span className="campo__ayuda">Déjalo vacío para quitarlo.</span>
+          </div>
+          {error && <p className="aviso aviso--error campo--completo" role="alert">{error}</p>}
+          <div className="formulario-acciones">
+            <button type="button" className="boton boton--secundario" onClick={() => setEditando(false)}>Cancelar</button>
+            <button type="submit" className="boton boton--primario">Guardar</button>
+          </div>
+        </form>
+      </Modal>
+    </section>
+  );
+}
+
+/* Lista legible de alimentos o bebidas de un tiempo de comida */
+const renglonesTexto = (lista = []) => lista.map((a) => [a.alimento, [a.cantidad, a.porcion].filter(Boolean).join(' ')].filter(Boolean).join(' · ')).join('; ');
+
+function VistaRecordatorio({ r }) {
+  return (
+    <ul className="recordatorio-vista">
+      {(r.comidas || []).map((c) => (
+        <li key={c.tiempo}>
+          <span className="recordatorio-vista__tiempo">{NOMBRE_TIEMPO[c.tiempo] || c.tiempo}{c.hora ? ` · ${c.hora}` : ''}</span>
+          {c.alimentos?.length > 0 && <div className="recordatorio-vista__items">Alimentos: {renglonesTexto(c.alimentos)}</div>}
+          {c.bebidas?.length > 0 && <div className="recordatorio-vista__items">Bebidas: {renglonesTexto(c.bebidas)}</div>}
+          {c.observaciones && <div className="recordatorio-vista__items">Observaciones: {c.observaciones}</div>}
+        </li>
+      ))}
+      {r.observaciones && <li className="recordatorio-vista__items">Observaciones generales: {r.observaciones}</li>}
+    </ul>
+  );
+}
+
+/* ---------- Recordatorio de 24 horas ---------- */
+function Recordatorios({ puedeEditar, resaltado }) {
+  const { pacienteId, ficha } = useFicha();
+  const [lista, setLista] = useState(null);
+  const [formulario, setFormulario] = useState(null); // { inicial, valor, motivo }
+  const [versiones, setVersiones] = useState(null);
+  const [error, setError] = useState('');
+
+  const cargar = useCallback(() => recordatoriosApi.listar(pacienteId).then((d) => setLista(d.recordatorios || [])).catch(() => setLista([])), [pacienteId]);
+  // También al recargarse la ficha (p. ej. al guardar la historia clínica nutricional desde el encabezado)
+  useEffect(() => { cargar(); }, [cargar, ficha]);
+
+  const abrir = (inicial) => { setError(''); setFormulario({ inicial, valor: recordatorioInicial(inicial), motivo: '' }); };
+  const guardar = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      const datos = datosRecordatorio(formulario.valor);
+      if (!datos) { setError('Registra al menos un alimento o bebida en algún tiempo de comida.'); return; }
+      if (formulario.inicial) await recordatoriosApi.actualizar(formulario.inicial._id, { ...datos, motivoCambio: formulario.motivo });
+      else await recordatoriosApi.crear(pacienteId, datos);
+      setFormulario(null); cargar();
+    } catch (err) { setError(err.message); }
+  };
+
+  return (
+    <section className="panel" aria-labelledby="t-r24">
+      <div className="panel-encabezado">
+        <div><h2 id="t-r24"><Utensils size={16} aria-hidden="true" /> Recordatorio de 24 horas</h2>
+          <p className="panel-descripcion">Lo que el paciente refiere haber comido y bebido en un día, por tiempo de comida. Cada corrección conserva la versión anterior.</p></div>
+        {puedeEditar && <button className="boton boton--primario" onClick={() => abrir(null)}><Plus aria-hidden="true" /> Nuevo recordatorio</button>}
+      </div>
+      {!lista ? <div className="esqueleto" style={{ height: 120 }} /> : !lista.length ? <p className="vacio">Sin recordatorios registrados.</p> : (
+        <ul className="lista-registros">
+          {lista.map((r) => (
+            <li key={r._id} style={{ display: 'block' }} className={resaltado === String(r._id) ? 'registro--resaltado' : undefined}>
+              <div className="panel-encabezado" style={{ marginBottom: 6 }}>
+                <div>
+                  <div className="lista-registros__titulo">Día recordado: {fecha(r.fechaRecordada)} {r.diaHabitual === false && <span className="insignia insignia--aviso">Día no habitual</span>}</div>
+                  <div className="lista-registros__meta">v{r.version} · {r.registradoPorNombre} · {fecha(r.createdAt)}{r.motivoCambio ? ` · ${r.motivoCambio}` : ''}</div>
+                </div>
+                <div className="encabezado-acciones">
+                  {puedeEditar && <button className="boton boton--secundario boton--chico" onClick={() => abrir(r)} aria-label={`Corregir el recordatorio del ${fecha(r.fechaRecordada)}`}><Pencil aria-hidden="true" /></button>}
+                  {r.version > 1 && <button className="boton boton--secundario boton--chico" onClick={async () => setVersiones(await recordatoriosApi.versiones(r._id))} aria-label="Ver versiones"><History aria-hidden="true" /></button>}
+                </div>
+              </div>
+              <VistaRecordatorio r={r} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <Modal abierto={!!formulario} titulo={formulario?.inicial ? 'Corregir recordatorio de 24 horas' : 'Nuevo recordatorio de 24 horas'} onCerrar={() => setFormulario(null)} ancho={860} cerrarAlFondo={false}>
+        {formulario && (
+          <form onSubmit={guardar}>
+            <EditorRecordatorio valor={formulario.valor} onCambio={(valor) => setFormulario((f) => ({ ...f, valor }))} idBase="r24-tab" />
+            {formulario.inicial && (
+              <div className="campo" style={{ marginTop: 'var(--e3)' }}>
+                <label htmlFor="r24-motivo">Motivo de la corrección *</label>
+                <input id="r24-motivo" required maxLength={500} value={formulario.motivo} placeholder="Ej. el paciente recordó la colación"
+                  onChange={(e) => setFormulario((f) => ({ ...f, motivo: e.target.value }))} />
+                <span className="campo__ayuda">Se crea una nueva versión; la anterior se conserva en el historial.</span>
+              </div>
+            )}
+            {error && <p className="aviso aviso--error" role="alert">{error}</p>}
+            <div className="formulario-acciones">
+              <button type="button" className="boton boton--secundario" onClick={() => setFormulario(null)}>Cancelar</button>
+              <button type="submit" className="boton boton--primario">{formulario.inicial ? 'Guardar nueva versión' : 'Registrar'}</button>
+            </div>
+          </form>
+        )}
+      </Modal>
+      <Modal abierto={!!versiones} titulo="Versiones del recordatorio" onCerrar={() => setVersiones(null)} ancho={760}
+        acciones={<button className="boton boton--secundario" onClick={() => setVersiones(null)}>Cerrar</button>}>
+        <ul className="linea-tiempo">
+          {(versiones || []).map((v) => (
+            <li key={v._id}>
+              <div className="linea-tiempo__fecha">{fecha(v.createdAt)} · {v.registradoPorNombre} · v{v.version}{v.vigente ? ' (vigente)' : ''}{v.motivoCambio ? ` · ${v.motivoCambio}` : ''}</div>
+              <VistaRecordatorio r={v} />
+            </li>
+          ))}
+        </ul>
+      </Modal>
+    </section>
+  );
+}
+
 /* ---------- Pestaña ---------- */
 function Historia() {
   const { pacienteId, ficha, recargar } = useFicha();
+  const { puede } = useAuth();
+  const puedeEditar = puede('clinico:escribir');
   const [params] = useSearchParams();
   const resaltado = params.get('registro');
   const [datos, setDatos] = useState(null);
@@ -253,7 +410,8 @@ function Historia() {
   const [versiones, setVersiones] = useState(null);
 
   const cargar = useCallback(() => antecedentesApi.listar(pacienteId).then(setDatos).catch(() => setDatos({ categorias: {}, antecedentes: [] })), [pacienteId]);
-  useEffect(() => { cargar(); }, [cargar]);
+  // También al recargarse la ficha (p. ej. al guardar la historia clínica nutricional desde el encabezado)
+  useEffect(() => { cargar(); }, [cargar, ficha]);
 
   const guardar = async (f) => {
     if (formulario.inicial?._id) {
@@ -273,6 +431,7 @@ function Historia() {
 
   return (
     <div className="rejilla-aurea">
+      <div className="pila">
       <section className="panel" aria-labelledby="t-antecedentes">
         <div className="panel-encabezado">
           <div>
@@ -315,8 +474,11 @@ function Historia() {
             </div>
           ))}
       </section>
+      <Recordatorios puedeEditar={puedeEditar} resaltado={resaltado} />
+      </div>
 
       <div className="pila">
+        <PesoHabitual puedeEditar={puedeEditar} />
         <Identificacion />
         <Consentimientos />
       </div>

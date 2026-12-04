@@ -3,6 +3,10 @@ const Usuario = require('../Models/Usuario');
 const Paciente = require('../Models/Paciente');
 const Medicion = require('../Models/Medicion');
 const ResultadoLaboratorio = require('../Models/ResultadoLaboratorio');
+const Evaluacion = require('../Models/Evaluacion');
+const Objetivo = require('../Models/Objetivo');
+const { resultadosConAjustes } = require('../Services/nutricion/evaluacion');
+const { compararEvaluaciones, AVISO: AVISO_INTERPRETACION, VERSION_INTERPRETACION } = require('../Services/nutricion/interpretacion');
 const { fichaClinica } = require('../Services/clinica/fichaClinica');
 const { lineaTiempo, TIPOS_EVENTO } = require('../Services/clinica/lineaTiempo');
 const { evaluarPaciente } = require('../Services/clinica/alertas');
@@ -91,11 +95,32 @@ const comparacion = controlador(async (req, res) => {
     return { analito: act.analito, nombre: act.nombre, unidad: act.unidad, actual: { valor: act.valor, fecha: act.fechaMuestra }, anterior: ant && { valor: ant.valor, fecha: ant.fechaMuestra }, delta: ant ? Math.round((act.valor - ant.valor) * 100) / 100 : null };
   });
 
+  // Interpretación de resultados (rango, categoría y fuente) de ambas evaluaciones y su relación con los objetivos activos
+  let interpretacion = [];
+  if (actual) {
+    const ids = [actual._id, anterior?._id].filter(Boolean);
+    const [evaluaciones, paciente, objetivos] = await Promise.all([
+      Evaluacion.find({ medicionId: { $in: ids }, vigente: true }).select('medicionId resultados ajustes entradas').lean(),
+      Paciente.findById(pacienteId).select('edad sexo estatura').lean(),
+      Objetivo.find({ pacienteId, estado: 'activo' }).select('descripcion indicador valorInicial valorMeta unidad estado').lean(),
+    ]);
+    const deMedicion = (m) => {
+      if (!m) return null;
+      const ev = evaluaciones.find((e) => String(e.medicionId) === String(m._id));
+      return { resultados: ev ? resultadosConAjustes(ev.resultados, ev.ajustes) : {}, entradas: ev?.entradas || {}, medicion: m, paciente: paciente || {} };
+    };
+    interpretacion = compararEvaluaciones({ actual: deMedicion(actual), anterior: deMedicion(anterior), objetivos });
+  }
+  registrarAuditoria(req, { accion: 'consultar', entidad: 'Comparacion', pacienteId });
+
   res.json({
     actual: actual && { _id: actual._id, fecha: actual.fecha, consultaId: actual.consultaId },
     anterior: anterior && { _id: anterior._id, fecha: anterior.fecha, consultaId: anterior.consultaId },
     filas,
     laboratorio,
+    interpretacion,
+    avisoInterpretacion: AVISO_INTERPRETACION,
+    versionInterpretacion: VERSION_INTERPRETACION,
   });
 });
 

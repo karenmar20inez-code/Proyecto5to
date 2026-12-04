@@ -39,6 +39,17 @@ const objetivoSchema = new mongoose.Schema(
       valorObservado: Number,
       avance: Number,
       comentario: { type: String, maxlength: 1000 },
+      // Si la revisión cambió el estado, queda registro de cuál era (p. ej. de «logrado» a «activo»)
+      estadoAnterior: { type: String, enum: ['activo', 'logrado', 'no_logrado', 'suspendido'] },
+      estadoNuevo: { type: String, enum: ['activo', 'logrado', 'no_logrado', 'suspendido'] },
+    }],
+    // Historial de ediciones (descripción, meta, fin, frecuencia): solo se agrega, nunca se borra
+    cambios: [{
+      fecha: { type: Date, default: Date.now },
+      usuarioId: mongoose.Schema.Types.ObjectId,
+      usuario: String,
+      motivo: { type: String, required: true, trim: true, maxlength: 500 },
+      campos: [{ _id: false, campo: String, anterior: mongoose.Schema.Types.Mixed, nuevo: mongoose.Schema.Types.Mixed }],
     }],
     profesionalId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true },
   },

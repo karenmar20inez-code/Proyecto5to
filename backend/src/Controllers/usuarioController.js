@@ -255,7 +255,7 @@ async function tieneActividad(usuarioId) {
     ['expedientes', { $or: [{ responsableId: id }, { equipoIds: id }] }],
     ['consultas', { $or: [{ autorId: id }, { profesionalId: id }, { 'firma.usuarioId': id }, { 'adendas.autorId': id }] }],
     ['diagnosticos', { profesionalId: id }], ['objetivos', { profesionalId: id }], ['planes', { profesionalId: id }],
-    ['antecedentes', { registradoPor: id }], ['consentimientos', { registradoPor: id }],
+    ['antecedentes', { registradoPor: id }], ['recordatorios24h', { registradoPor: id }], ['consentimientos', { registradoPor: id }],
     ['mediciones', { registradoPor: id }], ['laboratorios', { registradoPor: id }],
     ['auditoria', { usuarioId: id }], ['usuarios', { creadoPor: id }], ['consultorios', { creadoPor: id }],
   ];

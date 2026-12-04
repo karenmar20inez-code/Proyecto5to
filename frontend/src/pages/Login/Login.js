@@ -8,6 +8,10 @@ import EnlaceAvisoPrivacidad from '../../components/Privacidad/AvisoPrivacidad';
 import RegistroPaciente from './RegistroPaciente';
 import './Login.css';
 
+/* El personal registra a los pacientes; el autorregistro solo se muestra si se reabre a propósito
+   (REACT_APP_REGISTRO_PACIENTES=abierto, junto con REGISTRO_PACIENTES=abierto en el backend). */
+const REGISTRO_ABIERTO = process.env.REACT_APP_REGISTRO_PACIENTES === 'abierto';
+
 function Login() {
   const { iniciar, aviso } = useAuth();
   const [correo, setCorreo] = useState('');
@@ -47,7 +51,7 @@ function Login() {
 
         {aviso && !solicitando && <p className="aviso" role="status">{aviso}</p>}
 
-        {solicitando ? <RegistroPaciente onVolver={() => setSolicitando(false)} onEntrar={iniciar} /> : (
+        {solicitando && REGISTRO_ABIERTO ? <RegistroPaciente onVolver={() => setSolicitando(false)} onEntrar={iniciar} /> : (
         <>
         <form className="login__formulario" onSubmit={enviar} noValidate>
           <div className="campo">
@@ -73,12 +77,16 @@ function Login() {
             <LogIn aria-hidden="true" /> {enviando ? 'Verificando…' : 'Iniciar sesión'}
           </button>
         </form>
-        <p className="login__registro">
-          ¿Eres paciente y no tienes cuenta?{' '}
-          <button type="button" className="boton boton--fantasma boton--chico" onClick={() => { setError(''); setSolicitando(true); }}>
-            <UserPlus aria-hidden="true" /> Crear cuenta
-          </button>
-        </p>
+        {REGISTRO_ABIERTO ? (
+          <p className="login__registro">
+            ¿Eres paciente y no tienes cuenta?{' '}
+            <button type="button" className="boton boton--fantasma boton--chico" onClick={() => { setError(''); setSolicitando(true); }}>
+              <UserPlus aria-hidden="true" /> Crear cuenta
+            </button>
+          </p>
+        ) : (
+          <p className="login__registro">¿Eres paciente y no tienes cuenta? Tu nutriólogo o tu consultorio la crea por ti.</p>
+        )}
         </>
         )}
 

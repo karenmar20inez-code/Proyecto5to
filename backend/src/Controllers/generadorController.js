@@ -404,7 +404,7 @@ const portalPreferencias = controlador(async (req, res) => {
   res.json({
     preferencias: tomarCampos(p, [...CAMPOS_PREFERENCIAS.filter((c) => c !== 'notas'), 'solicitudPlan', 'updatedAt']),
     enRevision: Boolean(p.solicitudPlan),
-    dieta: { estado: dieta.estado, nombre: dieta.dieta?.nombre },
+    dieta: { estado: dieta.estado }, // sin el nombre de la dieta del catálogo (privacidad del plan)
   });
 });
 

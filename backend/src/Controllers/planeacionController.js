@@ -116,15 +116,93 @@ const revisarObjetivo = controlador(async (req, res) => {
   const conProgreso = progresoObjetivo(o.toObject(), datos);
   const avance = o.indicador === 'cualitativo' ? Number(req.body?.avance) : conProgreso.progreso;
   if (o.indicador === 'cualitativo' && !(avance >= 0 && avance <= 100)) throw new ErrorHttp(400, 'Indica el avance (0–100 %)');
+  const comentario = textoPlano(req.body?.comentario, 'comentario', 1000);
+  const estado = req.body?.estado ? textoPlano(req.body.estado, 'estado', 20) : '';
+  // El cambio de estado queda en la revisión con el estado anterior (p. ej. de «logrado» a «activo»)
+  const cambiaEstado = Boolean(estado) && estado !== o.estado;
   o.revisiones.push({
     usuarioId: req.usuario._id, usuario: req.usuario.nombre, valorObservado: conProgreso.valorActual,
-    avance, comentario: req.body?.comentario,
+    avance, comentario: comentario || undefined,
+    ...(cambiaEstado && { estadoAnterior: o.estado, estadoNuevo: estado }),
   });
-  if (req.body?.estado) o.estado = req.body.estado;
+  if (cambiaEstado) o.estado = estado;
   await o.save();
-  registrarAuditoria(req, { accion: 'revisar', entidad: 'Objetivo', entidadId: o._id, pacienteId: o.pacienteId });
+  registrarAuditoria(req, {
+    accion: 'revisar', entidad: 'Objetivo', entidadId: o._id, pacienteId: o.pacienteId,
+    ...(cambiaEstado && { campos: ['estado'] }),
+  });
   evaluarEnSegundoPlano(o.pacienteId);
   res.json(progresoObjetivo(o.toObject(), datos));
+});
+
+/* Campos editables de un objetivo. El indicador no se cambia (rompería el avance medido) y el estado
+   se cambia con una revisión. */
+const EDITABLES_OBJETIVO = {
+  descripcion: (o) => o.descripcion,
+  valorMeta: (o) => o.valorMeta ?? null,
+  fin: (o) => (o.periodo?.fin ? new Date(o.periodo.fin).toISOString().slice(0, 10) : null),
+  frecuenciaRevisionDias: (o) => o.frecuenciaRevisionDias ?? null,
+};
+
+/* Texto libre del cliente: solo cadenas (un objeto o arreglo no se guarda como «[object Object]») */
+function textoPlano(valor, campo, max) {
+  if (valor === undefined || valor === null || valor === '') return '';
+  if (typeof valor !== 'string') throw new ErrorHttp(400, `El campo ${campo} debe ser texto`, { [campo]: 'Debe ser texto' });
+  const limpio = valor.trim();
+  if (limpio.length > max) throw new ErrorHttp(400, `El campo ${campo} no puede exceder ${max} caracteres`, { [campo]: `Máximo ${max} caracteres` });
+  return limpio;
+}
+/* Número del cliente: número o cadena numérica no vacía; vacío o null = sin valor; lo demás, NaN */
+function numeroPlano(valor) {
+  if (valor === '' || valor === null) return null;
+  if (typeof valor === 'number') return valor;
+  if (typeof valor === 'string' && valor.trim() !== '') return Number(valor);
+  return NaN;
+}
+
+// PUT /api/objetivos/:id  { descripcion?, valorMeta?, fin?, frecuenciaRevisionDias?, motivo }
+const editarObjetivo = controlador(async (req, res) => {
+  exigirEscritura(req);
+  const motivo = textoPlano(req.body?.motivo, 'motivo', 500);
+  if (!motivo) throw new ErrorHttp(400, 'Indica el motivo del cambio', { motivo: 'Obligatorio' });
+  if ('indicador' in (req.body || {}) || 'analito' in (req.body || {})) {
+    throw new ErrorHttp(400, 'El indicador de un objetivo no se cambia; crea un objetivo nuevo', { indicador: 'No editable' });
+  }
+  const o = await cargar(req, Objetivo, req.params.id, 'Objetivo');
+  // Igual que en la interfaz: un objetivo cerrado (logrado, no logrado o suspendido) no se edita
+  if (o.estado !== 'activo') throw new ErrorHttp(409, 'Solo se editan objetivos activos');
+  const nuevos = {};
+  if ('descripcion' in req.body) nuevos.descripcion = textoPlano(req.body.descripcion, 'descripcion', 300);
+  if ('valorMeta' in req.body) nuevos.valorMeta = numeroPlano(req.body.valorMeta);
+  if ('fin' in req.body) nuevos.fin = textoPlano(req.body.fin, 'fin', 30).slice(0, 10) || null;
+  if ('frecuenciaRevisionDias' in req.body) nuevos.frecuenciaRevisionDias = numeroPlano(req.body.frecuenciaRevisionDias);
+
+  const campos = Object.entries(nuevos)
+    .map(([campo, nuevo]) => ({ campo, anterior: EDITABLES_OBJETIVO[campo](o), nuevo }))
+    .filter((c) => c.anterior !== c.nuevo);
+  if (!campos.length) throw new ErrorHttp(400, 'No hay cambios que guardar');
+  if (campos.some((c) => c.campo === 'valorMeta' && c.nuevo !== null && !Number.isFinite(c.nuevo))) {
+    throw new ErrorHttp(400, 'La meta debe ser numérica', { valorMeta: 'Debe ser numérica' });
+  }
+  if (campos.some((c) => c.campo === 'descripcion' && !c.nuevo)) {
+    throw new ErrorHttp(400, 'Describe el objetivo', { descripcion: 'Obligatorio' });
+  }
+  if (campos.some((c) => c.campo === 'frecuenciaRevisionDias' && (c.nuevo === null || !Number.isFinite(c.nuevo)))) {
+    throw new ErrorHttp(400, 'La frecuencia de revisión debe ser numérica', { frecuenciaRevisionDias: 'Debe ser numérica' });
+  }
+  if (campos.some((c) => c.campo === 'fin' && c.nuevo && Number.isNaN(new Date(c.nuevo).getTime()))) {
+    throw new ErrorHttp(400, 'La fecha de fin no es válida', { fin: 'No válida' });
+  }
+
+  campos.forEach(({ campo, nuevo }) => {
+    if (campo === 'fin') o.set('periodo.fin', nuevo ? new Date(nuevo) : undefined);
+    else o.set(campo, nuevo === null ? undefined : nuevo);
+  });
+  o.cambios.push({ usuarioId: req.usuario._id, usuario: req.usuario.nombre, motivo, campos });
+  await o.save();
+  registrarAuditoria(req, { accion: 'actualizar', entidad: 'Objetivo', entidadId: o._id, pacienteId: o.pacienteId, campos: campos.map((c) => c.campo) });
+  evaluarEnSegundoPlano(o.pacienteId);
+  res.json(progresoObjetivo(o.toObject(), await datosLongitudinales(o.pacienteId)));
 });
 
 /* ================= PLANES NUTRICIONALES ================= */
@@ -217,7 +295,7 @@ const revocarConsentimiento = controlador(async (req, res) => {
 
 module.exports = {
   listarDiagnosticos, crearDiagnostico, actualizarDiagnostico,
-  listarObjetivos, crearObjetivo, revisarObjetivo,
+  listarObjetivos, crearObjetivo, revisarObjetivo, editarObjetivo,
   listarPlanes, crearPlan, activarPlan,
   listarConsentimientos, crearConsentimiento, revocarConsentimiento,
 };

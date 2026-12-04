@@ -69,6 +69,7 @@ app.use('/api/adherencia', expediente.adherencias);
 app.use('/api/calculos', expediente.calculos);
 app.use('/api/estadisticas', expediente.estadisticas);
 app.use('/api/antecedentes', expediente.antecedentes);
+app.use('/api/recordatorios', expediente.recordatorios);
 app.use('/api/consultas', expediente.consultas);
 app.use('/api/laboratorio', expediente.laboratorios);
 app.use('/api/laboratorios', expediente.laboratorios);

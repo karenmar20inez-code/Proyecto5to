@@ -6,26 +6,50 @@ const { edadEnFecha } = require('../Models/Paciente');
 const { registrarAuditoria } = require('../Services/auditoria');
 const { pacientesIdentificables, exigirAccesoClinico } = require('../Services/seguridad/middleware');
 const { tienePermiso, alcanceGlobal } = require('../Services/seguridad/permisos');
+const { ErrorHttp, exigirId, controlador } = require('../Services/http');
 
 /* Información nutricional del paciente: solo para personal con acceso clínico */
-const CAMPOS_NUTRICIONALES = ['peso', 'estatura', 'pesoHabitualKg', 'dietaId', 'dietaAsignacion'];
+const CAMPOS_NUTRICIONALES = ['peso', 'estatura', 'pesoHabitualKg', 'dietaId', 'dietaAsignacion', 'historialObjetivo'];
 const sinNutricionales = (req, obj) => {
   if (tienePermiso(req.usuario, 'clinico:leer')) return obj;
   const copia = { ...obj };
   CAMPOS_NUTRICIONALES.forEach((c) => delete copia[c]);
   return copia;
 };
-const { ErrorHttp, exigirId, controlador } = require('../Services/http');
+/* El objetivo nutricional lo asigna solo el personal con escritura clínica (nutriólogo o superusuario):
+   si otro rol lo envía, se ignora. */
+const sinObjetivoAjeno = (req, body) => {
+  if (tienePermiso(req.usuario, 'clinico:escribir') && 'objetivo' in body) {
+    const { objetivo } = body;
+    if (objetivo !== undefined && objetivo !== null && typeof objetivo !== 'string') {
+      throw new ErrorHttp(400, 'El objetivo debe ser texto', { objetivo: 'Debe ser texto' });
+    }
+  }
+  if (tienePermiso(req.usuario, 'clinico:escribir') || !('objetivo' in body)) return body;
+  const { objetivo, ...resto } = body; // eslint-disable-line no-unused-vars
+  return resto;
+};
+/* Entrada del historial del objetivo (solo si el valor cambia) */
+const entradaObjetivo = (req, anterior, nuevo) => ({
+  fecha: new Date(), usuarioId: req.usuario._id, usuario: req.usuario.nombre,
+  anterior: anterior || '', nuevo: nuevo || '', motivo: motivoObjetivo(req.body?.motivoObjetivo),
+});
+/* Motivo del cambio de objetivo: solo texto (un objeto no se guarda como «[object Object]») */
+function motivoObjetivo(valor) {
+  if (valor === undefined || valor === null || valor === '') return undefined;
+  if (typeof valor !== 'string') throw new ErrorHttp(400, 'El motivo debe ser texto', { motivoObjetivo: 'Debe ser texto' });
+  return valor.trim().slice(0, 300) || undefined;
+}
 
 // Solo estos campos pueden venir del cliente
 const CAMPOS = [
   'nombreCompleto', 'fechaNacimiento', 'edad', 'curp', 'correo', 'telefono', 'direccion', 'ocupacion',
   'contactoEmergencia', 'sexo', 'objetivo', 'peso', 'estatura', 'pesoHabitualKg', 'fechaRegistro', 'estado', 'dietaId',
 ];
-const OPCIONALES = ['sexo', 'peso', 'estatura', 'pesoHabitualKg', 'curp', 'direccion', 'ocupacion', 'fechaNacimiento'];
+const OPCIONALES = ['sexo', 'objetivo', 'peso', 'estatura', 'pesoHabitualKg', 'curp', 'direccion', 'ocupacion', 'fechaNacimiento'];
 
 /* Colecciones con información clínica: si existe alguna, el paciente no se elimina (NOM-004) */
-const COLECCIONES_CLINICAS = ['mediciones', 'consultas', 'antecedentes', 'laboratorios', 'diagnosticos', 'objetivos', 'planes', 'prescripciones', 'adherencias'];
+const COLECCIONES_CLINICAS = ['mediciones', 'consultas', 'antecedentes', 'laboratorios', 'diagnosticos', 'objetivos', 'planes', 'prescripciones', 'adherencias', 'recordatorios24h'];
 
 function prepararDatos(body = {}) {
   const set = {};
@@ -61,7 +85,8 @@ const obtenerPacientes = controlador(async (req, res) => {
   const ids = await pacientesIdentificables(req.usuario);
   if (ids) filtro._id = { $in: ids };
   const [pacientes, expedientes] = await Promise.all([
-    Paciente.find(filtro).sort({ fechaRegistro: -1 }).lean(),
+    // El historial del objetivo solo se devuelve en la ficha (GET /:id), no en el listado
+    Paciente.find(filtro).select('-historialObjetivo').sort({ fechaRegistro: -1 }).lean(),
     Expediente.find(filtro._id ? { pacienteId: filtro._id } : {}).select('pacienteId folio estado responsableId').lean(),
   ]);
   const porPaciente = new Map(expedientes.map((e) => [String(e.pacienteId), e]));
@@ -78,7 +103,8 @@ const obtenerPaciente = controlador(async (req, res) => {
 
 // POST /api/pacientes  { ...datos, responsableId?, motivoConsulta? }
 const crearPaciente = controlador(async (req, res) => {
-  const { set } = prepararDatos(sinNutricionales(req, req.body || {}));
+  const { set } = prepararDatos(sinObjetivoAjeno(req, sinNutricionales(req, req.body || {})));
+  if (set.objetivo) set.historialObjetivo = [entradaObjetivo(req, '', set.objetivo)];
 
   let responsableId = req.body?.responsableId;
   if (req.usuario.rol === 'nutriologo') responsableId = req.usuario._id; // el nutriólogo registra pacientes para sí mismo
@@ -113,10 +139,16 @@ const crearPaciente = controlador(async (req, res) => {
 const actualizarPaciente = controlador(async (req, res) => {
   const { id } = req.params;
   await exigirVisible(req, id);
-  const { set, unset } = prepararDatos(sinNutricionales(req, req.body || {}));
+  const { set, unset } = prepararDatos(sinObjetivoAjeno(req, sinNutricionales(req, req.body || {})));
   if (!Object.keys(set).length && !Object.keys(unset).length) throw new ErrorHttp(400, 'No se enviaron campos para actualizar');
 
   const cambios = {};
+  // Objetivo nutricional: cada cambio real queda en el historial
+  if ('objetivo' in set || 'objetivo' in unset) {
+    const actual = await Paciente.findById(id).select('objetivo').lean();
+    const nuevo = set.objetivo || '';
+    if (actual && (actual.objetivo || '') !== nuevo) cambios.$push = { historialObjetivo: entradaObjetivo(req, actual.objetivo, nuevo) };
+  }
   // Si el personal cambia la dieta, queda como elección profesional: la asignación automática ya no la reemplaza
   if ('dietaId' in set) {
     const actual = await Paciente.findById(id).select('dietaId').lean();

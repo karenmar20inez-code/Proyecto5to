@@ -86,12 +86,23 @@ const pacienteSchema = new mongoose.Schema(
       type: String,
       enum: { values: SEXOS, message: 'El sexo debe ser Femenino, Masculino u Otro' },
     },
+    // Objetivo nutricional general: lo asigna el nutriólogo después del alta (ya no es obligatorio al registrar).
+    // Los registros existentes conservan el suyo.
     objetivo: {
       type: String,
-      required: [true, 'El objetivo nutricional es obligatorio'],
       trim: true,
       maxlength: [200, 'El objetivo no puede exceder 200 caracteres'],
     },
+    // Historial de cambios del objetivo general (lo asigna solo el personal con escritura clínica). Solo se agrega.
+    historialObjetivo: [{
+      _id: false,
+      fecha: { type: Date, default: Date.now },
+      usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' },
+      usuario: { type: String, trim: true },
+      anterior: { type: String, trim: true, maxlength: 200 },
+      nuevo: { type: String, trim: true, maxlength: 200 },
+      motivo: { type: String, trim: true, maxlength: 300 },
+    }],
     peso: { type: Number, min: [1, 'El peso debe ser mayor a 0 kg'], max: [400, 'El peso no puede exceder 400 kg'] },
     estatura: { type: Number, min: [30, 'La estatura debe ser de al menos 30 cm'], max: [250, 'La estatura no puede exceder 250 cm'] },
     // Peso habitual referido por el paciente (opcional, sin valor por omisión): para el % de pérdida de Blackburn

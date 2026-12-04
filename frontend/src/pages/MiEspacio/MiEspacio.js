@@ -38,6 +38,9 @@ const NoCompartido = ({ que }) => (
   </section>
 );
 
+/* El paciente nunca ve el nombre ni la clasificación de la dieta del catálogo (el backend ya no los envía) */
+const NOMBRE_PLAN = 'Tu plan de alimentación';
+
 function Inicio({ datos, recargar }) {
   const { paciente, responsable, consultorio, proximaCita, progreso, dieta, portal, plan, cumplimiento } = datos;
   const ultimo = [...progreso].reverse().find((m) => m.pesoKg);
@@ -52,7 +55,7 @@ function Inicio({ datos, recargar }) {
       <div className="rejilla-kpi">
         <div className="kpi"><span>Próxima cita</span><strong className="mi-espacio__kpi-texto">{proximaCita ? fechaHora(proximaCita.fechaHora) : 'Sin cita programada'}</strong></div>
         <div className="kpi"><span>Peso actual</span><strong>{ultimo ? `${ultimo.pesoKg} kg` : '—'}</strong>{cambio != null && <span className="indicador__pie">{cambio > 0 ? '+' : ''}{cambio} kg desde tu primera medición</span>}</div>
-        <div className="kpi"><span>Mi plan</span><strong className="mi-espacio__kpi-texto">{dieta?.nombre || (portal.dieta ? 'Sin dieta asignada' : 'No compartido')}</strong></div>
+        <div className="kpi"><span>Mi plan</span><strong className="mi-espacio__kpi-texto">{dieta ? NOMBRE_PLAN : (portal.dieta ? 'Sin plan asignado' : 'No compartido')}</strong></div>
         <div className="kpi"><span>Cumplimiento</span><strong>{resumen?.porcentaje != null ? `${resumen.porcentaje}%` : '—'}</strong>{resumen && <span className="indicador__pie">{resumen.registrados} de {resumen.posibles} comidas registradas</span>}</div>
       </div>
 
@@ -67,7 +70,7 @@ function Inicio({ datos, recargar }) {
             <dt>Fecha de nacimiento</dt><dd>{paciente.fechaNacimiento ? formatoFecha(String(paciente.fechaNacimiento).slice(0, 10)) : '—'}{paciente.edad != null && ` · ${paciente.edad} años`}</dd>
             <dt>Correo</dt><dd>{paciente.correo}</dd>
             <dt>Teléfono</dt><dd>{paciente.telefono}</dd>
-            <dt>Objetivo</dt><dd>{paciente.objetivo || '—'}</dd>
+            {portal.objetivo && <><dt>Mi objetivo</dt><dd>{paciente.objetivo || 'Tu nutriólogo aún no lo define'}</dd></>}
             <dt>Expediente</dt><dd>{datos.expediente.folio}</dd>
           </dl>
         </section>
@@ -86,7 +89,6 @@ function Inicio({ datos, recargar }) {
           {portal.recomendaciones && plan?.recomendaciones && (
             <section className="panel">
               <h2>Recomendaciones</h2>
-              <p className="panel-descripcion">{plan.nombre}</p>
               <p className="mi-espacio__texto">{plan.recomendaciones}</p>
             </section>
           )}
@@ -123,7 +125,7 @@ function MiDieta({ datos }) {
       <section className="panel">
         <div className="panel-encabezado">
           <div>
-            <h2>{dieta.nombre}</h2>
+            <h2>{NOMBRE_PLAN}</h2>
             <p className="panel-descripcion">
               {formatoFecha(dieta.inicio, { weekday: 'long', day: 'numeric', month: 'long' })} – {formatoFecha(dieta.fin, { weekday: 'long', day: 'numeric', month: 'long' })}
             </p>

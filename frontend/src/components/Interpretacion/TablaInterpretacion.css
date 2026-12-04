@@ -1,0 +1,15 @@
+/* Interpretación de resultados (rango, categoría, comparación y objetivo) */
+.interpretacion__aviso { margin: 0 0 var(--e3); }
+.interpretacion td { vertical-align: top; }
+.interpretacion td > div + div { margin-top: var(--e1); }
+.interpretacion__fuente {
+  display: block; margin-top: var(--e1); max-width: 260px; font-weight: 400; color: var(--texto-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.interpretacion__cambio { font-weight: 600; color: var(--texto); }
+.interpretacion__objetivos { display: flex; flex-direction: column; gap: var(--e1); margin: 0; padding: 0; list-style: none; }
+.evolucion__subtitulo { margin: var(--e5) 0 var(--e3); font-size: var(--fs-md); }
+.interpretacion th:nth-child(1), .interpretacion td:nth-child(1) { min-width: 170px; }
+.interpretacion th:nth-child(3), .interpretacion td:nth-child(3) { min-width: 240px; }
+.interpretacion th:nth-child(4), .interpretacion td:nth-child(4) { min-width: 180px; }
+.interpretacion th:nth-child(6), .interpretacion td:nth-child(6) { min-width: 200px; }

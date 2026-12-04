@@ -95,7 +95,7 @@ function FichaPaciente() {
   const [textoSeg, tonoSeg] = ESTADO_SEGUIMIENTO[ficha?.encabezado.estadoSeguimiento] || ['—', ''];
   const alergias = ficha?.ficha.alergias || [];
   const altas = (ficha?.alertas || []).filter((a) => a.prioridad === 'alta');
-  // Expediente nuevo: aún no se ha preguntado por alergias (ni registradas ni negadas)
+  // Expediente nuevo: aún no se ha hecho la historia clínica nutricional (alergias ni registradas ni negadas)
   const sinEntrevista = ficha && !alergias.length && !ficha.ficha.alergiasNegadas;
 
   return (
@@ -122,7 +122,7 @@ function FichaPaciente() {
                 {puede('clinico:escribir') && (
                   <div className="ficha-encabezado__acciones no-imprimir">
                     <button type="button" className="boton boton--secundario" onClick={() => setEntrevista(true)}>
-                      <ClipboardList aria-hidden="true" /> Entrevista inicial
+                      <ClipboardList aria-hidden="true" /> Historia clínica nutricional
                     </button>
                   </div>
                 )}
@@ -136,8 +136,8 @@ function FichaPaciente() {
               </dl>
               {sinEntrevista && puede('clinico:escribir') && (
                 <div className="aviso aviso--alerta ficha-entrevista-aviso no-imprimir" role="note">
-                  <span>Aún no se ha preguntado al paciente por alergias, tipo de alimentación ni cómo quiere sus consultas.</span>
-                  <button type="button" className="boton boton--primario boton--chico" onClick={() => setEntrevista(true)}>Hacer la entrevista</button>
+                  <span>Falta la historia clínica nutricional: antecedentes, alergias, recordatorio de 24 horas, suplementos y preferencias.</span>
+                  <button type="button" className="boton boton--primario boton--chico" onClick={() => setEntrevista(true)}>Hacer la historia clínica</button>
                 </div>
               )}
 
@@ -161,7 +161,7 @@ function FichaPaciente() {
 
         {ficha && (
           <EntrevistaInicial abierto={entrevista} onCerrar={() => setEntrevista(false)} pacienteId={id}
-            alergiasRegistradas={alergias} alergiasNegadas={ficha.ficha.alergiasNegadas} onGuardado={recargar} />
+            pesoHabitualKg={p.pesoHabitualKg} onGuardado={recargar} />
         )}
 
         {/* ---------- INDICADORES PRINCIPALES ---------- */}

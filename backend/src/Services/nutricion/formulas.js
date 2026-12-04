@@ -107,20 +107,58 @@ function imc({ pesoKg, estaturaCm, edad } = {}) {
  */
 function categoriaImcAdultoMayor(valorImc) {
   if (esVacio(valorImc)) return null;
-  if (valorImc < 22) return 'Bajo peso';
-  if (valorImc <= 27) return 'Normal';
+  if (valorImc < CORTES.imcAdultoMayor.bajoPeso) return 'Bajo peso';
+  if (valorImc <= CORTES.imcAdultoMayor.sobrepeso) return 'Normal';
   return 'Sobrepeso';
 }
 
 /** Categoría de referencia OMS para adultos (clasificación, no diagnóstico). */
 function categoriaImcOMS(valorImc) {
   if (esVacio(valorImc)) return null;
-  if (valorImc < 18.5) return 'Bajo peso';
-  if (valorImc < 25) return 'Normal';
-  if (valorImc < 30) return 'Sobrepeso';
-  if (valorImc < 35) return 'Obesidad grado I';
-  if (valorImc < 40) return 'Obesidad grado II';
+  const c = CORTES.imcOms;
+  if (valorImc < c.bajoPeso) return 'Bajo peso';
+  if (valorImc < c.sobrepeso) return 'Normal';
+  if (valorImc < c.obesidad) return 'Sobrepeso';
+  if (valorImc < c.obesidad2) return 'Obesidad grado I';
+  if (valorImc < c.obesidad3) return 'Obesidad grado II';
   return 'Obesidad grado III';
+}
+
+/* Cortes de clasificación (única fuente): los usan las funciones de categoría y los textos de rango de
+   interpretacion.js, para que el rango mostrado nunca difiera del que clasifica. */
+const CORTES = {
+  imcOms: { bajoPeso: 18.5, sobrepeso: 25, obesidad: 30, obesidad2: 35, obesidad3: 40 },
+  imcAdultoMayor: { bajoPeso: 22, sobrepeso: 27 }, // Lipschitz: < 22 bajo peso · 22–27 normal · > 27 sobrepeso
+  imcTallaBaja: { sobrepeso: 23, obesidad: 25 }, // NOM-008: pendiente de confirmación por la coordinación
+  icc: { Masculino: 0.90, Femenino: 0.85 },
+  ice: { aumentado: 0.5, alto: 0.6 },
+  adecuacion: { grave: 70, moderada: 80, leve: 90 }, // Blackburn: < 70 grave · 70–79 moderada · 80–90 leve
+};
+
+/* Talla baja en adultos (NOM-008): mujeres < 150 cm, hombres < 160 cm */
+const TALLA_BAJA_CM = { Femenino: 150, Masculino: 160 };
+
+/**
+ * ¿Talla baja según la NOM-008? Devuelve null si falta la estatura o el sexo no es Femenino/Masculino.
+ */
+function esTallaBaja(estaturaCm, sexo) {
+  if (esVacio(estaturaCm)) return null;
+  const s = sexoBinario(sexo);
+  if (!s) return null;
+  return Number(estaturaCm) < TALLA_BAJA_CM[s];
+}
+
+/**
+ * Categoría de IMC para adultos de talla baja (clasificación, no diagnóstico). Se muestra además de la OMS.
+ * Sobrepeso IMC ≥ 23 y < 25 · Obesidad IMC ≥ 25.
+ * Ref.: NOM-008-SSA3-2017, Para el tratamiento integral del sobrepeso y la obesidad (DOF 18/05/2018).
+ *       Cortes pendientes de confirmación por la coordinación.
+ */
+function categoriaImcTallaBaja(valorImc) {
+  if (esVacio(valorImc)) return null;
+  if (valorImc >= CORTES.imcTallaBaja.obesidad) return 'Obesidad';
+  if (valorImc >= CORTES.imcTallaBaja.sobrepeso) return 'Sobrepeso';
+  return 'Sin sobrepeso';
 }
 
 /* ============================================================
@@ -224,7 +262,7 @@ function categoriaIcc(valorIcc, sexo) {
   if (esVacio(valorIcc)) return { categoria: null, advertencias: [] };
   const s = sexoBinario(sexo);
   if (!s) return { categoria: null, advertencias: [AVISO_SEXO] };
-  const corte = s === 'Masculino' ? 0.90 : 0.85;
+  const corte = CORTES.icc[s];
   return { categoria: valorIcc >= corte ? 'Riesgo aumentado' : 'Sin riesgo aumentado', advertencias: [] };
 }
 
@@ -288,6 +326,18 @@ function relacionCinturaEstatura({ cinturaCm, estaturaCm } = {}) {
   const f = faltan({ cinturaCm: cintura, estaturaCm: estatura });
   return resultado('cintura / estatura', 'razón', 'calculado',
     f.length ? null : redondear(cintura / estatura, 2), f);
+}
+
+/**
+ * Categoría de referencia de la relación cintura-estatura (clasificación, no diagnóstico).
+ * < 0.5 sin riesgo aumentado · 0.5–0.59 riesgo aumentado · ≥ 0.6 riesgo alto.
+ * Ref.: Ashwell M, Gibson S. BMJ Open. 2016;6:e010159.
+ */
+function categoriaIce(valorIce) {
+  if (esVacio(valorIce)) return null;
+  if (valorIce >= CORTES.ice.alto) return 'Riesgo alto';
+  if (valorIce >= CORTES.ice.aumentado) return 'Riesgo aumentado';
+  return 'Sin riesgo aumentado';
 }
 
 /* ============================================================
@@ -574,6 +624,20 @@ function porcentajeAdecuacionPeso({ pesoKg, pesoIdealKg } = {}) {
     f.length ? null : redondear((peso / ideal) * 100, 1), f);
 }
 
+/**
+ * Categoría de referencia del % de adecuación del peso (clasificación, no diagnóstico).
+ * 80–90 % desnutrición leve · 70–79 % moderada · < 70 % grave. Por encima de 90 % no indica déficit;
+ * el exceso de peso se valora con el IMC, no con este criterio.
+ * Ref.: Blackburn GL, Bistrian BR, Maini BS, et al. JPEN. 1977;1(1):11-22.
+ */
+function categoriaAdecuacionPeso(valorPct) {
+  if (esVacio(valorPct)) return null;
+  if (valorPct < CORTES.adecuacion.grave) return 'Desnutrición grave';
+  if (valorPct < CORTES.adecuacion.moderada) return 'Desnutrición moderada';
+  if (valorPct <= CORTES.adecuacion.leve) return 'Desnutrición leve';
+  return 'Sin déficit por este criterio';
+}
+
 /* ============================================================
  * 20. PÉRDIDA DE PESO RESPECTO AL PESO HABITUAL
  * % pérdida = (peso habitual − peso actual) / peso habitual × 100
@@ -721,6 +785,9 @@ function grasaBrozek(densidad) {
 const REFERENCIAS = {
   imc: 'OMS. Obesity: preventing and managing the global epidemic. WHO TRS 894, 2000.',
   categoriaImcAdultoMayor: 'Lipschitz DA. Screening for nutritional status in the elderly. Prim Care. 1994;21(1):55-67.',
+  categoriaImcTallaBaja: 'NOM-008-SSA3-2017, Para el tratamiento integral del sobrepeso y la obesidad. DOF 18/05/2018.',
+  categoriaIce: 'Ashwell M, Gibson S. Waist-to-height ratio as an indicator of early health risk. BMJ Open. 2016;6:e010159.',
+  categoriaAdecuacionPeso: 'Blackburn GL, Bistrian BR, Maini BS, et al. Nutritional and metabolic assessment of the hospitalized patient. JPEN. 1977;1(1):11-22.',
   tmrMifflinStJeor: 'Mifflin MD, St Jeor ST, et al. Am J Clin Nutr. 1990;51(2):241-247.',
   gastoEnergeticoTotal: 'FAO/WHO/UNU. Human energy requirements. Food and Nutrition Technical Report 1, 2004.',
   relacionCinturaCadera: 'WHO. Waist circumference and waist–hip ratio: report of a WHO expert consultation, 2008.',
@@ -749,6 +816,12 @@ module.exports = {
   imc,
   categoriaImcOMS,
   categoriaImcAdultoMayor,
+  categoriaImcTallaBaja,
+  esTallaBaja,
+  CORTES,
+  TALLA_BAJA_CM,
+  categoriaIce,
+  categoriaAdecuacionPeso,
   EDAD_ADULTO_MAYOR,
   tmrMifflinStJeor,
   gastoEnergeticoTotal,

@@ -7,6 +7,7 @@ import {
 import { estadisticasApi, laboratorioApi, planeacionApi, expedienteApi, consultasApi } from '../../../services/api';
 import { formatoFecha, fechaISO } from '../../../context/NutriContext';
 import { useTema } from '../../../context/TemaContext';
+import TablaInterpretacion from '../../../components/Interpretacion/TablaInterpretacion';
 
 const t = (f) => new Date(f).getTime();
 const fecha = (f) => formatoFecha(fechaISO(f));
@@ -196,6 +197,12 @@ function Evolucion() {
                   </tbody>
                 </table>
               </div>
+            )}
+            {comp.datos?.interpretacion?.length > 0 && (
+              <>
+                <h3 className="evolucion__subtitulo">Resultados calculados, interpretación y objetivos</h3>
+                <TablaInterpretacion datos={comp.datos} fecha={fecha} />
+              </>
             )}
           </Panel>
         </div>

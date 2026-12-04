@@ -14,6 +14,7 @@ const calculos = require('../Controllers/calculosController');
 const estadisticas = require('../Controllers/estadisticasController');
 const expediente = require('../Controllers/expedienteController');
 const antecedente = require('../Controllers/antecedenteController');
+const recordatorio = require('../Controllers/recordatorioController');
 const consulta = require('../Controllers/consultaController');
 const laboratorio = require('../Controllers/laboratorioController');
 const planeacion = require('../Controllers/planeacionController');
@@ -50,6 +51,8 @@ expedientePaciente.put('/adherencia', adherencia.marcar);
 expedientePaciente.get('/dashboard', estadisticas.dashboardPaciente);
 expedientePaciente.get('/antecedentes', antecedente.listar);
 expedientePaciente.post('/antecedentes', antecedente.crear);
+expedientePaciente.get('/recordatorios', recordatorio.listar);
+expedientePaciente.post('/recordatorios', recordatorio.crear);
 expedientePaciente.get('/consultas', consulta.listar);
 expedientePaciente.post('/consultas', consulta.crear);
 expedientePaciente.get('/laboratorios', laboratorio.listar);
@@ -97,6 +100,11 @@ const antecedentes = express.Router();
 antecedentes.put('/:id', antecedente.actualizar);
 antecedentes.get('/:id/versiones', antecedente.versiones);
 
+/* Recordatorio de 24 horas (historia clínica nutricional) */
+const recordatorios = express.Router();
+recordatorios.put('/:id', recordatorio.actualizar);
+recordatorios.get('/:id/versiones', exigirPermiso('clinico:leer'), recordatorio.versiones);
+
 const consultas = express.Router();
 consultas.get('/', listados.consultas);
 consultas.get('/:id', consulta.obtener);
@@ -114,6 +122,7 @@ diagnosticos.put('/:id', planeacion.actualizarDiagnostico);
 
 const objetivos = express.Router();
 objetivos.post('/:id/revisiones', planeacion.revisarObjetivo);
+objetivos.put('/:id', planeacion.editarObjetivo);
 
 const planes = express.Router();
 planes.post('/:id/activar', planeacion.activarPlan);
@@ -178,6 +187,6 @@ auditoria.get('/', exigirPermiso('auditoria:leer'), controlador(async (req, res)
 
 module.exports = {
   citasPaciente, expedientePaciente, mediciones, evaluaciones, citas, adherencias,
-  calculos: calculosRouter, estadisticas: estadisticasRouter, antecedentes, consultas, laboratorios,
+  calculos: calculosRouter, estadisticas: estadisticasRouter, antecedentes, recordatorios, consultas, laboratorios,
   diagnosticos, objetivos, planes, consentimientos, alertas, catalogos, dietas, platillos, planesGenerados, fhir: fhirRouter, reportes, auditoria, expedientes,
 };

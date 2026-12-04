@@ -35,9 +35,13 @@ NUTRIONIX (antes «La Nutria») se publica como **dos proyectos de Vercel** desd
    - `CLAVE_CIFRADO`: **la misma** que usas en local. Si es distinta, los datos cifrados no se podrán leer.
    - `CORS_ORIGENES`: la URL del frontend (paso 4), por ejemplo `https://la-nutria.vercel.app`.
    - Opcionales: `SESION_HORAS`, `SESION_INACTIVIDAD_MIN`, `ZONA_HORARIA`.
+   - `REGISTRO_PACIENTES`: el autorregistro de pacientes está **cerrado** por omisión (el consultorio crea las cuentas).
+     Solo con el valor `abierto` se aceptan `POST /api/auth/registro` y las solicitudes de acceso de paciente.
 4. **Proyecto frontend**: otro proyecto con *Root Directory* `frontend` y la variable
    `REACT_APP_API_URL` = `https://<tu-backend>.vercel.app/api`.
    Esta variable se integra al compilar: si la cambias, vuelve a desplegar.
+   Opcional: `REACT_APP_REGISTRO_PACIENTES` = `abierto` muestra «Crear cuenta» en el inicio de sesión
+   (úsala junto con `REGISTRO_PACIENTES=abierto` en el backend; sin ella, el botón no aparece).
 5. Cuando tengas la URL definitiva del frontend, actualiza `CORS_ORIGENES` del backend y redespliega.
 6. Prueba: abre la URL del frontend, inicia sesión y revisa Dashboard, Pacientes e Historial clínico.
 

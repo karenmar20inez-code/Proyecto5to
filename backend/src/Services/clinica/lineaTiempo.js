@@ -10,6 +10,7 @@ const Diagnostico = require('../../Models/Diagnostico');
 const Objetivo = require('../../Models/Objetivo');
 const PlanNutricional = require('../../Models/PlanNutricional');
 const Antecedente = require('../../Models/Antecedente');
+const RecordatorioAlimentario = require('../../Models/RecordatorioAlimentario');
 const Cita = require('../../Models/Cita');
 const { Alerta } = require('../../Models/Alerta');
 const { CATEGORIAS } = require('../../Models/Antecedente');
@@ -26,6 +27,7 @@ const TIPOS_EVENTO = {
   plan: 'Plan nutricional',
   tratamiento: 'Cambio de tratamiento',
   antecedente: 'Antecedente',
+  recordatorio: 'Recordatorio de 24 horas',
   alerta_revisada: 'Alerta revisada',
   cita: 'Cita',
   proxima_cita: 'Próxima consulta',
@@ -34,7 +36,7 @@ const TIPOS_EVENTO = {
 const id = (v) => (v ? String(v) : null);
 
 async function lineaTiempo(pacienteId, { tipos, desde, hasta, profesionalId } = {}) {
-  const [consultas, mediciones, labs, diagnosticos, objetivos, planes, antecedentes, citas, alertas] = await Promise.all([
+  const [consultas, mediciones, labs, diagnosticos, objetivos, planes, antecedentes, citas, alertas, recordatorios] = await Promise.all([
     Consulta.find({ pacienteId }).sort({ fecha: 1 }).lean(),
     Medicion.find({ pacienteId, vigente: true, anulada: false }).sort({ fecha: 1 }).lean(),
     ResultadoLaboratorio.find({ pacienteId, vigente: true }).lean(),
@@ -44,6 +46,7 @@ async function lineaTiempo(pacienteId, { tipos, desde, hasta, profesionalId } = 
     Antecedente.find({ pacienteId }).lean(),
     Cita.find({ pacienteId }).lean(),
     Alerta.find({ pacienteId, estado: { $in: ['revisada', 'descartada'] } }).lean(),
+    RecordatorioAlimentario.find({ pacienteId }).select('fechaRecordada version motivoCambio comidas.tiempo registradoPor registradoPorNombre createdAt').lean(),
   ]);
 
   const eventos = [];
@@ -120,6 +123,16 @@ async function lineaTiempo(pacienteId, { tipos, desde, hasta, profesionalId } = 
       detalle: a.version > 1 ? `Actualización v${a.version}${a.motivoCambio ? ` · ${a.motivoCambio}` : ''} · ${a.estado}` : `Registro · ${a.estado}`,
       profesional: a.registradoPorNombre, profesionalId: id(a.registradoPor),
       ref: { coleccion: 'antecedentes', id: a._id, pestana: 'historia' },
+    });
+  });
+
+  recordatorios.forEach((r) => {
+    agregar({
+      tipo: 'recordatorio', fecha: r.createdAt,
+      titulo: `Recordatorio de 24 horas del ${new Date(r.fechaRecordada).toISOString().slice(0, 10)}`,
+      detalle: r.version > 1 ? `Corrección v${r.version}${r.motivoCambio ? ` · ${r.motivoCambio}` : ''}` : `${(r.comidas || []).length} tiempo(s) de comida`,
+      profesional: r.registradoPorNombre, profesionalId: id(r.registradoPor),
+      ref: { coleccion: 'recordatorios24h', id: r._id, pestana: 'historia' },
     });
   });
 

@@ -138,7 +138,7 @@ lo que el rol no puede usar. La única fuente de verdad es
 - **Catálogo:** además de «Dieta semana 2» hay 8 dietas semanales: equilibrada (omnívora), vegetariana, vegana,
   pescetariana, sin gluten, sin lácteos, baja en sodio y sin azúcar añadida (`backend/src/data/dietas-base.json`,
   construidas con los platillos del catálogo). Cada comida guarda su `platilloClave`.
-- **Asignación automática** (`Services/nutricion/asignacionDieta.js`): al guardar las preferencias (portal, entrevista
+- **Asignación automática** (`Services/nutricion/asignacionDieta.js`): al guardar las preferencias (portal, historia clínica nutricional
   o personal) y al registrar o modificar una alergia/intolerancia, el servidor revisa cada platillo de cada dieta con el
   mismo filtro estricto del generador (alergias e intolerancias activas o reportadas, alimentos que no quiere, tipo de
   alimentación, restricciones culturales/religiosas y diagnósticos) y asigna la más adecuada. El paciente la ve de

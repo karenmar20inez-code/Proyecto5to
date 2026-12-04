@@ -76,8 +76,15 @@ function validar(body = {}) {
   return datos;
 }
 
+/* El registro de pacientes lo hace el personal (observación de la coordinación de Nutrición).
+   El autorregistro queda desactivado por omisión; se reabre con REGISTRO_PACIENTES=abierto sin cambiar el código. */
+const registroAbierto = () => process.env.REGISTRO_PACIENTES === 'abierto';
+
 // POST /api/auth/registro
 const registrarPaciente = controlador(async (req, res) => {
+  if (!registroAbierto()) {
+    throw new ErrorHttp(403, 'El registro de pacientes lo realiza tu consultorio. Pide a tu nutriólogo que cree tu cuenta.');
+  }
   limitar(req.ip);
   const datos = validar(req.body || {});
 

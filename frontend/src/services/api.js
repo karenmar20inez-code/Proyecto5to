@@ -159,6 +159,14 @@ export const antecedentesApi = {
   versiones: (id) => get(`/antecedentes/${id}/versiones`),
 };
 
+/* Recordatorio de 24 horas (historia clínica nutricional) */
+export const recordatoriosApi = {
+  listar: (pacienteId, params) => get(`/pacientes/${pacienteId}/recordatorios`, params),
+  crear: (pacienteId, datos) => post(`/pacientes/${pacienteId}/recordatorios`, datos),
+  actualizar: (id, datos) => put(`/recordatorios/${id}`, datos),
+  versiones: (id) => get(`/recordatorios/${id}/versiones`),
+};
+
 export const consultasApi = {
   global: (params) => get('/consultas', params),
   listar: (pacienteId) => get(`/pacientes/${pacienteId}/consultas`),
@@ -184,6 +192,7 @@ export const planeacionApi = {
   objetivos: (pacienteId) => get(`/pacientes/${pacienteId}/objetivos`),
   crearObjetivo: (pacienteId, datos) => post(`/pacientes/${pacienteId}/objetivos`, datos),
   revisarObjetivo: (id, datos) => post(`/objetivos/${id}/revisiones`, datos),
+  editarObjetivo: (id, datos) => put(`/objetivos/${id}`, datos),
   planes: (pacienteId) => get(`/pacientes/${pacienteId}/planes`),
   crearPlan: (pacienteId, datos) => post(`/pacientes/${pacienteId}/planes`, datos),
   activarPlan: (id) => post(`/planes/${id}/activar`),
