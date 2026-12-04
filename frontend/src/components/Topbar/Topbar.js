@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Bell, User, LogOut, Menu, PanelLeftClose, KeyRound } from 'lucide-react';
+import { Search, Bell, User, LogOut, Menu, PanelLeftClose, KeyRound, BookOpen } from 'lucide-react';
 import { useAuth, nombreRolCompleto } from '../../context/AuthContext';
 import { useNutri } from '../../context/NutriContext';
 import { alertasApi } from '../../services/api';
 import SelectorTema from '../Tema/SelectorTema';
+import EnlaceManual from '../Ayuda/EnlaceManual';
 import './Topbar.css';
 
 const normalizar = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -117,6 +118,9 @@ function Topbar({ onMenu, menuExpandido = true }) {
             <Link to="/perfil#contrasena" className="topbar__opcion" role="menuitem" onClick={() => setMenuAbierto(false)}>
               <KeyRound aria-hidden="true" /> Cambiar contraseña
             </Link>
+            <EnlaceManual className="topbar__opcion" role="menuitem" onClick={() => setMenuAbierto(false)}>
+              <BookOpen aria-hidden="true" /> Manual de usuario
+            </EnlaceManual>
             <button className="topbar__opcion topbar__salir" role="menuitem" onClick={() => { setMenuAbierto(false); salir(); }}>
               <LogOut aria-hidden="true" /> Cerrar sesión
             </button>
