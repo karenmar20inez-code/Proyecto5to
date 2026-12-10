@@ -9,6 +9,7 @@ import { MARCA } from '../../config/marca';
 import LogoNutriva from '../Marca/LogoNutriva';
 import EnlaceAvisoPrivacidad from '../Privacidad/AvisoPrivacidad';
 import EnlaceManual from '../Ayuda/EnlaceManual';
+import EnlaceVideoPortal from '../Ayuda/VideoPortal';
 
 /* Navegación principal. `permiso` oculta lo que el rol no puede usar.
    `soloPaciente`: opciones del portal propio (solo cuentas con rol paciente). */
@@ -152,6 +153,7 @@ function Sidebar({ colapsado = false, onNavegar, onMenu, menuExpandido = true, m
       <div className="sidebar__legal">
         <EnlaceAvisoPrivacidad className="sidebar__legal-enlace" />
         {usuario && <EnlaceManual className="sidebar__legal-enlace" />}
+        <EnlaceVideoPortal className="sidebar__legal-enlace" />{/* solo pacientes */}
       </div>
     </aside>
   );
