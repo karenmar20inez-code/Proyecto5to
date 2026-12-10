@@ -3,24 +3,49 @@ import Modal from '../ui/Modal';
 import { useAuth } from '../../context/AuthContext';
 import './Ayuda.css';
 
-/* Video del recorrido por el portal del paciente (frontend/public/manual). Usa datos ficticios.
-   Es material de ayuda para cuentas de paciente: se muestra solo a ellas porque su contenido es del
-   portal, no por control de acceso (el archivo es público, igual que los manuales en PDF). */
-export const VIDEO_PORTAL = `${process.env.PUBLIC_URL || ''}/manual/VIDEO_PORTAL_PACIENTE_NUTRIONIX.mp4`;
+/* Videos de ayuda (frontend/public/manual). Usan datos ficticios.
+   Pacientes: recorrido de su portal. Personal: recorrido clínico (igual que el manual en PDF).
+   Superusuario: ambos, para revisar lo que ve cada tipo de cuenta.
+   La elección es solo de contenido, no de acceso: los archivos son públicos, como los manuales. */
+const VIDEOS = {
+  personal: {
+    archivo: 'VIDEO_MANUAL_PERSONAL_NUTRIONIX.mp4',
+    etiqueta: 'Video del manual',
+    titulo: 'Video: recorrido por NUTRIONIX',
+    descripcion: 'Recorrido de 3 minutos por las funciones del personal clínico, con subtítulos.',
+  },
+  paciente: {
+    archivo: 'VIDEO_PORTAL_PACIENTE_NUTRIONIX.mp4',
+    etiqueta: 'Video del portal',
+    titulo: 'Video: cómo usar tu portal',
+    descripcion: 'Recorrido de 2 minutos por Mi espacio, con subtítulos.',
+  },
+};
 
-export const esPaciente = (usuario) => usuario?.rol === 'paciente';
+const url = (archivo) => `${process.env.PUBLIC_URL || ''}/manual/${archivo}`;
 
-/* Ventana con el reproductor. El video solo se descarga al abrirla. */
-export function ModalVideoPortal({ abierto, onCerrar }) {
+/** Videos que corresponden a la cuenta: [{ clave, etiqueta, titulo, descripcion, url }] */
+export function videosDe(usuario) {
+  if (!usuario) return [];
+  const claves = usuario.rol === 'paciente' ? ['paciente']
+    : usuario.rol === 'superusuario' ? ['personal', 'paciente']
+      : ['personal'];
+  return claves.map((clave) => ({ clave, ...VIDEOS[clave], url: url(VIDEOS[clave].archivo) }));
+}
+
+/* Ventana con el reproductor. `clave`: 'personal' | 'paciente' | null (cerrada). El video solo se descarga al abrirla. */
+export function ModalVideoPortal({ clave, onCerrar }) {
+  const v = clave ? VIDEOS[clave] : null;
+  if (!v) return null;
+  const src = url(v.archivo);
   return (
-    <Modal abierto={abierto} titulo="Video: cómo usar tu portal" descripcion="Recorrido de 2 minutos por Mi espacio, con subtítulos."
-      onCerrar={onCerrar} ancho={880}>
-      <video className="video-ayuda" src={VIDEO_PORTAL} controls autoPlay playsInline preload="metadata">
-        Tu navegador no puede reproducir el video. <a href={VIDEO_PORTAL} target="_blank" rel="noopener noreferrer">Ábrelo aquí</a>.
+    <Modal abierto titulo={v.titulo} descripcion={v.descripcion} onCerrar={onCerrar} ancho={880}>
+      <video key={clave} className="video-ayuda" src={src} controls autoPlay playsInline preload="metadata">
+        Tu navegador no puede reproducir el video. <a href={src} target="_blank" rel="noopener noreferrer">Ábrelo aquí</a>.
       </video>
       <p className="campo__ayuda">
         Las pantallas usan datos de ejemplo. Si prefieres leer, abre «Manual de usuario» en el menú.{' '}
-        <a href={VIDEO_PORTAL} target="_blank" rel="noopener noreferrer">Ver el video en otra pestaña</a>.
+        <a href={src} target="_blank" rel="noopener noreferrer">Ver el video en otra pestaña</a>.
       </p>
       <div className="formulario-acciones">
         <button type="button" className="boton boton--primario" onClick={onCerrar}>Cerrar</button>
@@ -29,15 +54,16 @@ export function ModalVideoPortal({ abierto, onCerrar }) {
   );
 }
 
-/* Botón con su propia ventana (menú lateral). No dibuja nada para el personal. */
-function EnlaceVideoPortal({ className, children = 'Video del portal' }) {
+/* Un botón por video, con su propia ventana (menú lateral) */
+function EnlaceVideoPortal({ className }) {
   const { usuario } = useAuth();
-  const [abierto, setAbierto] = useState(false);
-  if (!esPaciente(usuario)) return null;
+  const [abierto, setAbierto] = useState(null);
   return (
     <>
-      <button type="button" className={className} onClick={() => setAbierto(true)}>{children}</button>
-      <ModalVideoPortal abierto={abierto} onCerrar={() => setAbierto(false)} />
+      {videosDe(usuario).map((v) => (
+        <button key={v.clave} type="button" className={className} onClick={() => setAbierto(v.clave)}>{v.etiqueta}</button>
+      ))}
+      <ModalVideoPortal clave={abierto} onCerrar={() => setAbierto(null)} />
     </>
   );
 }

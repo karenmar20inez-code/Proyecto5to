@@ -153,7 +153,7 @@ function Sidebar({ colapsado = false, onNavegar, onMenu, menuExpandido = true, m
       <div className="sidebar__legal">
         <EnlaceAvisoPrivacidad className="sidebar__legal-enlace" />
         {usuario && <EnlaceManual className="sidebar__legal-enlace" />}
-        <EnlaceVideoPortal className="sidebar__legal-enlace" />{/* solo pacientes */}
+        <EnlaceVideoPortal className="sidebar__legal-enlace" />{/* video del portal (pacientes), del manual (personal) o ambos (superusuario) */}
       </div>
     </aside>
   );
