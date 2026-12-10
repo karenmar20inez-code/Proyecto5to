@@ -10,13 +10,13 @@ import './Ayuda.css';
 const VIDEOS = {
   personal: {
     archivo: 'VIDEO_MANUAL_PERSONAL_NUTRIONIX.mp4',
-    etiqueta: 'Video del manual',
+    etiqueta: 'Video manual nutriólogo',
     titulo: 'Video: recorrido por NUTRIONIX',
     descripcion: 'Recorrido de 3 minutos por las funciones del personal clínico, con subtítulos.',
   },
   paciente: {
     archivo: 'VIDEO_PORTAL_PACIENTE_NUTRIONIX.mp4',
-    etiqueta: 'Video del portal',
+    etiqueta: 'Video manual paciente',
     titulo: 'Video: cómo usar tu portal',
     descripcion: 'Recorrido de 2 minutos por Mi espacio, con subtítulos.',
   },
